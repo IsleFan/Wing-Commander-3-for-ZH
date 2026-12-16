@@ -1,0 +1,1045 @@
+﻿name,copies,distinct_sha256,same_timeline,same_text,reference,cues,nonempty,empty_ids,non_utf8_ids
+enda.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/enda.de.srt,1,1,,
+enda.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/enda.en.srt,1,1,,
+enda.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/enda.fr.srt,1,1,,
+sc_001a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_001a.de.srt,135,125,11 16 20 35 53 74 81 95 104 135,6 7 8 13 17 21 22 23 27 30 32 34 36 39 41 46 49 52 56 59 62 63 68 71 72 73 76 78 83 84 85 86 87 88 92 94 101 103 105 108 110 111 112 115 116 117 122 125 130 134
+sc_001a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_001a.en.srt,135,125,11 16 20 35 53 74 81 95 104 135,63
+sc_001a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_001a.fr.srt,135,125,11 16 20 35 53 74 81 95 104 135,1 2 4 7 10 13 15 17 22 29 30 31 32 33 39 40 41 46 47 48 52 56 58 59 60 63 64 65 66 69 70 71 72 82 83 85 86 87 88 89 94 96 107 108 110 111 112 113 114 122 124 129 130 131 133 134
+sc_006a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_006a.de.srt,19,19,,3 5 6 8 9 19
+sc_006a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_006a.en.srt,19,19,,
+sc_006a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_006a.fr.srt,19,19,,1 3 7 9 11 12 13 14 16 19
+sc_007a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_007a.de.srt,9,9,,7 9
+sc_007a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_007a.en.srt,9,9,,
+sc_007a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_007a.fr.srt,9,8,4,5 6 8
+sc_007b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_007b.de.srt,5,5,,1 2
+sc_007b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_007b.en.srt,5,5,,
+sc_007b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_007b.fr.srt,5,5,,2 5
+sc_007c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_007c.de.srt,6,6,,4
+sc_007c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_007c.en.srt,6,6,,
+sc_007c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_007c.fr.srt,6,5,2,4 6
+sc_008a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_008a.de.srt,3,3,,
+sc_008a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_008a.en.srt,3,3,,
+sc_008a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_008a.fr.srt,3,3,,
+sc_009a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_009a.de.srt,17,17,,5 6 9 12 15 17
+sc_009a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_009a.en.srt,17,17,,
+sc_009a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_009a.fr.srt,17,17,,1 3 4 6 8 12 13 14 16 17
+sc_009b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_009b.de.srt,5,4,5,3
+sc_009b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_009b.en.srt,5,4,5,
+sc_009b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_009b.fr.srt,5,4,5,1
+sc_009c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_009c.de.srt,3,2,3,1
+sc_009c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_009c.en.srt,3,2,3,
+sc_009c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_009c.fr.srt,3,2,3,2
+sc_010a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_010a.de.srt,6,5,6,4
+sc_010a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_010a.en.srt,6,5,6,
+sc_010a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_010a.fr.srt,6,5,6,2 3 4
+sc_011a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_011a.de.srt,31,31,,6 10 11 13 15 17 22 23 27 28 31
+sc_011a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_011a.en.srt,31,31,,
+sc_011a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_011a.fr.srt,31,31,,1 3 4 5 6 13 14 17 18 24 25 26 27
+sc_012a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_012a.de.srt,2,1,2,
+sc_012a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_012a.en.srt,2,1,2,
+sc_012a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_012a.fr.srt,2,1,2,1
+sc_013a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_013a.de.srt,8,7,8,2 5
+sc_013a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_013a.en.srt,8,7,8,
+sc_013a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_013a.fr.srt,8,7,8,1 2 3 5
+sc_014a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_014a.de.srt,19,19,,10 14 19
+sc_014a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_014a.en.srt,19,19,,
+sc_014a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_014a.fr.srt,19,19,,1 2 3 4 8 10 13 14 18 19
+sc_016a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_016a.de.srt,2,2,,1
+sc_016a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_016a.en.srt,2,2,,
+sc_016a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_016a.fr.srt,2,2,,1
+sc_016b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_016b.de.srt,3,3,,
+sc_016b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_016b.en.srt,3,3,,
+sc_016b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_016b.fr.srt,3,2,1,3
+sc_016c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_016c.de.srt,3,3,,1 2 3
+sc_016c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_016c.en.srt,3,3,,
+sc_016c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_016c.fr.srt,3,3,,1 2
+sc_017a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_017a.de.srt,25,25,,5 7 8 9 17 20 21 24 25
+sc_017a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_017a.en.srt,25,25,,
+sc_017a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_017a.fr.srt,25,25,,3 5 6 7 8 9 10 13 14 15 16 18 19 23 24 25
+sc_017b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_017b.de.srt,6,4,1 6,2 3 4
+sc_017b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_017b.en.srt,6,5,6,
+sc_017b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_017b.fr.srt,6,4,1 6,2 3 4
+sc_017c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_017c.de.srt,6,5,6,1 3 4
+sc_017c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_017c.en.srt,6,5,6,
+sc_017c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_017c.fr.srt,6,5,6,1 2 3 5
+sc_018b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_018b.de.srt,3,3,,1 3
+sc_018b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_018b.en.srt,3,3,,
+sc_018b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_018b.fr.srt,3,3,,2
+sc_018c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_018c.de.srt,3,3,,3
+sc_018c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_018c.en.srt,3,3,,
+sc_018c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_018c.fr.srt,3,3,,2 3
+sc_018d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_018d.de.srt,13,12,13,3 6 7 8
+sc_018d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_018d.en.srt,13,12,13,
+sc_018d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_018d.fr.srt,13,12,13,3 4 6 8 11
+sc_020a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_020a.de.srt,25,25,,5 10 11 13 14 15 18 21 23 25
+sc_020a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_020a.en.srt,25,25,,
+sc_020a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_020a.fr.srt,25,22,6 9 12,7 10 13 20 23
+sc_022a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022a.de.srt,3,3,,
+sc_022a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022a.en.srt,3,3,,
+sc_022a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022a.fr.srt,3,3,,
+sc_022b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022b.de.srt,1,1,,
+sc_022b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022b.en.srt,1,1,,
+sc_022b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022b.fr.srt,1,1,,1
+sc_022c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022c.de.srt,4,4,,2 4
+sc_022c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022c.en.srt,4,4,,
+sc_022c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022c.fr.srt,4,4,,1 3 4
+sc_022d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022d.de.srt,15,15,,2 5 6 9 10 12
+sc_022d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022d.en.srt,15,15,,
+sc_022d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022d.fr.srt,15,14,2,1 3 4 5 6 7 8 9 10 11
+sc_022e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022e.de.srt,4,3,4,2
+sc_022e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022e.en.srt,4,3,4,
+sc_022e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022e.fr.srt,4,3,4,2
+sc_022f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022f.de.srt,3,2,3,1
+sc_022f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022f.en.srt,3,2,3,
+sc_022f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_022f.fr.srt,3,2,3,1 2
+sc_023a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_023a.de.srt,14,13,14,5 7 10 13
+sc_023a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_023a.en.srt,14,13,14,
+sc_023a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_023a.fr.srt,14,13,14,2 3 7 8 9 10 11
+sc_025a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_025a.de.srt,13,13,,1 2 3 6 8 10 12
+sc_025a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_025a.en.srt,13,13,,
+sc_025a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_025a.fr.srt,13,11,10 12,1 4 5 6 7 11
+sc_025b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_025b.de.srt,1,1,,1
+sc_025b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_025b.en.srt,1,1,,
+sc_025b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_025b.fr.srt,1,1,,1
+sc_025c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_025c.de.srt,1,1,,1
+sc_025c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_025c.en.srt,1,1,,
+sc_025c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_025c.fr.srt,1,1,,1
+sc_026a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_026a.de.srt,13,13,,4 5 6 7 9 13
+sc_026a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_026a.en.srt,13,13,,
+sc_026a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_026a.fr.srt,13,12,2,1 7 8 10 12
+sc_026b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_026b.de.srt,2,2,,
+sc_026b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_026b.en.srt,2,2,,
+sc_026b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_026b.fr.srt,2,2,,1
+sc_026c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_026c.de.srt,3,3,,2 3
+sc_026c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_026c.en.srt,3,3,,
+sc_026c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_026c.fr.srt,3,3,,2
+sc_027a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_027a.de.srt,8,7,8,1 6 7
+sc_027a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_027a.en.srt,8,7,8,
+sc_027a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_027a.fr.srt,8,7,8,1 2 3 4
+sc_029a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_029a.de.srt,21,19,9 21,3 7 8 10 20
+sc_029a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_029a.en.srt,21,20,21,
+sc_029a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_029a.fr.srt,21,17,4 9 14 21,2 3 5 6 7 8 20
+sc_030a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_030a.de.srt,12,12,,1 2 3 4 6 7 11 12
+sc_030a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_030a.en.srt,12,12,,
+sc_030a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_030a.fr.srt,12,10,2 7,1 3 4 5 6 8 11 12
+sc_030b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_030b.de.srt,3,3,,
+sc_030b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_030b.en.srt,3,3,,
+sc_030b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_030b.fr.srt,3,3,,1 2 3
+sc_030c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_030c.de.srt,3,3,,1
+sc_030c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_030c.en.srt,3,3,,
+sc_030c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_030c.fr.srt,3,2,1,2 3
+sc_031a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_031a.de.srt,13,12,13,1 6 7 11
+sc_031a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_031a.en.srt,13,12,13,
+sc_031a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_031a.fr.srt,13,10,9 11 13,1 3 5 6 7
+sc_032a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_032a.de.srt,1,1,,
+sc_032a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_032a.en.srt,1,1,,
+sc_032a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_032a.fr.srt,1,1,,
+sc_032b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_032b.de.srt,1,1,,
+sc_032b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_032b.en.srt,1,1,,
+sc_032b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_032b.fr.srt,1,1,,1
+sc_034a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034a.de.srt,9,9,,2 3 7
+sc_034a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034a.en.srt,9,9,,
+sc_034a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034a.fr.srt,9,9,,1 4 7 8
+sc_034b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034b.de.srt,9,9,,3 4 7
+sc_034b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034b.en.srt,9,9,,
+sc_034b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034b.fr.srt,9,9,,2 3 4 7 8
+sc_034c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034c.de.srt,3,3,,1 2
+sc_034c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034c.en.srt,3,3,,
+sc_034c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034c.fr.srt,3,3,,
+sc_034d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034d.de.srt,6,5,6,4 5
+sc_034d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034d.en.srt,6,5,6,
+sc_034d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_034d.fr.srt,6,5,6,5
+sc_035a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_035a.de.srt,9,9,,
+sc_035a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_035a.en.srt,9,9,,
+sc_035a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_035a.fr.srt,9,8,3,1 4 8
+sc_036a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_036a.de.srt,2,2,,2
+sc_036a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_036a.en.srt,2,2,,
+sc_036a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_036a.fr.srt,2,2,,1 2
+sc_037a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_037a.de.srt,4,4,,4
+sc_037a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_037a.en.srt,4,4,,
+sc_037a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_037a.fr.srt,4,4,,2 3 4
+sc_039a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_039a.de.srt,21,17,13 16 19 21,2 3 4 7 10 11 17 18 20
+sc_039a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_039a.en.srt,21,16,9 13 16 19 21,
+sc_039a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_039a.fr.srt,21,17,13 17 19 21,1 2 4 5 6 10 11 15 16 18 20
+sc_041a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_041a.de.srt,23,23,,4 14 16
+sc_041a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_041a.en.srt,23,23,,
+sc_041a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_041a.fr.srt,23,23,,2 3 4 5 7 9 10 11 12 13 14 16 18 19 21
+sc_041b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_041b.de.srt,2,2,,1
+sc_041b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_041b.en.srt,2,2,,
+sc_041b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_041b.fr.srt,2,2,,2
+sc_041c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_041c.de.srt,3,2,3,1 2
+sc_041c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_041c.en.srt,3,2,3,
+sc_041c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_041c.fr.srt,3,2,3,1 2
+sc_042a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_042a.de.srt,10,10,,1 4 6
+sc_042a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_042a.en.srt,10,10,,
+sc_042a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_042a.fr.srt,10,10,,1 4 7 8
+sc_043a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_043a.de.srt,12,12,,2 3 5 7 8 10 12
+sc_043a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_043a.en.srt,12,12,,
+sc_043a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_043a.fr.srt,12,10,4 10,1 2 3 5 6 8 9 11 12
+sc_043b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_043b.de.srt,3,3,,1 3
+sc_043b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_043b.en.srt,3,3,,
+sc_043b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_043b.fr.srt,3,3,,1
+sc_043c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_043c.de.srt,2,2,,2
+sc_043c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_043c.en.srt,2,2,,
+sc_043c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_043c.fr.srt,2,2,,1 2
+sc_044a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_044a.de.srt,7,7,,2 3 6
+sc_044a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_044a.en.srt,7,7,,
+sc_044a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_044a.fr.srt,7,6,1,2 3 4 6
+sc_044b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_044b.de.srt,4,3,4,3
+sc_044b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_044b.en.srt,4,3,4,
+sc_044b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_044b.fr.srt,4,3,4,1 2
+sc_044c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_044c.de.srt,2,1,2,1
+sc_044c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_044c.en.srt,2,1,2,
+sc_044c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_044c.fr.srt,2,1,2,1
+sc_045a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_045a.de.srt,8,8,,1 2 3 7
+sc_045a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_045a.en.srt,8,8,,
+sc_045a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_045a.fr.srt,8,8,,1 3 4 5 6 7 8
+sc_047a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_047a.de.srt,17,17,,5 6 7 8 10 12 15 16 17
+sc_047a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_047a.en.srt,17,17,,
+sc_047a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_047a.fr.srt,17,17,,1 2 7 8 10 12 16
+sc_050d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050d.de.srt,8,8,,1 2 6 8
+sc_050d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050d.en.srt,8,8,,
+sc_050d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050d.fr.srt,8,8,,1 4 5 8
+sc_050e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050e.de.srt,2,2,,
+sc_050e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050e.en.srt,2,2,,
+sc_050e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050e.fr.srt,2,2,,1
+sc_050f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050f.de.srt,2,2,,
+sc_050f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050f.en.srt,2,2,,
+sc_050f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050f.fr.srt,2,2,,1
+sc_050g.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050g.de.srt,2,2,,
+sc_050g.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050g.en.srt,2,2,,
+sc_050g.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050g.fr.srt,2,2,,1
+sc_050h.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050h.de.srt,7,7,,1 4 5
+sc_050h.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050h.en.srt,7,7,,
+sc_050h.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050h.fr.srt,7,7,,1 3 6
+sc_050i.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050i.de.srt,11,11,,1 2 3 4 9 11
+sc_050i.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050i.en.srt,11,11,,
+sc_050i.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050i.fr.srt,11,9,4 6,1 3 5 7 9 10 11
+sc_050j.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050j.de.srt,5,5,,1 2 3 4
+sc_050j.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050j.en.srt,5,5,,
+sc_050j.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050j.fr.srt,5,5,,2 4
+sc_050k.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050k.de.srt,2,2,,1
+sc_050k.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050k.en.srt,2,2,,
+sc_050k.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_050k.fr.srt,2,2,,1 2
+sc_051a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_051a.de.srt,14,14,,1 2 3 5 8 10 12 14
+sc_051a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_051a.en.srt,14,14,,
+sc_051a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_051a.fr.srt,14,13,3,4 7 8 10 11 12 13
+sc_053a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_053a.de.srt,3,2,3,1
+sc_053a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_053a.en.srt,3,2,3,
+sc_053a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_053a.fr.srt,3,2,3,1 2
+sc_054a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_054a.de.srt,3,3,,1
+sc_054a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_054a.en.srt,3,3,,
+sc_054a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_054a.fr.srt,3,3,,
+sc_054b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_054b.de.srt,3,3,,1 3
+sc_054b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_054b.en.srt,3,3,,
+sc_054b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_054b.fr.srt,3,3,,1 2
+sc_054c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_054c.de.srt,5,4,5,1 2 3
+sc_054c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_054c.en.srt,5,4,5,
+sc_054c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_054c.fr.srt,5,4,5,2 3
+sc_056a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_056a.de.srt,21,21,,1 4 5 6 9 16 21
+sc_056a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_056a.en.srt,21,21,,
+sc_056a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_056a.fr.srt,21,19,3 18,1 2 4 6 11 13 15 16 19
+sc_056b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_056b.de.srt,12,11,12,2 6 9 11
+sc_056b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_056b.en.srt,12,11,12,
+sc_056b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_056b.fr.srt,12,10,10 12,2 4 5 7 8 9 11
+sc_056c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_056c.de.srt,5,4,5,1 4
+sc_056c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_056c.en.srt,5,4,5,
+sc_056c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_056c.fr.srt,5,4,5,3
+sc_058a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_058a.de.srt,6,6,,1 4 5 6
+sc_058a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_058a.en.srt,6,6,,
+sc_058a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_058a.fr.srt,6,6,,3
+sc_058b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_058b.de.srt,5,4,3,1
+sc_058b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_058b.en.srt,5,4,3,
+sc_058b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_058b.fr.srt,5,3,3 4,2
+sc_058c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_058c.de.srt,6,5,4,2
+sc_058c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_058c.en.srt,6,5,4,
+sc_058c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_058c.fr.srt,6,5,4,1 2
+sc_060a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060a.de.srt,8,8,,1 2 6 8
+sc_060a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060a.en.srt,8,8,,
+sc_060a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060a.fr.srt,8,8,,1 2 5 6
+sc_060b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060b.de.srt,3,3,,1 3
+sc_060b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060b.en.srt,3,3,,
+sc_060b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060b.fr.srt,3,3,,1 3
+sc_060c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060c.de.srt,7,7,,1 2 3 4 6 7
+sc_060c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060c.en.srt,7,7,,
+sc_060c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060c.fr.srt,7,7,,1 2 5
+sc_060e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060e.de.srt,4,4,,1 2 4
+sc_060e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060e.en.srt,4,4,,
+sc_060e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060e.fr.srt,4,4,,3 4
+sc_060f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060f.de.srt,4,4,,3
+sc_060f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060f.en.srt,4,4,,
+sc_060f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060f.fr.srt,4,4,,2 3
+sc_060g.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060g.de.srt,6,6,,2
+sc_060g.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060g.en.srt,6,6,,
+sc_060g.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_060g.fr.srt,6,6,,1 2 3 5
+sc_061a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_061a.de.srt,3,3,,
+sc_061a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_061a.en.srt,3,3,,
+sc_061a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_061a.fr.srt,3,3,,1 2
+sc_061b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_061b.de.srt,4,4,,
+sc_061b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_061b.en.srt,4,4,,
+sc_061b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_061b.fr.srt,4,4,,2 3 4
+sc_061c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_061c.de.srt,5,4,5,3 4
+sc_061c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_061c.en.srt,5,4,5,
+sc_061c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_061c.fr.srt,5,4,5,2 3 4
+sc_063a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_063a.de.srt,7,6,7,3 5
+sc_063a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_063a.en.srt,7,6,7,
+sc_063a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_063a.fr.srt,7,6,7,1 2 3 4 6
+sc_067a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_067a.de.srt,4,3,4,2 3
+sc_067a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_067a.en.srt,4,3,4,
+sc_067a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_067a.fr.srt,4,3,4,2 3
+sc_068a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_068a.de.srt,8,8,,3 8
+sc_068a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_068a.en.srt,8,8,,
+sc_068a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_068a.fr.srt,8,8,,1 2 3 4
+sc_068b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_068b.de.srt,1,1,,
+sc_068b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_068b.en.srt,1,1,,
+sc_068b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_068b.fr.srt,1,1,,
+sc_068c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_068c.de.srt,3,3,,2
+sc_068c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_068c.en.srt,3,3,,
+sc_068c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_068c.fr.srt,3,3,,1 2 3
+sc_069a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_069a.de.srt,14,13,1,2 4 7 8 10 11 12
+sc_069a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_069a.en.srt,14,14,,
+sc_069a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_069a.fr.srt,14,13,1,3 4 5 6 9 10 12 13
+sc_069b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_069b.de.srt,5,5,,2
+sc_069b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_069b.en.srt,5,5,,
+sc_069b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_069b.fr.srt,5,5,,1 3 5
+sc_069c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_069c.de.srt,3,3,,2
+sc_069c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_069c.en.srt,3,3,,
+sc_069c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_069c.fr.srt,3,3,,
+sc_070a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_070a.de.srt,7,7,,4 7
+sc_070a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_070a.en.srt,7,7,,
+sc_070a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_070a.fr.srt,7,7,,2 4
+sc_070b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_070b.de.srt,4,3,4,
+sc_070b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_070b.en.srt,4,3,4,
+sc_070b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_070b.fr.srt,4,3,4,2 3
+sc_070c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_070c.de.srt,4,3,4,1 2 3
+sc_070c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_070c.en.srt,4,3,4,
+sc_070c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_070c.fr.srt,4,3,4,
+sc_071a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_071a.de.srt,4,3,4,1 2 3
+sc_071a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_071a.en.srt,4,3,4,
+sc_071a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_071a.fr.srt,4,3,4,2
+sc_071b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_071b.de.srt,7,6,7,1 2 3 5
+sc_071b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_071b.en.srt,7,6,7,
+sc_071b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_071b.fr.srt,7,6,7,3 4 6
+sc_072a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_072a.de.srt,18,17,18,1 3 9 10 14
+sc_072a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_072a.en.srt,18,17,18,
+sc_072a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_072a.fr.srt,18,17,18,1 2 6 9 10 11 12 15
+sc_073a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_073a.de.srt,3,3,,1
+sc_073a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_073a.en.srt,3,3,,
+sc_073a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_073a.fr.srt,3,3,,1 3
+sc_073b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_073b.de.srt,2,2,,2
+sc_073b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_073b.en.srt,2,2,,
+sc_073b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_073b.fr.srt,2,2,,1
+sc_073c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_073c.de.srt,11,10,11,1 3 6 7 8
+sc_073c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_073c.en.srt,11,10,11,
+sc_073c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_073c.fr.srt,11,10,11,1 2 5 6 7 8 9
+sc_075a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_075a.de.srt,15,15,,2 7 8 12 13 14
+sc_075a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_075a.en.srt,15,15,,
+sc_075a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_075a.fr.srt,15,15,,2 3 4 5 6 7 8 10 11 12 13 14 15
+sc_076a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_076a.de.srt,12,12,,6 8 9 12
+sc_076a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_076a.en.srt,12,12,,
+sc_076a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_076a.fr.srt,12,12,,5 6 7 8 9 10
+sc_077a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_077a.de.srt,14,13,14,6 7 9
+sc_077a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_077a.en.srt,14,13,14,
+sc_077a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_077a.fr.srt,14,13,14,1 2 4 6 7 8 9 10 12 13
+sc_080a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_080a.de.srt,20,18,8 20,1 4 7 9 10 13 14
+sc_080a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_080a.en.srt,20,18,8 20,
+sc_080a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_080a.fr.srt,20,19,20,2 3 4 5 8 9 12 15 17 19
+sc_081a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081a.de.srt,4,4,,
+sc_081a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081a.en.srt,4,4,,
+sc_081a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081a.fr.srt,4,4,,1 3
+sc_081b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081b.de.srt,7,7,,1 4 5 6
+sc_081b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081b.en.srt,7,7,,
+sc_081b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081b.fr.srt,7,7,,3 4 5 6
+sc_081c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081c.de.srt,8,7,8,4 5 6 7
+sc_081c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081c.en.srt,8,7,8,
+sc_081c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081c.fr.srt,8,7,8,2 5 6 7
+sc_081d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081d.de.srt,4,3,4,2
+sc_081d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081d.en.srt,4,3,4,
+sc_081d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_081d.fr.srt,4,3,4,2
+sc_082a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_082a.de.srt,10,9,10,1
+sc_082a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_082a.en.srt,10,9,10,
+sc_082a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_082a.fr.srt,10,9,10,2 5 6 8 9
+sc_083a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083a.de.srt,5,5,,5
+sc_083a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083a.en.srt,5,5,,
+sc_083a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083a.fr.srt,5,5,,2 3 4
+sc_083b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083b.de.srt,3,2,3,1
+sc_083b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083b.en.srt,3,2,3,
+sc_083b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083b.fr.srt,3,2,3,1 2
+sc_083c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083c.de.srt,6,5,6,3
+sc_083c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083c.en.srt,6,5,6,
+sc_083c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083c.fr.srt,6,5,6,2
+sc_083d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083d.de.srt,5,5,,2 5
+sc_083d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083d.en.srt,5,5,,
+sc_083d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083d.fr.srt,5,5,,2 3 4
+sc_083e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083e.de.srt,3,2,3,1
+sc_083e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083e.en.srt,3,2,3,
+sc_083e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083e.fr.srt,3,2,3,1 2
+sc_083f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083f.de.srt,6,5,6,3
+sc_083f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083f.en.srt,6,5,6,
+sc_083f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_083f.fr.srt,6,5,6,2
+sc_084a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084a.de.srt,11,11,,5 10 11
+sc_084a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084a.en.srt,11,11,,
+sc_084a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084a.fr.srt,11,11,,2 3 10 11
+sc_084b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084b.de.srt,1,1,,1
+sc_084b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084b.en.srt,1,1,,
+sc_084b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084b.fr.srt,1,1,,1
+sc_084c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084c.de.srt,1,1,,1
+sc_084c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084c.en.srt,1,1,,
+sc_084c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084c.fr.srt,1,1,,
+sc_084d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084d.de.srt,3,3,,
+sc_084d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084d.en.srt,3,3,,
+sc_084d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084d.fr.srt,3,3,,1 2
+sc_084e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084e.de.srt,1,1,,
+sc_084e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084e.en.srt,1,1,,
+sc_084e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084e.fr.srt,1,1,,
+sc_084f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084f.de.srt,1,1,,
+sc_084f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084f.en.srt,1,1,,
+sc_084f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084f.fr.srt,1,1,,
+sc_084g.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084g.de.srt,3,3,,2
+sc_084g.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084g.en.srt,3,3,,2
+sc_084g.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084g.fr.srt,3,3,,2
+sc_084h.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084h.de.srt,2,2,,1 2
+sc_084h.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084h.en.srt,2,2,,
+sc_084h.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084h.fr.srt,2,2,,2
+sc_084i.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084i.de.srt,2,2,,1 2
+sc_084i.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084i.en.srt,2,2,,
+sc_084i.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084i.fr.srt,2,2,,2
+sc_084j.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084j.de.srt,21,20,6,2 3 4 5 7 8 10 12 14 16 18 19 20 21
+sc_084j.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084j.en.srt,21,20,6,
+sc_084j.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084j.fr.srt,21,20,6,1 2 3 5 9 10 11 13 17 19 20 21
+sc_084k.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084k.de.srt,4,4,,
+sc_084k.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084k.en.srt,4,4,,
+sc_084k.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084k.fr.srt,4,4,,
+sc_084l.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084l.de.srt,3,3,,1
+sc_084l.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084l.en.srt,3,3,,
+sc_084l.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_084l.fr.srt,3,3,,1
+sc_085a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_085a.de.srt,21,20,21,4 6 9 11 13 16 18 19
+sc_085a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_085a.en.srt,21,20,21,
+sc_085a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_085a.fr.srt,21,20,21,3 6 7 8 11 12 14 15 16 17
+sc_087a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_087a.de.srt,6,6,,1 2
+sc_087a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_087a.en.srt,6,6,,
+sc_087a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_087a.fr.srt,6,6,,1 4 5
+sc_087b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_087b.de.srt,10,10,,1 2 4 5 6 7 8 9
+sc_087b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_087b.en.srt,10,10,,
+sc_087b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_087b.fr.srt,10,10,,1 2 4 6 8 9
+sc_087c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_087c.de.srt,1,1,,1
+sc_087c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_087c.en.srt,1,1,,
+sc_087c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_087c.fr.srt,1,1,,
+sc_088a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_088a.de.srt,11,10,11,1 3 4 8 10
+sc_088a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_088a.en.srt,11,10,11,
+sc_088a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_088a.fr.srt,11,10,11,1 4 5 7 8 9
+sc_091a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_091a.de.srt,21,17,7 10 12 21,5 9 13 14 15 16
+sc_091a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_091a.en.srt,21,17,7 10 12 21,
+sc_091a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_091a.fr.srt,21,18,7 10 21,3 4 6 8 9 12 13 14 16 17 19
+sc_095a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_095a.de.srt,9,8,3,2 7
+sc_095a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_095a.en.srt,9,8,3,
+sc_095a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_095a.fr.srt,9,8,3,2 4 6 7 8
+sc_095b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_095b.de.srt,5,4,5,1 4
+sc_095b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_095b.en.srt,5,4,5,
+sc_095b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_095b.fr.srt,5,4,5,1 2
+sc_095c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_095c.de.srt,7,6,7,3 6
+sc_095c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_095c.en.srt,7,6,7,
+sc_095c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_095c.fr.srt,7,6,7,1 3
+sc_097a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_097a.de.srt,14,14,,1 3 5 8 12 13
+sc_097a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_097a.en.srt,14,14,,
+sc_097a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_097a.fr.srt,14,14,,1 4 5 7 10 11 14
+sc_097b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_097b.de.srt,7,6,7,1 2
+sc_097b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_097b.en.srt,7,6,7,
+sc_097b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_097b.fr.srt,7,6,7,3
+sc_097c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_097c.de.srt,6,5,6,4
+sc_097c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_097c.en.srt,6,5,6,
+sc_097c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_097c.fr.srt,6,5,6,1 2 3
+sc_098a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_098a.de.srt,49,48,49,6 9 12 13 14 20 21 22 23 24 25 27 28 29 32 33 34 35 36 45 46
+sc_098a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_098a.en.srt,49,48,49,
+sc_098a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_098a.fr.srt,49,48,49,2 3 4 6 7 8 9 10 11 12 15 16 17 18 20 22 24 26 27 28 29 32 33 35 36 37 38 39 40 41 42 44 45
+sc_100a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_100a.de.srt,12,12,,1 2 3 7 9 10
+sc_100a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_100a.en.srt,12,12,,
+sc_100a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_100a.fr.srt,12,10,1 6,2 3 7 9 10
+sc_101a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_101a.de.srt,15,15,,4 7 8 10 12
+sc_101a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_101a.en.srt,15,15,,
+sc_101a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_101a.fr.srt,15,15,,1 2 5 6 7 10 11 12
+sc_103a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_103a.de.srt,20,19,20,1 6 8 9 10 11 12 15 16 18 19
+sc_103a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_103a.en.srt,20,19,20,
+sc_103a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_103a.fr.srt,20,19,20,1 2 4 5 8 12 13 16 18
+sc_104a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_104a.de.srt,15,14,15,1 5 7 10 13 14
+sc_104a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_104a.en.srt,15,14,15,
+sc_104a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_104a.fr.srt,15,14,15,1 2 3 4 5 6 7 8 9 10 12 13 14
+sc_106a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_106a.de.srt,13,12,13,3 6 7 8 9 10 11
+sc_106a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_106a.en.srt,13,12,13,
+sc_106a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_106a.fr.srt,13,12,13,2 3 4 5 6 9 10 12
+sc_110a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_110a.de.srt,7,6,7,2 3 4
+sc_110a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_110a.en.srt,7,6,7,
+sc_110a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_110a.fr.srt,7,6,7,4 5
+sc_111a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_111a.de.srt,13,12,13,5
+sc_111a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_111a.en.srt,13,12,13,
+sc_111a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_111a.fr.srt,13,12,13,2 3 4 7 8 9 10
+sc_112a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_112a.de.srt,25,23,22 25,1 2 4 5 6 9 11 13 17 18 19 20 21 24
+sc_112a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_112a.en.srt,25,24,25,
+sc_112a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_112a.fr.srt,25,24,25,1 2 3 4 5 6 7 8 10 12 13 17 18 20 21 22
+sc_114a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_114a.de.srt,16,16,,1 3 4 5 8 9 11
+sc_114a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_114a.en.srt,16,16,,
+sc_114a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_114a.fr.srt,16,16,,2 3 4 5 6 7 9 10 11 12
+sc_115a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_115a.de.srt,32,31,32,2 3 8 10 13 14 18 20 30
+sc_115a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_115a.en.srt,32,31,32,
+sc_115a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_115a.fr.srt,32,31,32,2 5 6 7 8 9 14 15 17 18 19 21 22 23 24 26 30 31
+sc_116a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_116a.de.srt,15,14,15,3 4 5 6 9 10 11 12
+sc_116a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_116a.en.srt,15,14,15,
+sc_116a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_116a.fr.srt,15,14,15,2 4 6 8 10 12 13
+sc_117a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_117a.de.srt,14,13,14,2 9
+sc_117a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_117a.en.srt,14,13,14,
+sc_117a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_117a.fr.srt,14,13,14,1 3 4 5 11
+sc_118a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_118a.de.srt,4,3,4,2
+sc_118a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_118a.en.srt,4,3,4,
+sc_118a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_118a.fr.srt,4,3,4,2
+sc_120a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_120a.de.srt,9,9,,2 4 5 8 9
+sc_120a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_120a.en.srt,9,8,9,
+sc_120a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_120a.fr.srt,9,8,9,1 2 3 4 8
+sc_121a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_121a.de.srt,7,6,7,3 5 6
+sc_121a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_121a.en.srt,7,6,7,
+sc_121a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_121a.fr.srt,7,6,7,4 5 6
+sc_124a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_124a.de.srt,13,12,13,3 4 5 7 12
+sc_124a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_124a.en.srt,13,12,13,
+sc_124a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_124a.fr.srt,13,12,13,3 5 7 8
+sc_125a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_125a.de.srt,7,7,,2
+sc_125a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_125a.en.srt,7,7,,
+sc_125a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_125a.fr.srt,7,7,,2 3 5
+sc_125b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_125b.de.srt,7,7,,4 5 7
+sc_125b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_125b.en.srt,7,7,,
+sc_125b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_125b.fr.srt,7,7,,4 5 6
+sc_125c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_125c.de.srt,5,5,,4 5
+sc_125c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_125c.en.srt,5,5,,
+sc_125c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_125c.fr.srt,5,5,,2 3 5
+sc_127a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127a.de.srt,10,9,10,4 9
+sc_127a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127a.en.srt,10,9,10,
+sc_127a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127a.fr.srt,10,9,10,1 3 6 7 9
+sc_127b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127b.de.srt,4,4,,1 3
+sc_127b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127b.en.srt,4,4,,
+sc_127b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127b.fr.srt,4,4,,1 3 4
+sc_127c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127c.de.srt,9,8,9,1 2 3 4 6
+sc_127c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127c.en.srt,9,8,9,
+sc_127c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127c.fr.srt,9,8,9,1 2 4 6
+sc_127d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127d.de.srt,9,8,9,
+sc_127d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127d.en.srt,9,8,9,
+sc_127d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_127d.fr.srt,9,8,9,1 2 3 4 6
+sc_128a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_128a.de.srt,16,16,,1 4 5 8 10 11 12 15
+sc_128a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_128a.en.srt,16,16,,
+sc_128a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_128a.fr.srt,16,16,,1 4 8 10 12 13 15 16
+sc_128b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_128b.de.srt,7,6,6,
+sc_128b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_128b.en.srt,7,7,,
+sc_128b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_128b.fr.srt,7,6,6,2 3
+sc_128c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_128c.de.srt,5,5,,2 3
+sc_128c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_128c.en.srt,5,5,,
+sc_128c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_128c.fr.srt,5,5,,1 4
+sc_130a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130a.de.srt,8,8,,1 4 6 7 8
+sc_130a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130a.en.srt,8,8,,
+sc_130a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130a.fr.srt,8,8,,1 2 3 6
+sc_130b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130b.de.srt,1,1,,
+sc_130b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130b.en.srt,1,1,,
+sc_130b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130b.fr.srt,1,1,,
+sc_130c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130c.de.srt,2,1,2,
+sc_130c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130c.en.srt,2,1,2,
+sc_130c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130c.fr.srt,2,1,2,1
+sc_130d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130d.de.srt,17,16,17,3 4 5 6 7 8 12 13 15
+sc_130d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130d.en.srt,17,16,17,
+sc_130d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_130d.fr.srt,17,16,17,2 3 5 7 12 13 14 15 16
+sc_132a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_132a.de.srt,50,49,50,2 4 5 7 9 10 12 16 17 22 23 24 25 26 29 30 31 35 36 38 40 41 43 44 46
+sc_132a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_132a.en.srt,50,49,50,
+sc_132a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_132a.fr.srt,50,49,50,1 2 4 5 6 7 8 9 11 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 33 34 36 38 39 40 42 43 44 45 47
+sc_134a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_134a.de.srt,30,29,6,9 16 17 18 20 22 25 27 28 29 30
+sc_134a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_134a.en.srt,30,30,,
+sc_134a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_134a.fr.srt,30,30,,2 4 8 9 12 13 14 16 17 18 19 20 22 23 24 25 29 30
+sc_134b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_134b.de.srt,4,3,4,1 3
+sc_134b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_134b.en.srt,4,3,4,
+sc_134b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_134b.fr.srt,4,3,4,1 2
+sc_134c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_134c.de.srt,5,4,5,
+sc_134c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_134c.en.srt,5,4,5,
+sc_134c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_134c.fr.srt,5,4,5,1 4
+sc_135a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_135a.de.srt,15,15,,8 10 15
+sc_135a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_135a.en.srt,15,15,,
+sc_135a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_135a.fr.srt,15,15,,4 7 8 9 10 15
+sc_135b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_135b.de.srt,2,2,,
+sc_135b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_135b.en.srt,2,2,,
+sc_135b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_135b.fr.srt,2,2,,1
+sc_135c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_135c.de.srt,1,1,,
+sc_135c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_135c.en.srt,1,1,,
+sc_135c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_135c.fr.srt,1,1,,1
+sc_137a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_137a.de.srt,14,13,14,1 2 3 4 12 13
+sc_137a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_137a.en.srt,14,13,14,
+sc_137a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_137a.fr.srt,14,13,14,1 2 4 7 8 10 11
+sc_137b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_137b.de.srt,9,8,9,1 3 7 8
+sc_137b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_137b.en.srt,9,8,9,
+sc_137b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_137b.fr.srt,9,8,9,1 3 4 5 6
+sc_139a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_139a.de.srt,13,12,13,3 5 8 9 10 11
+sc_139a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_139a.en.srt,13,12,13,
+sc_139a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_139a.fr.srt,13,12,13,1 2 3 4 5 7 8 10 11 12
+sc_140a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_140a.de.srt,4,3,4,
+sc_140a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_140a.en.srt,4,3,4,
+sc_140a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_140a.fr.srt,4,3,4,1
+sc_142a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_142a.de.srt,19,19,,2 4 6 13 18 19
+sc_142a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_142a.en.srt,19,19,,
+sc_142a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_142a.fr.srt,19,19,,1 2 3 4 5 6 7 8 9 11 12 13 15 18 19
+sc_143a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_143a.de.srt,2,2,,
+sc_143a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_143a.en.srt,2,2,,
+sc_143a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_143a.fr.srt,2,2,,
+sc_143b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_143b.de.srt,12,11,12,2 3 5 7 8 10
+sc_143b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_143b.en.srt,12,11,12,
+sc_143b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_143b.fr.srt,12,11,12,5 8 11
+sc_144a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_144a.de.srt,6,6,,2 3 5
+sc_144a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_144a.en.srt,6,6,,
+sc_144a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_144a.fr.srt,6,6,,1 3
+sc_144b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_144b.de.srt,3,2,3,1
+sc_144b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_144b.en.srt,3,2,3,
+sc_144b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_144b.fr.srt,3,2,3,1
+sc_144c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_144c.de.srt,3,3,,
+sc_144c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_144c.en.srt,3,2,3,
+sc_144c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_144c.fr.srt,3,2,3,1
+sc_145a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_145a.de.srt,10,9,10,3 4 7 8
+sc_145a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_145a.en.srt,10,9,10,
+sc_145a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_145a.fr.srt,10,9,10,1 2 3 4 5 6 8
+sc_147a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_147a.de.srt,11,10,11,3 5 7 8 9 10
+sc_147a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_147a.en.srt,11,10,11,
+sc_147a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_147a.fr.srt,11,10,11,2 5 6 7 8 9 10
+sc_148a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_148a.de.srt,4,3,4,1 2 3
+sc_148a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_148a.en.srt,4,3,4,
+sc_148a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_148a.fr.srt,4,3,4,2 3
+sc_148b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_148b.de.srt,7,6,7,1 3
+sc_148b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_148b.en.srt,7,6,7,
+sc_148b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_148b.fr.srt,7,6,7,2 3 4 5
+sc_148c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_148c.de.srt,5,4,5,2
+sc_148c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_148c.en.srt,5,4,5,
+sc_148c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_148c.fr.srt,5,4,5,
+sc_149a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_149a.de.srt,21,20,21,2 3 5 6 18
+sc_149a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_149a.en.srt,21,20,21,
+sc_149a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_149a.fr.srt,21,20,21,2 3 4 5 6 7 8 9 14 16
+sc_151a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_151a.de.srt,9,9,,2 5 8 9
+sc_151a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_151a.en.srt,9,9,,
+sc_151a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_151a.fr.srt,9,9,,5 6 7 8
+sc_153a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_153a.de.srt,8,7,8,3 4 6
+sc_153a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_153a.en.srt,8,7,8,
+sc_153a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_153a.fr.srt,8,7,8,3 4 6 7
+sc_153b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_153b.de.srt,3,2,3,
+sc_153b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_153b.en.srt,3,2,3,
+sc_153b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_153b.fr.srt,3,2,3,
+sc_153c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_153c.de.srt,3,2,3,
+sc_153c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_153c.en.srt,3,2,3,
+sc_153c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_153c.fr.srt,3,2,3,2
+sc_154a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_154a.de.srt,4,4,,2 3
+sc_154a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_154a.en.srt,4,4,,
+sc_154a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_154a.fr.srt,4,4,,1 3
+sc_154b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_154b.de.srt,1,1,,
+sc_154b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_154b.en.srt,1,1,,
+sc_154b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_154b.fr.srt,1,1,,1
+sc_154c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_154c.de.srt,5,4,5,1
+sc_154c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_154c.en.srt,5,4,5,
+sc_154c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_154c.fr.srt,5,4,5,3 4
+sc_155a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_155a.de.srt,4,4,,2 3
+sc_155a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_155a.en.srt,4,4,,
+sc_155a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_155a.fr.srt,4,4,,3
+sc_155b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_155b.de.srt,1,1,,1
+sc_155b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_155b.en.srt,1,1,,
+sc_155b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_155b.fr.srt,1,1,,
+sc_155c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_155c.de.srt,7,6,7,2 4 6
+sc_155c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_155c.en.srt,7,6,7,
+sc_155c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_155c.fr.srt,7,6,7,2 3 4 6
+sc_156a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_156a.de.srt,3,3,,2 3
+sc_156a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_156a.en.srt,3,3,,
+sc_156a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_156a.fr.srt,3,3,,1 3
+sc_156b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_156b.de.srt,5,5,,2 4
+sc_156b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_156b.en.srt,5,5,,
+sc_156b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_156b.fr.srt,5,5,,2 4 5
+sc_156c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_156c.de.srt,4,3,4,
+sc_156c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_156c.en.srt,4,3,4,
+sc_156c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_156c.fr.srt,4,3,4,
+sc_158a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_158a.de.srt,7,6,7,
+sc_158a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_158a.en.srt,7,6,7,
+sc_158a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_158a.fr.srt,7,6,7,6
+sc_159a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_159a.de.srt,4,4,,
+sc_159a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_159a.en.srt,4,4,,
+sc_159a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_159a.fr.srt,4,4,,1 2
+sc_159b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_159b.de.srt,1,1,,
+sc_159b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_159b.en.srt,1,1,,
+sc_159b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_159b.fr.srt,1,1,,1
+sc_159c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_159c.de.srt,13,12,13,1 6 7 8 9 10 12
+sc_159c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_159c.en.srt,13,12,13,
+sc_159c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_159c.fr.srt,13,12,13,1 2 4 5 6 9 10 11
+sc_160a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_160a.de.srt,9,9,,1 3 5 6 8
+sc_160a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_160a.en.srt,9,9,,
+sc_160a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_160a.fr.srt,9,9,,1 2 5 6 7
+sc_163a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163a.de.srt,7,7,,1 2 6
+sc_163a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163a.en.srt,7,7,,
+sc_163a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163a.fr.srt,7,7,,1 2 3 4
+sc_163b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163b.de.srt,6,6,,1 2 5
+sc_163b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163b.en.srt,6,6,,
+sc_163b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163b.fr.srt,6,6,,2 3 5
+sc_163c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163c.de.srt,2,1,2,
+sc_163c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163c.en.srt,2,1,2,
+sc_163c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163c.fr.srt,2,1,2,1
+sc_163d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163d.de.srt,4,3,4,1 3
+sc_163d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163d.en.srt,4,3,4,
+sc_163d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_163d.fr.srt,4,3,4,1 2 3
+sc_164a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_164a.de.srt,11,10,11,7 8 9
+sc_164a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_164a.en.srt,11,10,11,
+sc_164a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_164a.fr.srt,11,10,11,3 4 6 9
+sc_165a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165a.de.srt,2,2,,
+sc_165a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165a.en.srt,2,2,,
+sc_165a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165a.fr.srt,2,2,,1 2
+sc_165b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165b.de.srt,3,3,,
+sc_165b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165b.en.srt,3,3,,
+sc_165b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165b.fr.srt,3,3,,1 2
+sc_165c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165c.de.srt,7,7,,6
+sc_165c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165c.en.srt,7,7,,
+sc_165c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165c.fr.srt,7,7,,1 2 3 5 7
+sc_165d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165d.de.srt,7,6,7,1 5 6
+sc_165d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165d.en.srt,7,6,7,
+sc_165d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165d.fr.srt,7,6,7,1 2 3 5
+sc_165e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165e.de.srt,4,3,4,3
+sc_165e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165e.en.srt,4,3,4,
+sc_165e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_165e.fr.srt,4,3,4,2 3
+sc_167a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_167a.de.srt,10,10,,1 2 3 4 7 8
+sc_167a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_167a.en.srt,10,10,,
+sc_167a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_167a.fr.srt,10,10,,5 7 8
+sc_167b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_167b.de.srt,6,6,,
+sc_167b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_167b.en.srt,6,6,,
+sc_167b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_167b.fr.srt,6,6,,2 3 4 5
+sc_167c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_167c.de.srt,5,4,5,
+sc_167c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_167c.en.srt,5,4,5,
+sc_167c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_167c.fr.srt,5,4,5,1 3
+sc_169a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_169a.de.srt,10,9,9,3 4 8
+sc_169a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_169a.en.srt,10,9,9,
+sc_169a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_169a.fr.srt,10,8,9 10,3 4 6
+sc_170a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_170a.de.srt,13,13,,2 4 5 6 7 8 11 12
+sc_170a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_170a.en.srt,13,12,13,
+sc_170a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_170a.fr.srt,13,12,13,4 5 6 7 8 9 10 11 12
+sc_171a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_171a.de.srt,39,38,39,2 6 20 21 22 23 24 26 27 37
+sc_171a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_171a.en.srt,39,38,39,
+sc_171a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_171a.fr.srt,39,38,39,2 4 5 7 8 9 10 11 13 14 15 16 17 19 21 22 23 24 25 26 28 29 30 31 33 34 36
+sc_173a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_173a.de.srt,10,10,,2 6 8 9
+sc_173a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_173a.en.srt,10,10,,
+sc_173a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_173a.fr.srt,10,10,,1 2 3 4 5 6 7
+sc_175a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_175a.de.srt,8,8,,1 3 4 5 6 7 8
+sc_175a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_175a.en.srt,8,8,,
+sc_175a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_175a.fr.srt,8,8,,2 3 5 6
+sc_178a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_178a.de.srt,21,19,3 21,5 6 10 11 12 14 18 20
+sc_178a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_178a.en.srt,21,19,3 21,
+sc_178a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_178a.fr.srt,21,19,3 21,1 6 7 10 11 12 13 14 15 16 17 19 20
+sc_178b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_178b.de.srt,5,4,5,1 3 4
+sc_178b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_178b.en.srt,5,4,5,
+sc_178b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_178b.fr.srt,5,4,5,2 4
+sc_178c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_178c.de.srt,6,5,6,1 2 3 5
+sc_178c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_178c.en.srt,6,5,6,
+sc_178c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_178c.fr.srt,6,5,6,5
+sc_182a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_182a.de.srt,9,8,9,4 5 7
+sc_182a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_182a.en.srt,9,8,9,
+sc_182a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_182a.fr.srt,9,8,9,1 2 3 5 6
+sc_184a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_184a.de.srt,13,11,2 13,7 8
+sc_184a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_184a.en.srt,13,11,2 13,
+sc_184a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_184a.fr.srt,13,11,2 13,4 5 8 11
+sc_185a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_185a.de.srt,6,5,6,1 4
+sc_185a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_185a.en.srt,6,5,6,
+sc_185a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_185a.fr.srt,6,5,6,
+sc_186a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_186a.de.srt,11,11,,4 5 6 7 8 9 11
+sc_186a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_186a.en.srt,11,11,,
+sc_186a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_186a.fr.srt,11,11,,1 3 4 6 7 8 9 10
+sc_186b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_186b.de.srt,5,4,5,2 4
+sc_186b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_186b.en.srt,5,4,5,
+sc_186b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_186b.fr.srt,5,4,5,1 2 4
+sc_186c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_186c.de.srt,3,2,3,
+sc_186c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_186c.en.srt,3,2,3,
+sc_186c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_186c.fr.srt,3,2,3,
+sc_200a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200a.de.srt,2,2,,
+sc_200a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200a.en.srt,2,2,,
+sc_200a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200a.fr.srt,2,2,,1 2
+sc_200b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200b.de.srt,2,2,,2
+sc_200b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200b.en.srt,2,2,,
+sc_200b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200b.fr.srt,2,2,,
+sc_200c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200c.de.srt,2,2,,1
+sc_200c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200c.en.srt,2,2,,
+sc_200c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200c.fr.srt,2,2,,
+sc_200d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200d.de.srt,2,2,,2
+sc_200d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200d.en.srt,2,2,,
+sc_200d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200d.fr.srt,2,2,,2
+sc_200e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200e.de.srt,2,2,,2
+sc_200e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200e.en.srt,2,2,,
+sc_200e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200e.fr.srt,2,2,,
+sc_200f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200f.de.srt,3,3,,2
+sc_200f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200f.en.srt,3,3,,
+sc_200f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200f.fr.srt,3,3,,3
+sc_200g.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200g.de.srt,1,1,,1
+sc_200g.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200g.en.srt,1,1,,
+sc_200g.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200g.fr.srt,1,1,,
+sc_200h.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200h.de.srt,2,2,,2
+sc_200h.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200h.en.srt,2,2,,
+sc_200h.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200h.fr.srt,2,2,,
+sc_200i.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200i.de.srt,2,1,2,1
+sc_200i.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200i.en.srt,2,1,2,
+sc_200i.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_200i.fr.srt,2,1,2,
+sc_207f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207f.de.srt,2,2,,1
+sc_207f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207f.en.srt,2,2,,
+sc_207f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207f.fr.srt,2,2,,1
+sc_207g.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207g.de.srt,3,2,3,
+sc_207g.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207g.en.srt,3,2,3,
+sc_207g.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207g.fr.srt,3,2,3,1
+sc_207h.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207h.de.srt,2,1,2,1
+sc_207h.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207h.en.srt,2,1,2,
+sc_207h.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207h.fr.srt,2,1,2,1
+sc_207i.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207i.de.srt,2,1,2,1
+sc_207i.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207i.en.srt,2,1,2,
+sc_207i.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207i.fr.srt,2,1,2,1
+sc_207j.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207j.de.srt,4,3,4,3
+sc_207j.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207j.en.srt,4,3,4,
+sc_207j.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207j.fr.srt,4,3,4,1 2
+sc_207k.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207k.de.srt,3,2,3,
+sc_207k.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207k.en.srt,3,2,3,
+sc_207k.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207k.fr.srt,3,2,3,1 2
+sc_207l.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207l.de.srt,3,2,3,
+sc_207l.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207l.en.srt,3,2,3,
+sc_207l.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207l.fr.srt,3,2,3,1
+sc_207m.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207m.de.srt,2,2,,1
+sc_207m.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207m.en.srt,2,2,,
+sc_207m.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207m.fr.srt,2,2,,1 2
+sc_207n.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207n.de.srt,4,3,4,2
+sc_207n.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207n.en.srt,4,3,4,
+sc_207n.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207n.fr.srt,4,3,4,1
+sc_207o.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207o.de.srt,4,2,2 4,
+sc_207o.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207o.en.srt,4,2,2 4,
+sc_207o.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207o.fr.srt,4,2,2 4,
+sc_207p.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207p.de.srt,5,3,3 5,2
+sc_207p.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207p.en.srt,5,3,3 5,
+sc_207p.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_207p.fr.srt,5,3,3 5,
+sc_209f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_209f.de.srt,6,5,5,6
+sc_209f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_209f.en.srt,6,5,5,
+sc_209f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_209f.fr.srt,6,5,5,6
+sc_210a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210a.de.srt,1,1,,
+sc_210a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210a.en.srt,1,1,,
+sc_210a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210a.fr.srt,1,1,,
+sc_210b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210b.de.srt,1,1,,
+sc_210b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210b.en.srt,1,1,,
+sc_210b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210b.fr.srt,1,1,,
+sc_210c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210c.de.srt,1,1,,
+sc_210c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210c.en.srt,1,1,,
+sc_210c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210c.fr.srt,1,1,,
+sc_210d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210d.de.srt,1,1,,
+sc_210d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210d.en.srt,1,1,,
+sc_210d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210d.fr.srt,1,1,,
+sc_210e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210e.de.srt,1,1,,
+sc_210e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210e.en.srt,1,1,,
+sc_210e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210e.fr.srt,1,1,,
+sc_210f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210f.de.srt,3,3,,2
+sc_210f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210f.en.srt,3,3,,
+sc_210f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210f.fr.srt,3,3,,1 2
+sc_210g.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210g.de.srt,1,1,,
+sc_210g.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210g.en.srt,1,1,,
+sc_210g.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210g.fr.srt,1,1,,
+sc_210h.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210h.de.srt,1,1,,
+sc_210h.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210h.en.srt,1,1,,
+sc_210h.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210h.fr.srt,1,1,,
+sc_210i.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210i.de.srt,1,1,,
+sc_210i.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210i.en.srt,1,1,,
+sc_210i.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210i.fr.srt,1,1,,
+sc_210j.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210j.de.srt,1,1,,
+sc_210j.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210j.en.srt,1,1,,
+sc_210j.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210j.fr.srt,1,1,,
+sc_210k.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210k.de.srt,1,1,,
+sc_210k.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210k.en.srt,1,1,,
+sc_210k.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_210k.fr.srt,1,1,,
+sc_213a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213a.de.srt,2,2,,
+sc_213a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213a.en.srt,2,2,,
+sc_213a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213a.fr.srt,2,2,,1 2
+sc_213b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213b.de.srt,1,1,,
+sc_213b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213b.en.srt,1,1,,
+sc_213b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213b.fr.srt,1,1,,1
+sc_213c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213c.de.srt,1,1,,
+sc_213c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213c.en.srt,1,1,,
+sc_213c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213c.fr.srt,1,1,,1
+sc_213d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213d.de.srt,1,1,,
+sc_213d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213d.en.srt,1,1,,
+sc_213d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213d.fr.srt,1,1,,1
+sc_213e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213e.de.srt,1,1,,
+sc_213e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213e.en.srt,1,1,,
+sc_213e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213e.fr.srt,1,1,,1
+sc_213f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213f.de.srt,1,1,,
+sc_213f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213f.en.srt,1,1,,
+sc_213f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213f.fr.srt,1,1,,1
+sc_213g.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213g.de.srt,1,1,,
+sc_213g.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213g.en.srt,1,1,,
+sc_213g.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213g.fr.srt,1,1,,1
+sc_213h.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213h.de.srt,1,1,,
+sc_213h.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213h.en.srt,1,1,,
+sc_213h.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213h.fr.srt,1,1,,1
+sc_213i.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213i.de.srt,1,1,,
+sc_213i.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213i.en.srt,1,1,,
+sc_213i.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213i.fr.srt,1,1,,1
+sc_213j.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213j.de.srt,1,1,,
+sc_213j.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213j.en.srt,1,1,,
+sc_213j.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213j.fr.srt,1,1,,1
+sc_213k.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213k.de.srt,2,1,2,
+sc_213k.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213k.en.srt,2,1,2,
+sc_213k.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_213k.fr.srt,2,1,2,
+sc_214a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214a.de.srt,3,3,,
+sc_214a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214a.en.srt,3,3,,
+sc_214a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214a.fr.srt,3,3,,1
+sc_214aa.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214aa.de.srt,3,3,,
+sc_214aa.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214aa.en.srt,3,3,,
+sc_214aa.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214aa.fr.srt,3,3,,2
+sc_214b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214b.de.srt,2,2,,1 2
+sc_214b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214b.en.srt,2,2,,
+sc_214b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214b.fr.srt,2,2,,1
+sc_214bb.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214bb.de.srt,3,3,,
+sc_214bb.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214bb.en.srt,3,3,,
+sc_214bb.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214bb.fr.srt,3,3,,1 2
+sc_214c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214c.de.srt,2,2,,1 2
+sc_214c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214c.en.srt,2,2,,
+sc_214c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214c.fr.srt,2,2,,1
+sc_214cc.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214cc.de.srt,1,1,,1
+sc_214cc.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214cc.en.srt,1,1,,
+sc_214cc.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214cc.fr.srt,1,1,,
+sc_214d.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214d.de.srt,1,1,,
+sc_214d.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214d.en.srt,1,1,,
+sc_214d.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214d.fr.srt,1,1,,
+sc_214dd.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214dd.de.srt,1,1,,
+sc_214dd.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214dd.en.srt,1,1,,
+sc_214dd.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214dd.fr.srt,1,1,,1
+sc_214e.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214e.de.srt,1,1,,1
+sc_214e.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214e.en.srt,1,1,,
+sc_214e.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214e.fr.srt,1,1,,1
+sc_214ee.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214ee.de.srt,1,1,,
+sc_214ee.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214ee.en.srt,1,1,,
+sc_214ee.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214ee.fr.srt,1,1,,1
+sc_214f.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214f.de.srt,2,2,,
+sc_214f.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214f.en.srt,2,2,,
+sc_214f.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214f.fr.srt,2,2,,1 2
+sc_214g.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214g.de.srt,2,2,,
+sc_214g.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214g.en.srt,2,2,,
+sc_214g.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214g.fr.srt,2,2,,1 2
+sc_214h.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214h.de.srt,1,1,,
+sc_214h.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214h.en.srt,1,1,,
+sc_214h.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214h.fr.srt,1,1,,
+sc_214i.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214i.de.srt,2,2,,
+sc_214i.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214i.en.srt,2,2,,
+sc_214i.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214i.fr.srt,2,2,,1 2
+sc_214j.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214j.de.srt,2,2,,
+sc_214j.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214j.en.srt,2,2,,
+sc_214j.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214j.fr.srt,2,2,,1 2
+sc_214k.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214k.de.srt,2,2,,
+sc_214k.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214k.en.srt,2,2,,
+sc_214k.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214k.fr.srt,2,2,,1 2
+sc_214l.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214l.de.srt,2,2,,
+sc_214l.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214l.en.srt,2,2,,
+sc_214l.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214l.fr.srt,2,2,,1 2
+sc_214m.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214m.de.srt,2,2,,1
+sc_214m.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214m.en.srt,2,2,,
+sc_214m.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214m.fr.srt,2,2,,
+sc_214n.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214n.de.srt,1,1,,1
+sc_214n.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214n.en.srt,1,1,,
+sc_214n.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214n.fr.srt,1,1,,1
+sc_214o.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214o.de.srt,3,3,,
+sc_214o.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214o.en.srt,3,3,,
+sc_214o.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214o.fr.srt,3,3,,1
+sc_214p.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214p.de.srt,1,1,,
+sc_214p.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214p.en.srt,1,1,,
+sc_214p.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214p.fr.srt,1,1,,1
+sc_214q.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214q.de.srt,2,2,,1
+sc_214q.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214q.en.srt,2,2,,
+sc_214q.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214q.fr.srt,2,2,,
+sc_214r.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214r.de.srt,2,2,,
+sc_214r.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214r.en.srt,2,2,,
+sc_214r.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214r.fr.srt,2,2,,1
+sc_214s.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214s.de.srt,2,2,,
+sc_214s.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214s.en.srt,2,2,,
+sc_214s.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214s.fr.srt,2,2,,1 2
+sc_214t.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214t.de.srt,2,2,,
+sc_214t.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214t.en.srt,2,2,,
+sc_214t.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214t.fr.srt,2,2,,1 2
+sc_214u.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214u.de.srt,1,1,,
+sc_214u.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214u.en.srt,1,1,,
+sc_214u.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214u.fr.srt,1,1,,
+sc_214v.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214v.de.srt,1,1,,
+sc_214v.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214v.en.srt,1,1,,
+sc_214v.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214v.fr.srt,1,1,,
+sc_214w.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214w.de.srt,1,1,,
+sc_214w.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214w.en.srt,1,1,,
+sc_214w.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214w.fr.srt,1,1,,
+sc_214x.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214x.de.srt,3,3,,2 3
+sc_214x.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214x.en.srt,3,3,,
+sc_214x.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214x.fr.srt,3,3,,1
+sc_214y.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214y.de.srt,1,1,,1
+sc_214y.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214y.en.srt,1,1,,
+sc_214y.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214y.fr.srt,1,1,,
+sc_214z.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214z.de.srt,1,1,,1
+sc_214z.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214z.en.srt,1,1,,
+sc_214z.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_214z.fr.srt,1,1,,
+sc_a018a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a018a.de.srt,7,7,,2 4 5 6
+sc_a018a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a018a.en.srt,7,7,,
+sc_a018a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a018a.fr.srt,7,7,,2 5
+sc_a020a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a020a.de.srt,2,2,,1
+sc_a020a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a020a.en.srt,2,2,,
+sc_a020a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a020a.fr.srt,2,2,,
+sc_a020b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a020b.de.srt,9,9,,2 3
+sc_a020b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a020b.en.srt,9,9,,
+sc_a020b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a020b.fr.srt,9,8,3,5 9
+sc_a020c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a020c.de.srt,6,5,6,5
+sc_a020c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a020c.en.srt,6,5,6,
+sc_a020c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a020c.fr.srt,6,5,6,1 2 4
+sc_a032a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a032a.de.srt,1,1,,
+sc_a032a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a032a.en.srt,1,1,,
+sc_a032a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a032a.fr.srt,1,1,,
+sc_a032b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a032b.de.srt,1,1,,1
+sc_a032b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a032b.en.srt,1,1,,
+sc_a032b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a032b.fr.srt,1,1,,
+sc_a037a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a037a.de.srt,2,2,,2
+sc_a037a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a037a.en.srt,2,2,,
+sc_a037a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a037a.fr.srt,2,2,,1 2
+sc_a045a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a045a.de.srt,11,10,11,3 4 8 10
+sc_a045a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a045a.en.srt,11,10,11,
+sc_a045a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a045a.fr.srt,11,9,4 11,1 5 6 7 8 9
+sc_a054a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a054a.de.srt,8,7,8,6
+sc_a054a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a054a.en.srt,8,7,8,
+sc_a054a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a054a.fr.srt,8,7,8,1 3 4 5
+sc_a058a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a058a.de.srt,11,10,11,1 5 7 10
+sc_a058a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a058a.en.srt,11,10,11,
+sc_a058a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a058a.fr.srt,11,10,11,3 6 7 8 9
+sc_a063a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a063a.de.srt,9,8,9,4 5 7
+sc_a063a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a063a.en.srt,9,8,9,
+sc_a063a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a063a.fr.srt,9,8,9,1 3 4 5 6 7
+sc_a078a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a078a.de.srt,10,9,10,3 5 7
+sc_a078a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a078a.en.srt,10,9,10,
+sc_a078a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a078a.fr.srt,10,9,10,1 5 6 7 8
+sc_a089a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a089a.de.srt,10,9,10,4 5 6 9
+sc_a089a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a089a.en.srt,10,9,10,
+sc_a089a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a089a.fr.srt,10,9,10,1 3 4 6 8
+sc_a091a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a091a.de.srt,9,8,9,3 4 5 7
+sc_a091a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a091a.en.srt,9,8,9,
+sc_a091a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a091a.fr.srt,9,8,9,3 4 5 6 7
+sc_a093a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a093a.de.srt,7,6,7,4 5
+sc_a093a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a093a.en.srt,7,6,7,
+sc_a093a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a093a.fr.srt,7,6,7,3 6
+sc_a122a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a122a.de.srt,14,12,4 14,5 9 11
+sc_a122a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a122a.en.srt,14,11,4 6 14,
+sc_a122a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a122a.fr.srt,14,12,4 14,2 3 5 6 10 11 12
+sc_a149a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a149a.de.srt,11,10,11,9 10
+sc_a149a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a149a.en.srt,11,10,11,
+sc_a149a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a149a.fr.srt,11,10,11,1 2 4 5 6 9
+sc_a151a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a151a.de.srt,9,8,9,4 5 6
+sc_a151a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a151a.en.srt,9,8,9,
+sc_a151a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a151a.fr.srt,9,8,9,3 4 6
+sc_a165a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a165a.de.srt,8,8,,3 5 7 8
+sc_a165a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a165a.en.srt,8,8,,
+sc_a165a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a165a.fr.srt,8,8,,1 3 4 7
+sc_a167a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a167a.de.srt,7,6,6,3 4 5
+sc_a167a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a167a.en.srt,7,6,6,
+sc_a167a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_a167a.fr.srt,7,6,6,3 5
+sc_b064a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b064a.de.srt,12,11,12,4 5 10
+sc_b064a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b064a.en.srt,12,11,12,
+sc_b064a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b064a.fr.srt,12,11,12,3 4 7 8 9 10
+sc_b065a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b065a.de.srt,3,3,,
+sc_b065a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b065a.en.srt,3,3,,
+sc_b065a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b065a.fr.srt,3,3,,1
+sc_b065b.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b065b.de.srt,3,3,,
+sc_b065b.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b065b.en.srt,3,3,,
+sc_b065b.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b065b.fr.srt,3,3,,2 3
+sc_b065c.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b065c.de.srt,9,8,9,1 6 8
+sc_b065c.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b065c.en.srt,9,8,9,
+sc_b065c.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b065c.fr.srt,9,8,9,1 2 4 5 7
+sc_b092a.de.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b092a.de.srt,8,7,8,5
+sc_b092a.en.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b092a.en.srt,8,7,8,
+sc_b092a.fr.srt,4,1,True,True,GOG/Kilrathi_Saga/Master_FMVs_Source/subtitles/sc_b092a.fr.srt,8,7,8,1 3 4 6

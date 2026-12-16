@@ -1,0 +1,11 @@
+{
+  "font": "D:/git/Fonts/jf-openhuninn-2.1.ttf",
+  "family": "jf-openhuninn-2.1",
+  "sha256": "9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825",
+  "reference_height": 1080,
+  "roles": {
+    "subtitle": {"size": 48, "outline": 3, "color": "FFFFFF"},
+    "menu": {"size": 32, "outline": 2, "color": "F2FCFF"},
+    "hud": {"size": 26, "outline": 1.5, "color": "90F3EA"}
+  }
+}

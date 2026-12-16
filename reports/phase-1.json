@@ -1,0 +1,148 @@
+{
+  "GAMEFLOW": {
+    "entries": 81,
+    "compression": {
+      "raw": 22,
+      "refpack": 54,
+      "lzw": 5
+    },
+    "forms": 79,
+    "text_entries": 51,
+    "verified_probe": "GAMEFLOW/24/0/3/0/0/3/2/0/2/0",
+    "records": 1663,
+    "unique": 89,
+    "kinds": {
+      "look": 17,
+      "brf": 29,
+      "titl": 1617
+    }
+  },
+  "MISSIONS": {
+    "entries": 247,
+    "compression": {
+      "raw": 115,
+      "lzw": 17,
+      "refpack": 115
+    },
+    "forms": 219,
+    "text_entries": 119,
+    "verified_probe": "MISSIONS/138/0/4/0/1/0",
+    "records": 3171,
+    "unique": 525,
+    "kinds": {
+      "dmg16": 112,
+      "cock34": 245,
+      "prof": 473,
+      "asks": 49,
+      "text40": 718,
+      "obj32": 1340,
+      "misn": 234
+    }
+  },
+  "DATA/GAMEFLOW": {
+    "files": 45,
+    "records": 1493,
+    "unique": 47,
+    "kinds": {
+      "titl": 1493
+    }
+  },
+  "DATA/PROFILE": {
+    "files": 34,
+    "records": 594,
+    "unique": 334,
+    "kinds": {
+      "prof": 594
+    }
+  },
+  "DATA/PROFILE/sound": {
+    "files": 2,
+    "records": 35,
+    "unique": 35,
+    "kinds": {
+      "prof": 35
+    }
+  },
+  "DATA/OBJECTS": {
+    "files": 1,
+    "records": 0,
+    "unique": 0,
+    "kinds": {}
+  },
+  "game_fonts": {
+    "VSML": {
+      "height": 5,
+      "slots": 770
+    },
+    "VLRG": {
+      "height": 5,
+      "slots": 770
+    },
+    "SSML": {
+      "height": 8,
+      "slots": 770
+    },
+    "SLRG": {
+      "height": 8,
+      "slots": 770
+    },
+    "SUBS": {
+      "height": 17,
+      "slots": 260
+    },
+    "SUBV": {
+      "height": 12,
+      "slots": 300
+    },
+    "GFLG": {
+      "height": 26,
+      "slots": 260
+    },
+    "GFMD": {
+      "height": 17,
+      "slots": 260
+    },
+    "GFSM": {
+      "height": 9,
+      "slots": 380
+    }
+  },
+  "excluded_profile_records": {
+    "fr": 10,
+    "de": 10
+  },
+  "total": {
+    "records": 6956,
+    "unique": 672,
+    "kinds": {
+      "look": 17,
+      "brf": 29,
+      "titl": 3110,
+      "dmg16": 112,
+      "cock34": 245,
+      "prof": 1102,
+      "asks": 49,
+      "text40": 718,
+      "obj32": 1340,
+      "misn": 234
+    }
+  },
+  "wc1_conversion": {
+    "Nightgazer-12B-12px.bdf": {
+      "records": 17183,
+      "nonblank": 17084,
+      "verified": "銀河飛將「虎之心」：…",
+      "ascii_nonblank": 0
+    },
+    "Nightgazer-15-15px.bdf": {
+      "records": 17188,
+      "nonblank": 17092,
+      "verified": "銀河飛將「虎之心」：…",
+      "ascii_nonblank": 0
+    }
+  },
+  "polish_manifest": {
+    "delta": 91,
+    "new": 3
+  }
+}
