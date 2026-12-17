@@ -38,11 +38,12 @@ public:
 
     // Draw a centered single line or an explicitly broken subtitle. No auto-shrinking.
     void draw(ID2D1RenderTarget* target, const std::wstring& text, D2D1_RECT_F box,
-              float size, float stroke, UINT32 rgb) const {
+              float size, float stroke, UINT32 rgb,
+              DWRITE_TEXT_ALIGNMENT align = DWRITE_TEXT_ALIGNMENT_CENTER) const {
         ComPtr<IDWriteTextFormat> format;
         checked(factory->CreateTextFormat(family.c_str(), collection.Get(), DWRITE_FONT_WEIGHT_NORMAL,
                 DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, L"zh-TW", &format));
-        checked(format->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER));
+        checked(format->SetTextAlignment(align));
         checked(format->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER));
         checked(format->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP));
         ComPtr<IDWriteTextLayout> layout;

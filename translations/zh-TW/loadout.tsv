@@ -1,0 +1,31 @@
+欄位	原文	正體中文
+Ship	ARROW	飛箭式
+Ship	HELLCAT V	地獄貓五型
+Ship	THUNDERBOLT VII	雷霆七型
+Ship	LONGBOW	長弓式
+Ship	EXCALIBUR	聖劍式
+Point	HARDPOINT:	掛載點
+Loaded	LOADED:	已掛載
+Decoys	DECOYS:	誘餌
+Empty	NONE	空
+Locked	LOCKED	已鎖定
+Item	DUMBFIRE	無導引
+Item	HEATSEEK	熱追蹤
+Item	IMAGE REC	影像辨識
+Item	FRIEND OR FOE	敵我識別
+Item	LEECH	水蛭
+Item	LANCE	長矛
+Item	PORCUPINE	豪豬
+Item	TEMBLOR BOMB	震波彈
+Item	CLOAKING DEVICE	隱形裝置
+Type	TYPE: Missile	類型：飛彈
+Type	TYPE: Torpedo	類型：魚雷
+Type	TYPE: Mine	類型：太空雷
+Type	TYPE: CLASSIFIED	類型：機密
+Value	TACVAL: Low	戰術價值：低
+Value	TACVAL: Medium	戰術價值：中
+Value	TACVAL: High	戰術價值：高
+Value	TACVAL: UNKNOWN	戰術價值：未知
+Value	TACVAL: CAP SHIP	戰術價值：主力艦
+Value	TACVAL: Defensive	戰術價值：防禦
+Value	TACVAL: ULTRA	戰術價值：極高

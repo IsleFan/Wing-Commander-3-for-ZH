@@ -8,6 +8,11 @@ from pathlib import Path
 
 from fontTools.ttLib import TTFont
 from callsigns import check_callsigns
+from movie_choices import choice_header
+from terminal_ui import build_ui
+from controller_ui import localize
+from loadout import loadout_header
+from flight import flight_header
 from stage_ship import ROOT, OUT, GAME, check_game
 
 SRC = OUT / "src"
@@ -27,6 +32,7 @@ def table():
     if hashlib.sha256(font.read_bytes()).hexdigest() != config["sha256"]:
         raise ValueError("Unexpected font version")
     menu = config["roles"]["menu"]
+    colors = config["choiceColors"]
     with (ROOT / "translations/zh-TW/ship.tsv").open(encoding="utf-8-sig") as file:
         reader = csv.reader(file, delimiter="\t")
         next(reader)
@@ -51,6 +57,9 @@ constexpr float referenceHeight = {float(config['reference_height'])}f;
 constexpr float menuSize = {float(menu['size'])}f;
 constexpr float menuOutline = {float(menu['outline'])}f;
 constexpr unsigned menuColor = 0x{menu['color']};
+constexpr unsigned choiceAvailable = 0x{colors['available']};
+constexpr unsigned choiceSelected = 0x{colors['selected']};
+constexpr unsigned choiceUnavailable = 0x{colors['unavailable']};
 constexpr struct ShipRow {{ const char* en; const wchar_t* zh; }} shipTable[] = {{
 {entries}
 }};
@@ -64,7 +73,7 @@ def prepare():
         result = subprocess.check_output(["git", "-C", REF / name, "rev-parse", "HEAD"], text=True)
         if result.strip() != revision:
             raise ValueError(f"Use {name} at {revision}")
-    header = table()
+    header = table() + choice_header()
     upstream = REF / "wc3enh/wc3w_en"
     shutil.copytree(upstream, SRC, dirs_exist_ok=True)
     for pattern in ("*.cpp", "*.h"):
@@ -72,16 +81,29 @@ def prepare():
             (SRC / f.name).write_text(f.read_bytes().decode("cp1252"), encoding="utf8", newline="")
     shutil.copyfile(REF / "wc3enh/LICENSE", GAME / "License_Files/wc3enh-MIT.txt")
     shutil.copyfile(ROOT / "src/text/ShipText.cpp", SRC / "ShipText.cpp")
+    shutil.copyfile(ROOT / "src/text/FlightText.cpp", SRC / "FlightText.cpp")
+    (SRC / "FlightTable.h").write_text(flight_header(), encoding="utf8")
     (SRC / "ShipTable.h").write_text(header, encoding="utf8")
+    (SRC / "LoadoutTable.h").write_text(loadout_header(), encoding="utf8")
+    build_ui(SRC)
+    localize(SRC)
     replace(SRC / "exports.def", "LIBRARY ddraw.dll", "LIBRARY wc3en.dll")
     # The upstream constructor tests this pointer before its first assignment.
     dx = SRC / "Display_DX11.h"
     replace(dx, "UINT numConstantBuffers;", "UINT numConstantBuffers = 0;")
     replace(dx, "ID3D11Buffer** lpd3dConstantBuffers;", "ID3D11Buffer** lpd3dConstantBuffers = nullptr;")
     replace(SRC / "Mod_Display.cpp", "//Joysticks.Update();",
-            "extern void InstallShipText();\n    InstallShipText();")
+            "extern void InstallShipText();\n    InstallShipText();\n"
+            "    extern void InstallFlightText();\n    InstallFlightText();")
     mod = SRC / "Mod_Display.cpp"
-    replace(mod, "static BYTE* LockSurface() {", """extern void UploadShipText(BYTE*, LONG);
+    replace(mod, "static void Lock_Space_Surfaces() {", "static void Lock_Space_Surfaces() {\n"
+            "    extern void BeginFlightText();\n    BeginFlightText();")
+    replace(SRC / "Mod_Keyboard.cpp",
+            "wc3_draw_text_to_buff(p_toBuff, x, y, unk1, text_buff, p_pal_offsets);",
+            "extern void DrawFlightMenu(DRAW_BUFFER_MAIN*,DWORD,DWORD,DWORD,char*,BYTE*,bool);\n"
+            "    DrawFlightMenu(p_toBuff,x,y,unk1,text_buff,p_pal_offsets,"
+            "line_num - 1 == vdu_comms_selected_line);")
+    replace(mod, "static BYTE* LockSurface() {", """extern void UploadShipText(BYTE*, LONG, int, int);
 static BYTE* shipUpload = nullptr;
 static BYTE* LockSurface() {""")
     replace(mod, "return (BYTE*)pSurface;", "shipUpload = (BYTE*)pSurface;\n    return shipUpload;")
@@ -89,9 +111,12 @@ static BYTE* LockSurface() {""")
     code = mod.read_text(encoding="utf8")
     if code.count("surface_gui->Unlock();") != 2:
         raise ValueError("Unexpected GUI upload count")
-    mod.write_text(code.replace("surface_gui->Unlock();",
-        "UploadShipText(shipUpload, *p_wc3_main_surface_pitch);\n"
-        "    shipUpload = nullptr;\n    surface_gui->Unlock();"), encoding="utf8")
+    full, partial, tail = code.split("surface_gui->Unlock();")
+    def upload(rows):
+        return (f"UploadShipText(shipUpload, *p_wc3_main_surface_pitch, {rows});\n"
+                "    shipUpload = nullptr;\n    surface_gui->Unlock();")
+    mod.write_text(full + upload("0, GUI_HEIGHT") + partial + upload("subY, subHeight") + tail,
+                   encoding="utf8")
     # GUI staging textures are created with both CPU access flags.
     replace(dx, "pD3DDevContext->Map(pTex_Staging, 0, D3D11_MAP_WRITE, 0, &mappedResource);",
             "pD3DDevContext->Map(pTex_Staging, 0, shipReadback ? D3D11_MAP_READ_WRITE : D3D11_MAP_WRITE, 0, &mappedResource);")
@@ -101,11 +126,36 @@ static BYTE* LockSurface() {""")
             "extern DrawSurface8_RT* surface_gui;\n        staging->shipReadback = (this == surface_gui);\n"
             "        return staging->Lock(lpSurface, p_lPitch);")
     display = SRC / "Display_DX11_Functions.cpp"
+    movies = SRC / "Mod_Movies.cpp"
+    replace(movies, "LibVlc_Movie* pMovie_vlc = nullptr;", """extern bool DrawMovieOption(char*, int, bool, const BYTE*, LONG);
+extern void ClearMovieOptions();
+LibVlc_Movie* pMovie_vlc = nullptr;""")
+    # The two base draws and the highlight draw use different embedded palettes.
+    signature = "DWORD unk1, char* text_buff, BYTE* p_pal_offsets)"
+    common = "static void Movie_Draw_Choice_Text(DRAW_BUFFER_MAIN* p_toBuff, LONG x, LONG y, " + signature
+    replace(movies, common, common[:-1] + ", bool highlight = false)")
+    highlight = ("static void Movie_Draw_Choice_Text_Highlight(DRAW_BUFFER_MAIN* p_toBuff, DWORD x, DWORD y, "
+                 + signature + " {\n\n    Movie_Draw_Choice_Text(p_toBuff, x, y, unk1, text_buff, p_pal_offsets)")
+    replace(movies, highlight, highlight[:-1] + ", true)")
+    replace(movies, "    LONG text_height = 18;", """    if (pMovie_vlc && DrawMovieOption(text_buff, is_top ? 0 : 1, highlight, p_pal_offsets, movie_height))
+        return;
+    LONG text_height = 18;""")
+    # Clear our overlay whenever the engine erases the native options.
+    code = movies.read_text(encoding="utf8")
+    if code.count("surface_gui->Clear_Texture(") != 5:
+        raise ValueError("Unexpected movie clear paths")
+    movies.write_text(code.replace("surface_gui->Clear_Texture(",
+        "ClearMovieOptions(), surface_gui->Clear_Texture("), encoding="utf8")
     present = "HRESULT hr = g_d3dSwapChain->Present(1, 0);"
     replace(display, present, "extern void PresentShipText(bool);\n"
-            "    PresentShipText(present_type == PRESENT_TYPE::gui);\n    " + present)
+            "    extern void PresentMovieOptions();\n"
+            "    PresentShipText(present_type == PRESENT_TYPE::gui);\n"
+            "    extern void PresentFlightText();\n"
+            "    if (present_type == PRESENT_TYPE::space) PresentFlightText();\n"
+            "    if (present_type == PRESENT_TYPE::movie) PresentMovieOptions();\n    " + present)
     replace(display, "void Display_Dx_Destroy() {", "void Display_Dx_Destroy() {\n"
-            "    extern void ResetShipText();\n    ResetShipText();")
+            "    extern void ResetShipText();\n    ResetShipText();\n"
+            "    extern void ResetFlightText();\n    ResetFlightText();")
 
 
 if __name__ == "__main__":

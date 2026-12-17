@@ -3,6 +3,16 @@
   "family": "jf-openhuninn-2.1",
   "sha256": "9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825",
   "reference_height": 1080,
+  "loadoutSmall": {
+    "font": "D:/git/Fonts/Fusion_Pixel_10px.ttf",
+    "family": "Fusion Pixel 10px Mono zh_hant",
+    "sha256": "ade6c9bd5b7bbe2e2bb71d66b0d3e60ccc27e89ae6972d80f2c7d949a48e33ed"
+  },
+  "choiceColors": {
+    "available": "D0D5DC",
+    "selected": "90F3EA",
+    "unavailable": "555555"
+  },
   "roles": {
     "subtitle": {"size": 48, "outline": 3, "color": "FFFFFF"},
     "menu": {"size": 32, "outline": 2, "color": "F2FCFF"},

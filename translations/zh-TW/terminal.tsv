@@ -1,0 +1,95 @@
+畫面	英文	正體中文
+117	TCS Victory	勝利號
+117	CV40	CV-40
+119	Duty logs	值勤紀錄
+120	Controls	控制設定
+121	Logoff	登出
+122	Duty logs	值勤紀錄
+123	Load	讀取
+124	Save	儲存
+125	Return	返回
+126	Sound	音訊
+126	Music	音樂
+126	Sound FX	音效
+126	Music volume	音樂音量
+126	Sound volume	音效音量
+126	Graphics modes	顯示模式
+126	Gameflow	艦內畫面
+126	VGA	VGA
+126	SVGA	SVGA
+126	Movies	影片
+126	VGA	VGA
+126	SVGA	SVGA
+126	Gamma correction	伽瑪校正
+126	Off	關閉
+126	Low	低
+126	High	高
+126	Miscellaneous	其他設定
+126	Transitions	轉場效果
+126	Stars	窗外星空
+126	Descriptions	互動提示
+126	Language	語言
+126	Sub-titles	顯示字幕
+126	English	正體中文
+126	French	法文
+126	German	德文
+130	Joystick calibration	搖桿校正
+131	Return	返回
+132	Refueling depot	加油站
+132	Theta Class II	西塔級 II 型
+133	Enter callsign for security clearance	請輸入呼號以驗證身分
+141	Simulation detail	模擬設定
+142	Run	開始
+143	Default	預設值
+144	Black box	黑盒子
+145	Alternate	替代方案
+146	Return	返回
+154	Loadout selection	選擇裝備
+158	Previous	上一個
+159	Next	下一個
+161	Proceed	繼續
+164	Logoff	登出
+flight	Control	操控方式
+flight	Keyboard	鍵盤
+flight	Mouse	滑鼠
+flight	Joystick	搖桿
+flight	Thrustmaster	Thrustmaster
+flight	FS Pro	FS Pro
+flight	Detail level	畫面細節
+flight	Low	低
+flight	Medium	中
+flight	High	高
+flight	Video mode	顯示模式
+flight	VGA	VGA
+flight	SVGA	SVGA
+flight	Game play	遊戲設定
+flight	Collisions off	關閉碰撞
+flight	Invulnerable	無敵模式
+flight	Frame rate switch	切換幀率
+flight	Alt. flt. mode	替代飛行模式
+flight	Cameras	鏡頭
+flight	Victim	受擊視角
+flight	Missile	飛彈視角
+flight	Auto-switching	自動切換
+flight	Unlock	解除鏡頭鎖定
+flight	Misc	其他設定
+flight	Palette flash	受損閃光
+flight	Cockpit	座艙
+flight	Jitter	受擊震動
+flight	Audio	音訊
+flight	Music	音樂
+flight	Speech	語音
+flight	Sub-titles	字幕
+flight	Sound FX	音效
+flight	Rumble	大型艦艇引擎聲
+flight	Skill level	難度
+flight	Rookie	新手
+flight	Veteran	老手
+flight	Ace	王牌
+flight	Hard	困難
+flight	Crazy	瘋狂
+flight	Nightmare	惡夢
+flight	Save	儲存
+flight	Default	預設值
+flight	Exit	返回
+flight	Calibrate	校正搖桿
