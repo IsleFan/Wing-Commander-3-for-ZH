@@ -9,10 +9,12 @@
 #define NTDDI_VERSION NTDDI_WIN10_RS2
 #include "text/TerminalRender.h"
 #include "text/Loadout.h"
+#include "text/Briefing.h"
 #include "text/MovieChoice.h"
 #include "text/ShipCursor.h"
 #include "ShipTable.h"
 #include <memory>
+#include <map>
 #include <mutex>
 #include <vector>
 #pragma comment(lib, "windowscodecs")
@@ -172,9 +174,12 @@ void uploadTerminal(BYTE* image, LONG pitch, int first, int count) {
 }
 
 using wc::loadout::Field;
-struct LoadoutLayer {
+// Keep the game's original ink in the backing store. Both equipment and
+// mission pages can be presented many times without repainting the text.
+template<class Text, class Layout>
+struct DynamicLayer {
     wc::loadout::Ink ink;
-    wc::loadout::Text text;
+    Text text{};
     int x = 0;
     bool active = false, visible = false;
     Label label;
@@ -189,7 +194,7 @@ struct LoadoutLayer {
         surface_gui->GetScaledPixelDimensions(&sx, &sy);
         const float scale = (std::min)(sx, sy);
         if (scale < 1.f) return;
-        const wc::loadout::Layout layout(text.field, scale);
+        const Layout layout(text.field, scale);
         const int l = int(std::round(gx + x*sx));
         const int t = int(std::round(gy + ink.center*sy - layout.height*.5f));
         const bool fresh = !label.pixels || left != l || top != t ||
@@ -210,7 +215,7 @@ struct LoadoutLayer {
             label = std::move(next);
             left = l;
             top = t;
-            Debug_Info("Loadout field %d at %d,%d", int(text.field), l, t);
+            Debug_Info("GUI field %d at %d,%d", int(text.field), l, t);
         }
         ink.erase(image, pitch);
         const bool moved = label.mask.update(*p_wc3_mouse_x, *p_wc3_mouse_y, [&](int i, int j) {
@@ -222,6 +227,7 @@ struct LoadoutLayer {
         visible = true;
     }
 };
+using LoadoutLayer = DynamicLayer<wc::loadout::Text,wc::loadout::Layout>;
 LoadoutLayer loadout[int(Field::Count)];
 
 void drawLoadout(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font,
@@ -278,6 +284,83 @@ void uploadLoadout(BYTE* image, int pitch, int first, int count) {
     }
 }
 
+using wc::briefing::Role;
+using MissionLayer = DynamicLayer<wc::briefing::Text,wc::briefing::Layout>;
+// Native row coordinates stay fixed while the simulator scrolls. Never use
+// the English text as an identity: several rows can share the same label.
+std::map<std::pair<DWORD,DWORD>, MissionLayer> missionRows;
+
+// Only the empty-slot branch formats the built-in placeholder. A real save,
+// including one named "EMPTY.", and the edit field use a different call.
+char* emptySlot = nullptr;
+int formatEmptySlot(char* output, const char* placeholder) {
+    auto format = reinterpret_cast<int(__cdecl*)(char*,const char*,...)>(0x490820);
+    const int result = format(output, placeholder);
+    emptySlot = output;
+    return result;
+}
+
+template<Role role>
+void drawMission(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font,
+                 char* text, BYTE* palette) {
+    if constexpr (role == Role::Slot) {
+        const bool placeholder = emptySlot && emptySlot == text;
+        emptySlot = nullptr;
+        if (!placeholder) {
+            missionRows.erase(std::make_pair(x,y));
+            wc3_draw_text_to_buff(buffer,x,y,font,text,palette);
+            return;
+        }
+    }
+    MissionLayer* line = nullptr;
+    if (text && x < GUI_WIDTH && y < GUI_HEIGHT && buffer && buffer->db && buffer->db->buff &&
+        buffer->db->rc_inv.left == GUI_WIDTH-1 && buffer->db->rc_inv.top == GUI_HEIGHT-1) {
+        try {
+            auto zh = wc::briefing::translate(role, text);
+            auto key = std::make_pair(x,y);
+            if (zh.empty()) {
+                missionRows.erase(key);
+            } else {
+                line = &missionRows[key];
+                line->active = false;
+                bool dim = palette == p_wc3_pal_offsets_08;
+                if (line->text.field != role || line->text.zh != zh || line->text.dim != dim)
+                    line->label = {};
+                line->text = {role, std::move(zh), dim};
+                line->x = role == Role::Notice ? 0 : int(x);
+                line->ink.begin(buffer->db->buff, int(y));
+            }
+        } catch (...) {
+            line = nullptr;
+        }
+    }
+    wc3_draw_text_to_buff(buffer, x, y, font, text, palette);
+    if (line) {
+        try {
+            line->ink.finish(buffer->db->buff);
+            line->active = true;
+        } catch (...) {
+            line->active = false;
+        }
+    }
+}
+
+void uploadMissions(BYTE* image, int pitch, int first, int count) {
+    for (auto it = missionRows.begin(); it != missionRows.end();) {
+        auto& line = it->second;
+        try {
+            if (image && pitch >= GUI_WIDTH && surface_gui && clientWidth && clientHeight)
+                line.update(image, pitch, first, count);
+            else line.visible = false;
+        } catch (...) {
+            line.visible = false;
+            Debug_Info_Error("Original mission text retained at %d,%d", it->first.first, it->first.second);
+        }
+        if (line.visible) ++it;
+        else it = missionRows.erase(it);
+    }
+}
+
 void drawTitle(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font,
                char* text, BYTE* palette) {
     auto original = [&] { wc3_draw_text_to_buff(buffer, x, y, font, text, palette); };
@@ -319,6 +402,11 @@ void drawTitle(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font,
 }
 }
 
+void DrawLaunchText(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font,
+                    char* text, BYTE* palette) {
+    drawMission<Role::Launch>(buffer,x,y,font,text,palette);
+}
+
 void InstallShipText() {
     // Only the centered Gameflow title call in the checked WC3W build.
     FuncReplace32(0x41574B, 0x4753E1 - 0x41574B - 4, (DWORD)&drawTitle);
@@ -326,6 +414,30 @@ void InstallShipText() {
     for (DWORD call : {0x4619E0u, 0x461B4Du, 0x461F41u, 0x461FBDu, 0x462008u,
                        0x462109u, 0x46221Au, 0x462264u, 0x4622BBu})
         FuncReplace32(call+1, 0x4753E1 - call - 5, (DWORD)&drawLoadout);
+    // Only English simulator, kill board and loudspeaker draws in this WC3W build.
+    // The same word AVAILABLE completes two different two-line messages.
+    auto bind = [](DWORD call, auto paint) {
+        FuncReplace32(call+1, 0x4753E1 - call - 5, (DWORD)paint);
+    };
+    bind(0x4173E9, drawMission<Role::Title>);
+    bind(0x41776F, drawMission<Role::Title>);
+    bind(0x417697, drawMission<Role::Body>);
+    bind(0x4174A9, drawMission<Role::EmptyBrief>);
+    bind(0x4174E8, drawMission<Role::EmptyBrief>);
+    bind(0x4177E7, drawMission<Role::EmptyList>);
+    bind(0x4178F2, drawMission<Role::EmptyList>);
+    for (DWORD call : {0x4172CFu, 0x415A6Fu, 0x415AA7u, 0x415BDEu, 0x415F46u})
+        bind(call, drawMission<Role::Board>);
+    bind(0x415CEA, drawMission<Role::Pilot>);
+    bind(0x415E3D, drawMission<Role::Player>);
+    bind(0x4189DE, drawMission<Role::Notice>);
+    FuncReplace32(0x40A7F6, 0x490820-0x40A7FA, (DWORD)&formatEmptySlot);
+    bind(0x40A826, drawMission<Role::Slot>);
+    for (DWORD call : {0x40A6ADu, 0x40A72Cu, 0x40A0E1u, 0x40A11Bu, 0x40A15Au,
+                       0x40A199u, 0x40A1D3u, 0x40A3A6u, 0x40A3E0u, 0x40A41Fu,
+                       0x40A45Eu, 0x40A5D0u})
+        bind(call, drawMission<Role::Save>);
+    bind(0x461A42, drawMission<Role::Spec>);
 }
 
 // Only remove ink on the upload copy when the original label is still visible.
@@ -333,6 +445,7 @@ void InstallShipText() {
 void UploadShipText(BYTE* pixels, LONG pitch, int first, int count) {
     uploadTerminal(pixels, pitch, first, count);
     uploadLoadout(pixels, pitch, first, count);
+    uploadMissions(pixels, pitch, first, count);
     pending = false;
     if (!pixels || pitch < GUI_WIDTH || changes.empty()) return;
     size_t matched = 0;
@@ -356,10 +469,15 @@ void UploadShipText(BYTE* pixels, LONG pitch, int first, int count) {
 void PresentShipText(bool gui) {
     if (gui) {
         for (auto& layer : terminal) if (layer.pixels) layer.pixels->Display();
+        for (auto& item : missionRows) {
+            auto& line = item.second;
+            if (line.visible && line.label.pixels) line.label.pixels->Display();
+        }
         for (auto& line : loadout)
             if (line.visible && line.label.pixels) line.label.pixels->Display();
     } else {
         clearTerminal();
+        missionRows.clear();
         for (auto& line : loadout) line.visible = false;
     }
     if (gui && pending && cache.pixels) cache.pixels->Display();
@@ -419,6 +537,7 @@ void PresentMovieOptions() {
 
 void ResetShipText() {
     clearTerminal();
+    missionRows.clear();
     for (auto& line : loadout) line = {};
     std::lock_guard<std::mutex> lock(choiceMutex);
     for (auto& option : options) option = {};

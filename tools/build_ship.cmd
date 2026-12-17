@@ -16,6 +16,8 @@ cl /nologo /std:c++17 /utf-8 /EHsc /O2 /MT /Isrc /Ibuild\p3\src /Fo:build\p3\che
 build\p3\check_terminal.exe || exit /b 1
 cl /nologo /std:c++17 /utf-8 /EHsc /O2 /MT /Isrc /Ibuild\p3\src /Fo:build\p3\check_loadout.obj /Fe:build\p3\check_loadout.exe tools\check_loadout.cpp || exit /b 1
 build\p3\check_loadout.exe || exit /b 1
+cl /nologo /std:c++17 /utf-8 /EHsc /O2 /MT /Isrc /Ibuild\p3\src /Fo:build\p3\check_briefing.obj /Fe:build\p3\check_briefing.exe tools\check_briefing.cpp || exit /b 1
+build\p3\check_briefing.exe || exit /b 1
 cl /nologo /std:c++17 /utf-8 /EHsc /O2 /MT /Isrc /Ibuild\p3\src /Fo:build\p3\check_flight.obj /Fe:build\p3\check_flight.exe tools\check_flight.cpp || exit /b 1
 build\p3\check_flight.exe || exit /b 1
 set "sdk=%base%\references\vlc-3.0.21\sdk"

@@ -13,6 +13,9 @@ from terminal_ui import build_ui
 from controller_ui import localize
 from loadout import loadout_header
 from flight import flight_header
+from briefing import briefing_header, jump_header
+from instruments import instrument_header
+from audit_ui import audit
 from stage_ship import ROOT, OUT, GAME, check_game
 
 SRC = OUT / "src"
@@ -83,7 +86,15 @@ def prepare():
     shutil.copyfile(ROOT / "src/text/ShipText.cpp", SRC / "ShipText.cpp")
     shutil.copyfile(ROOT / "src/text/FlightText.cpp", SRC / "FlightText.cpp")
     (SRC / "FlightTable.h").write_text(flight_header(), encoding="utf8")
+    (SRC / "BriefingTable.h").write_text(briefing_header(), encoding="utf8")
+    (SRC / "InstrumentTable.h").write_text(instrument_header(), encoding="utf8")
+    (SRC / "JumpTable.h").write_text(jump_header(), encoding="utf8")
+    vlc = SRC / "libvlc_Movies.cpp"
+    replace(vlc, '#include "libvlc_Movies.h"', '#include "libvlc_Movies.h"\n#include "JumpTable.h"')
+    replace(vlc, "mediaPlayer.setMarqueeString(libvlc_marquee_Text, text);",
+            "mediaPlayer.setMarqueeString(libvlc_marquee_Text, wc::jumpCaption(text));")
     (SRC / "ShipTable.h").write_text(header, encoding="utf8")
+    audit(SRC)
     (SRC / "LoadoutTable.h").write_text(loadout_header(), encoding="utf8")
     build_ui(SRC)
     localize(SRC)
@@ -98,6 +109,10 @@ def prepare():
     mod = SRC / "Mod_Display.cpp"
     replace(mod, "static void Lock_Space_Surfaces() {", "static void Lock_Space_Surfaces() {\n"
             "    extern void BeginFlightText();\n    BeginFlightText();")
+    replace(mod, "        surface_space2D->Unlock();",
+            "    {\n        extern void DrawInstruments(BYTE*, LONG);\n"
+            "        DrawInstruments(pbuffer_space_2D, buffer_space_2D_pitch);\n"
+            "        surface_space2D->Unlock();\n    }")
     replace(SRC / "Mod_Keyboard.cpp",
             "wc3_draw_text_to_buff(p_toBuff, x, y, unk1, text_buff, p_pal_offsets);",
             "extern void DrawFlightMenu(DRAW_BUFFER_MAIN*,DWORD,DWORD,DWORD,char*,BYTE*,bool);\n"
@@ -117,13 +132,14 @@ static BYTE* LockSurface() {""")
                 "    shipUpload = nullptr;\n    surface_gui->Unlock();")
     mod.write_text(full + upload("0, GUI_HEIGHT") + partial + upload("subY, subHeight") + tail,
                    encoding="utf8")
-    # GUI staging textures are created with both CPU access flags.
+    # GUI and flight staging textures are created with both CPU access flags.
     replace(dx, "pD3DDevContext->Map(pTex_Staging, 0, D3D11_MAP_WRITE, 0, &mappedResource);",
             "pD3DDevContext->Map(pTex_Staging, 0, shipReadback ? D3D11_MAP_READ_WRITE : D3D11_MAP_WRITE, 0, &mappedResource);")
     replace(dx, "class DrawSurface : public BASE_DISPLAY_SURFACE {\npublic:",
             "class DrawSurface : public BASE_DISPLAY_SURFACE {\npublic:\n    bool shipReadback = false;")
     replace(dx, "return staging->Lock(lpSurface, p_lPitch);",
-            "extern DrawSurface8_RT* surface_gui;\n        staging->shipReadback = (this == surface_gui);\n"
+            "extern DrawSurface8_RT *surface_gui, *surface_space2D;\n"
+            "        staging->shipReadback = (this == surface_gui || this == surface_space2D);\n"
             "        return staging->Lock(lpSurface, p_lPitch);")
     display = SRC / "Display_DX11_Functions.cpp"
     movies = SRC / "Mod_Movies.cpp"

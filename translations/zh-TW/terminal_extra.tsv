@@ -1,0 +1,46 @@
+類別	原文	正體中文
+Slot	EMPTY.	空白欄位
+Save	GAME SAVED.	已儲存遊戲
+Save	GAME LOADED.	已讀取遊戲
+Save	ERROR!	存取錯誤
+Save	Not enough hard drive space available for index file.	磁碟空間不足，無法建立存檔索引。
+Save	%d bytes minimum required.	至少需要 %d 位元組。
+Save	Save/load operations cannot occur until %d	請先騰出 %d 位元組，
+Save	bytes are freed.	才能繼續操作。
+Save	Not enough hard drive space available for save	磁碟空間不足，無法儲存遊戲。
+Save	game file. %d bytes minimum required.	至少需要 %d 位元組。
+Save	Save operations cannot occur until %d	請先騰出 %d 位元組，
+Spec	TYPE: Light Fleet Defense Fighter	機種：輕型艦隊防衛戰機
+Spec	TYPE: Medium Interceptor	機種：中型攔截機
+Spec	TYPE: Heavy Fighter	機種：重型戰機
+Spec	TYPE: Torpedo Bomber	機種：魚雷轟炸機
+Spec	TYPE: EXPERIMENTAL PROTOTYPE	機種：實驗原型機
+Spec	ARMOR FRONT/BACK: 40mm	前後裝甲：40 毫米
+Spec	ARMOR FRONT/BACK: 50mm	前後裝甲：50 毫米
+Spec	ARMOR FRONT/BACK: 60mm	前後裝甲：60 毫米
+Spec	ARMOR FRONT/BACK: 150mm	前後裝甲：150 毫米
+Spec	ARMOR FRONT/BACK: 55mm	前後裝甲：55 毫米
+Spec	ARMOR LEFT/RIGHT: 30mm	左右裝甲：30 毫米
+Spec	ARMOR LEFT/RIGHT: 40mm	左右裝甲：40 毫米
+Spec	ARMOR LEFT/RIGHT: 50mm	左右裝甲：50 毫米
+Spec	ARMOR LEFT/RIGHT: 150mm	左右裝甲：150 毫米
+Spec	ARMOR LEFT/RIGHT: 55mm	左右裝甲：55 毫米
+Spec	SHIELD STRENGTH/REGEN: 200/20 joules	護盾強度／回充：200／20 焦耳
+Spec	SHIELD STRENGTH: 220/22 joules	護盾強度：220／22 焦耳
+Spec	SHIELD STRENGTH: 250/25 joules	護盾強度：250／25 焦耳
+Spec	SHIELD STRENGTH: 500/100 joules	護盾強度：500／100 焦耳
+Spec	TOP SPEED/AFTERBURNER: 520/1400 KPS	極速／後燃：520／1400 公里／秒
+Spec	TOP SPEED/AFTERBURNER: 420/1200 KPS	極速／後燃：420／1200 公里／秒
+Spec	TOP SPEED/AFTERBURNER: 380/1000 KPS	極速／後燃：380／1000 公里／秒
+Spec	TOP SPEED/AFTERBURNER: 320/700 KPS	極速／後燃：320／700 公里／秒
+Spec	TOP SPEED/AFTERBURNER: 500/1300 KPS	極速／後燃：500／1300 公里／秒
+Spec	SERVICE DATE: May 11, 2660	服役日期：2660 年 5 月 11 日
+Spec	SERVICE DATE: September 12, 2669	服役日期：2669 年 9 月 12 日
+Spec	SERVICE DATE: December 25, 2665	服役日期：2665 年 12 月 25 日
+Spec	SERVICE DATE: July 24, 2673	服役日期：2673 年 7 月 24 日
+Spec	SERVICE DATE: March 17, 2676	服役日期：2676 年 3 月 17 日
+Spec	ARCHITECT: Kelly Chance Todd, Ph.D.	設計：凱利．錢斯．陶德博士
+Spec	ARCHITECT: Garner Industries	設計：加納工業
+Spec	ARCHITECT: Headrick, Haddock, and Roberts Co.	設計：海德里克、哈多克與羅伯茲公司
+Spec	ARCHITECT: Christa Kiefer, M.S.D.	設計：克莉絲塔．基弗（M.S.D.）
+Spec	ARCHITECT: Seraphim Shipyards	設計：熾天使造船廠

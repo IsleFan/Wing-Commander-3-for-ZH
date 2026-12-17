@@ -3,7 +3,7 @@
 #include <map>
 
 namespace wc::flight {
-enum class Group { Hud, Nav, Radio, Name };
+enum class Group { Hud, Nav, Radio, Name, Weapon };
 struct Entry { Group group; const char* en; const wchar_t* zh; };
 #include "FlightTable.h"
 
@@ -65,6 +65,7 @@ inline Line translate(Group group, std::string_view raw) {
         if (auto message = find(group, bodyKey)) {
             // A scripted exchange may already identify the actual speaker.
             if (bodyKey.find("victory: ") == 0 || bodyKey.find("thrakath: ") == 0 ||
+                bodyKey.find("rollins:") == 0 || bodyKey.find("eisen: ") == 0 ||
                 bodyKey.find("thrakath - ") == 0) return {message};
             return {name(raw.substr(0,colon)) + L"：" + message};
         }
@@ -72,6 +73,19 @@ inline Line translate(Group group, std::string_view raw) {
     }
     if (group == Group::Hud) {
         if (auto known = find(Group::Name, key)) return {known};
+        if (auto weapon = find(Group::Weapon, key)) return {weapon};
+        // The native weapon formatter adds the remaining count after the name.
+        // Restrict this to weapon records so a ship name ending in a digit and
+        // a comm menu number at the start of a line keep their original meaning.
+        const auto last = key.rfind(' ');
+        if (last != key.npos && number(std::string_view(key).substr(last+1))) {
+            if (auto weapon = find(Group::Weapon, key.substr(0,last)))
+                return {std::wstring(weapon) + L" ", std::wstring(key.begin()+last+1,key.end())};
+        }
+        if (key.back() == '*') {
+            if (auto item = find(group, key.substr(0,key.size()-1)))
+                return {std::wstring(item) + L"*"};
+        }
         const auto space = raw.find(' ');
         if (space != raw.npos && number(raw.substr(0,space))) {
             auto item = normalize(raw.substr(space+1));
@@ -101,7 +115,15 @@ inline Line translate(Group group, std::string_view raw) {
             std::wstring label(translated.substr(0,translated.find(L'%')));
             auto arg = raw.substr(colon+1);
             while (!arg.empty() && arg.front() == ' ') arg.remove_prefix(1);
-            if (auto text = find(Group::Nav, normalize(arg))) return {label + text};
+            auto value = normalize(arg);
+            if (auto text = find(Group::Nav, value)) return {label + text};
+            // Some mission titles append a sortie number to the system name.
+            const auto split = value.rfind(' ');
+            if (group == Group::Nav && format == "mission : %s" && split != value.npos &&
+                number(std::string_view(value).substr(split+1))) {
+                if (auto system = find(Group::Nav, value.substr(0,split)))
+                    return {label + system + std::wstring(value.begin()+split,value.end())};
+            }
             return {label + name(arg)};
         }
         if (key.compare(0,token,format.substr(0,token))) continue;

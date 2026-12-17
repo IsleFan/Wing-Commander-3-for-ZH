@@ -7,10 +7,12 @@
 #undef NTDDI_VERSION
 #define NTDDI_VERSION NTDDI_WIN10_RS2
 #include "text/FlightText.h"
+#include "text/Instruments.h"
 #include <memory>
 #include <tuple>
 
 extern BYTE* pbuffer_space_2D;
+extern void DrawLaunchText(DRAW_BUFFER_MAIN*,DWORD,DWORD,DWORD,char*,BYTE*);
 
 namespace {
 using namespace wc::flight;
@@ -104,6 +106,12 @@ template<Group group>
 void paint(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font, char* text, BYTE* palette) {
     draw(group,buffer,x,y,font,text,palette);
 }
+
+void launch(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font, char* text, BYTE* palette) {
+    if (pbuffer_space_2D && buffer && buffer->db && buffer->db->buff == pbuffer_space_2D)
+        draw(Group::Hud,buffer,x,y,font,text,palette);
+    else DrawLaunchText(buffer,x,y,font,text,palette);
+}
 }
 
 // Keep wc3enh's existing keyboard/controller selection and its native fallback.
@@ -113,6 +121,10 @@ void DrawFlightMenu(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font,
 }
 
 void InstallFlightText() {
+    for (DWORD call : {0x41FCAAu,0x41FD1Au,0x41FDB5u,0x41FE2Cu,0x41FEDDu,0x41FF4Du,
+                       0x41FFD9u,0x420049u,0x420106u,0x4201A4u,0x420271u,0x420338u,
+                       0x4203BFu,0x420442u,0x4204CEu,0x4205B3u})
+        FuncReplace32(call+1,0x4753E1-call-5,(DWORD)&launch);
     // The checked WC3W build draws cockpit labels, damage and comms separately.
     for (DWORD call : {0x410FFAu,0x4110FAu,0x4111A5u,0x411205u,0x411240u})
         FuncReplace32(call+1,0x4753E1-call-5,(DWORD)&paint<Group::Hud>);
@@ -129,6 +141,30 @@ void BeginFlightText() {
         if (generation-it->second.used > 300 || (cache.size()>128 && generation-it->second.used>1))
             it = cache.erase(it);
         else ++it;
+    }
+}
+
+// The native instrument sprites are complete only at the end of the 2D pass.
+// Render before erasing so an unavailable font or surface leaves the original.
+void DrawInstruments(BYTE* pixels, LONG pitch) {
+    if (!surface_space2D || !pixels || pitch < GUI_WIDTH) return;
+    float gx,gy,sx,sy;
+    surface_space2D->GetPosition(&gx,&gy);
+    surface_space2D->GetScaledPixelDimensions(&sx,&sy);
+    const float scale = (std::min)(sx,sy);
+    if (scale < 1.f) return;
+    for (const auto& item : wc::instruments::patterns) {
+        if (!item.matches(pixels,pitch)) continue;
+        const auto start = frame.size();
+        try {
+            const Style style{Group::Hud,scale,item.color};
+            for (const auto& part : item.layout(style,sx,sy))
+                frame.push_back({raster(style,part),std::round(gx+part.x),std::round(gy+part.y)});
+            item.erase(pixels,pitch);
+        } catch (...) {
+            frame.resize(start);
+            Debug_Info_Error("Original instrument retained at %d,%d",item.x,item.y);
+        }
     }
 }
 

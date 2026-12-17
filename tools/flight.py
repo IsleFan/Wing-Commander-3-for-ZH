@@ -6,6 +6,8 @@ from pathlib import Path
 
 from fontTools.ttLib import TTFont
 from callsigns import callsigns, check_callsigns
+from flight_extras import extra_sources
+from briefing import nav_names, read_table
 from phase1 import load_modules, verify
 from stage_ship import ROOT, GAME
 
@@ -39,10 +41,11 @@ def sources():
 
 def flight_header():
     records = dict(sources())
+    records.update(extra_sources())
     missing = set(records.values())
     entries = {}
     def add(group, en, zh):
-        key = (group, en.strip().lower())
+        key = (group, " ".join(en.lower().split()))
         if not key[1] or not zh.strip() or entries.setdefault(key, zh) != zh:
             raise ValueError(f"Conflicting or empty translation: {key}")
     def codes(s):
@@ -63,6 +66,10 @@ def flight_header():
                     add("Radio", line, caption)
                 elif kind in ("obj32", "text40", "misn"):
                     add("Nav", line, caption)
+                    if kind != "text40":
+                        add("Hud", line, caption)
+                elif kind == "weapon":
+                    add("Weapon", line, caption)
                 else:
                     add("Hud", line, caption)
                     if kind == "asks":
@@ -78,6 +85,11 @@ def flight_header():
             add("Name", en, zh)
     add("Radio", "Exit to Windows? [Y/N]", "離開遊戲？ [Y/N]")
     add("Nav", "Nav Area:%s", "導航區域：%s")
+    for en, zh in nav_names().items():
+        add("Nav", en, zh)
+    for en, zh in read_table("launch.tsv").items():
+        add("Hud", en, zh)
+    add("Hud", "Frequency:", "頻道：")
     config = json.loads((ROOT / "config/typography.json").read_text(encoding="utf8"))
     for face in (config, config["loadoutSmall"]):
         with TTFont(face["font"]) as font:
