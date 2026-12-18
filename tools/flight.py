@@ -14,6 +14,37 @@ from stage_ship import ROOT, GAME
 DIR = ROOT / "translations/zh-TW"
 KINDS = {"prof", "asks", "misn", "obj32", "text40", "cock34", "dmg16", "plaque"}
 
+# Start times (ms) from the English SOND tracks in CD2MISS. The first
+# caption is available as soon as WC3 opens the native radio panel.
+# Some mission profiles use slightly different scripts for the same movie.
+RADIO_TIMINGS = {
+    "sc_74":  ([(7, 0)], (0, 4620)),
+    "sc_74a": ([(7, 1), (8, 1)], (0, 4300)),
+    "sc_78":  ([(8, 0)], (0, 6350, 8750, 14200, 17200)),
+    "sc_79":  ([(9, 2)], (0, 2270, 5490, 7760, 10600, 14500, 17100, 21200)),
+    "sc_79c": ([(9, 0)], (0, 3410, 6880, 8450, 11500)),
+    "sc_79d": ([(9, 1)], (0, 2850, 4760)),
+    "sc_86a": ([(10, 1), (11, 1)], (0, 4200)),
+}
+
+
+def radio_table(records, entries):
+    table = ["struct RadioCue { const char* clip; int ms; const char* en; const wchar_t* zh; };",
+             "constexpr RadioCue radioCues[] = {"]
+    for clip, (profiles, times) in RADIO_TIMINGS.items():
+        if times[0] != 0 or sorted(set(times)) != list(times):
+            raise ValueError(f"Invalid radio cue times for {clip}")
+        for profile, index in profiles:
+            kind, text = records[f"CD2MISS/{profile}/0/1/5/{index}"]
+            if kind != "prof":
+                raise ValueError(f"Unexpected radio profile for {clip}")
+            for ms, line in zip(times, text.split("\n"), strict=True):
+                key = " ".join(line.lower().split())
+                caption = entries["Radio", key]
+                table.append(f'    {{"{clip}", {ms}, {json.dumps(key)}, '
+                             f'L{json.dumps(caption, ensure_ascii=False)}}},')
+    return "\n".join(table) + "\n};\n"
+
 
 def sources():
     path = ROOT / "build/p1/candidates.jsonl"
@@ -83,7 +114,17 @@ def flight_header():
         next(reader)
         for en, zh in reader:
             add("Name", en, zh)
-    add("Radio", "Exit to Windows? [Y/N]", "離開遊戲？ [Y/N]")
+    # Check the complete set of shared 'reds' pilot profiles. Mitchell is
+    # also Vaquero's first name, so keep this mapping local to flight names.
+    from flight_extras import read_blocks
+    for i, block in read_blocks("MISSIONS", "75d7208173c1f655da7fff16943da6c3efcb88c92b2063fdccc6300be95384a5", range(67, 78)):
+        radio = block.index(b"RADIINFO")
+        name = block[radio+29:radio+44].split(b"\0")[0].decode("ascii")
+        if block[radio+52:radio+57] != b"reds\0" or not re.fullmatch(
+                r"「[^「」]+」", entries.get(("Name", name.lower()), "")):
+            raise ValueError(f"Missing flight callsign in MISSIONS #{i}: {name}")
+    for prompt in ("Exit to Windows? [Y/N]", "EXIT GAME [Y/N]?"):
+        add("Radio", prompt, "離開遊戲？ [Y/N]")
     add("Nav", "Nav Area:%s", "導航區域：%s")
     for en, zh in nav_names().items():
         add("Nav", en, zh)
@@ -102,7 +143,7 @@ def flight_header():
     for (group, en), zh in sorted(entries.items()):
         table.append(f'    {{Group::{group}, {json.dumps(en)}, L{json.dumps(zh, ensure_ascii=False)}}},')
     print(f"Flight: {len(set(records.values()))} translations, {len(entries)} display keys")
-    return "\n".join(table) + "\n};\n"
+    return "\n".join(table) + "\n};\n" + radio_table(records, entries)
 
 
 if __name__ == "__main__":

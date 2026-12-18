@@ -2,6 +2,7 @@
 #include "pch.h"
 #include "Display_DX11.h"
 #include "wc3w.h"
+#include "configTools.h"
 #include "memwrite.h"
 #include <wrl/client.h>
 // wc3enh targets Vista. This translation unit uses the Windows 10 font API.
@@ -96,7 +97,7 @@ Label raster(const wchar_t* text, DWORD line, int choice = -1, ChoiceStyle style
 struct TerminalLayer {
     std::unique_ptr<DrawSurface> pixels;
     wc::ShipCursorMask mask;
-    int left = 0, top = 0;
+    int left = 0, top = 0, held = -1;
     UINT width = 0, height = 0;
 
     void update(const wc::ui::UiStamp& stamp, wc::ui::Match pos, BYTE* image, int pitch) {
@@ -106,16 +107,16 @@ struct TerminalLayer {
         if (sx <= 0 || sy <= 0) throw E_FAIL;
         const int l = int(std::round(x + pos.x*sx)), t = int(std::round(y + pos.y*sy));
         const UINT w = UINT(std::round(stamp.w*sx)), h = UINT(std::round(stamp.h*sy));
-        const bool fresh = !pixels || left != l || top != t || width != w || height != h;
+        const bool fresh = !pixels || left != l || top != t || width != w || height != h || held != pos.held;
         if (fresh) {
             Apartment apartment;
             if (apartment.hr != RPC_E_CHANGED_MODE) checked(apartment.hr);
             wc::FontLayer font(shipFont, shipFamily);
-            mask.bgra = wc::ui::render(stamp, font, w, h);
+            mask.bgra = wc::ui::render(stamp, font, w, h, pos.held);
             mask.index(w, l-x, t-y, sx, sy, GUI_WIDTH, 0, GUI_HEIGHT);
             pixels = std::make_unique<DrawSurface>(float(l), float(t), w, h, 32, 0);
             if (!pixels->isTexture()) throw E_FAIL;
-            left = l; top = t; width = w; height = h;
+            left = l; top = t; width = w; height = h; held = pos.held;
             Debug_Info("Terminal UI: %s at %d,%d", stamp.name, pos.x, pos.y);
         }
         wc::ui::erase(stamp, image + pos.y*pitch + pos.x, pitch);
@@ -140,21 +141,7 @@ void uploadTerminal(BYTE* image, LONG pitch, int first, int count) {
         clearTerminal();
         return;
     }
-    // Partial blits retain cleaned scanlines in the D3D staging texture.
-    // Recover only the untouched rows of the previous upload for matching.
-    if (count < GUI_HEIGHT) {
-        for (size_t i = 0; i < lastUi.size(); ++i) {
-            if (!lastUi[i].found) continue;
-            const auto& stamp = wc::ui::stamps[i];
-            for (int j = 0; j < stamp.opaqueCount; ++j) {
-                const auto& p = stamp.pixels[j];
-                int y = lastUi[i].y + p.y;
-                if (y >= first && y < first + count) continue;
-                auto& c = image[y*pitch + lastUi[i].x + p.x];
-                if (c == p.background) c = p.ink;
-            }
-        }
-    }
+    wc::ui::restoreRows(lastUi, image, pitch, first, count);
     static const wc::ui::Finder finder;
     lastUi = finder.find(image, pitch);
     for (size_t i = 0; i < lastUi.size(); ++i) {
@@ -327,7 +314,7 @@ void drawMission(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font,
                 if (line->text.field != role || line->text.zh != zh || line->text.dim != dim)
                     line->label = {};
                 line->text = {role, std::move(zh), dim};
-                line->x = role == Role::Notice ? 0 : int(x);
+                line->x = wc::briefing::Layout::centered(role) ? 0 : int(x);
                 line->ink.begin(buffer->db->buff, int(y));
             }
         } catch (...) {
@@ -407,7 +394,20 @@ void DrawLaunchText(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font,
     drawMission<Role::Launch>(buffer,x,y,font,text,palette);
 }
 
+// A -w load starts without a previous room palette. Request the native room
+// initialization at 0x435814 (palette plus bright and dim text remaps).
+// The engine consumes and clears this flag at 0x435852. Do not change loads
+// from the terminal or the in-flight restart path.
+static BOOL __cdecl loadStartupSlot(int slot) {
+    auto load = reinterpret_cast<BOOL (__cdecl *)(int)>(0x408E70);
+    BOOL loaded = load(slot);
+    if (loaded && slot >= 0 && slot < 100)
+        *reinterpret_cast<DWORD*>(0x4AB86C) = 1;
+    return loaded;
+}
+
 void InstallShipText() {
+    FuncReplace32(0x4048FD, 0x408E70 - 0x404901, (DWORD)&loadStartupSlot);
     // Only the centered Gameflow title call in the checked WC3W build.
     FuncReplace32(0x41574B, 0x4753E1 - 0x41574B - 4, (DWORD)&drawTitle);
     // Native model, counts, slot states, item name and the two detail lines.
@@ -431,6 +431,11 @@ void InstallShipText() {
     bind(0x415CEA, drawMission<Role::Pilot>);
     bind(0x415E3D, drawMission<Role::Player>);
     bind(0x4189DE, drawMission<Role::Notice>);
+    // The room Alt+X prompt has its own draw call. Leave wc3enh's optional
+    // scene-ID diagnostic in control when it has already claimed that call.
+    if (!ConfigReadInt(L"DEBUG", L"REPLACE_ALT_X_MSG_WITH_ROOM_SCENE_ID",
+                       CONFIG_DEBUG_REPLACE_ALT_X_MSG_WITH_ROOM_SCENE_ID))
+        bind(0x4129F9, drawMission<Role::Exit>);
     FuncReplace32(0x40A7F6, 0x490820-0x40A7FA, (DWORD)&formatEmptySlot);
     bind(0x40A826, drawMission<Role::Slot>);
     for (DWORD call : {0x40A6ADu, 0x40A72Cu, 0x40A0E1u, 0x40A11Bu, 0x40A15Au,

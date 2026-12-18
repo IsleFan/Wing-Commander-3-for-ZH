@@ -35,12 +35,15 @@ def resources():
         return raw
 
     pack = entry("GAMEFLOW.TRE", 6, "9545856e39e4ed2fcee54f003af97ce14473bb56d6345e534eac31cf927574cd")
-    flight = entry("MISSIONS.TRE", 111, "75d7208173c1f655da7fff16943da6c3efcb88c92b2063fdccc6300be95384a5")
+    digest = "75d7208173c1f655da7fff16943da6c3efcb88c92b2063fdccc6300be95384a5"
+    flight = {"flight": entry("MISSIONS.TRE", 111, digest),
+              "held": entry("MISSIONS.TRE", 110, digest)}
     offsets = [n[0] for n in struct.iter_unpack("<I", pack[4:int.from_bytes(pack[4:8], "little")])]
 
     def frames(key):
-        raw = flight
-        if key != "flight":
+        if key in flight:
+            raw = flight[key]
+        else:
             flag, off = divmod(offsets[int(key)], 1 << 24)
             end = min(n & 0xffffff for n in offsets if (n & 0xffffff) > off)
             raw = pack[off:end]
@@ -75,6 +78,29 @@ FLIGHT = [
     (432, 452, 209, [225, 240, 255, 270, 285, 300]),
 ]
 FLIGHT_BUTTONS = [(135, 219), (241, 319), (341, 393), (411, 517)]
+
+
+def held_buttons(sprites, released, points, labels, tests):
+    """Record only the changed ink of the four Alt+O button sprites."""
+    ink = {(x, y) for x, y, _, _ in points}
+    alternate = {}
+    # The first sprite is the checkbox. The remaining four include a 2px rim.
+    for n, ((left, right), (_, _, w, h, img)) in enumerate(zip(FLIGHT_BUTTONS, sprites[1:], strict=True)):
+        label = len(labels) - len(FLIGHT_BUTTONS) + n
+        if (w, h) != (right-left+4, 17) or labels[label][0][0] != left:
+            raise ValueError("Unexpected Alt+O button layout")
+        scene = [list(row) for row in released]
+        for j, row in enumerate(img):
+            for i, color in enumerate(row):
+                x, y = left-2+i, 358+j
+                if color == released[y][x]:
+                    continue
+                if (x, y) not in ink or (released[y][x], color) != (50, 60):
+                    raise ValueError("Unexpected Alt+O pressed ink")
+                scene[y][x] = color
+                alternate[x, y] = (color, label)
+        (tests / f"flight-held-{n}.raw").write_bytes(bytes(c for row in scene for c in row))
+    return alternate
 
 
 def panel(key, img, frame):
@@ -153,8 +179,7 @@ def anchors(img, points):
         yield min(group, key=lambda a: (abs(a[0]-target)//10, freq[a[2]], -len(set(a[2]))))
 
 
-def layouts():
-    frames = resources()
+def layouts(frames):
     by_key = defaultdict(list)
     config = json.loads((ROOT / "config/typography.json").read_text(encoding="utf8"))
     with TTFont(config["font"]) as font:
@@ -172,7 +197,8 @@ def layouts():
         for frame, (left, top, w, h, img) in enumerate(sprites):
             boxes, points, bg = panel(key, img, frame)
             labels = list(zip(boxes, texts, strict=True))
-            probes = list(anchors(img, points))
+            # Use stable headings and rows, never the changing button captions.
+            probes = list(anchors(img, [p for p in points if p[1] < 358] if key == "flight" else points))
             opaque = len(points)
             if frame:
                 # Transparent runs in a pressed sprite reveal the bevel and
@@ -198,14 +224,17 @@ def build_ui(out):
     tests = out.parent / "ui-tests"
     tests.mkdir(exist_ok=True)
     with (out / "TerminalTable.h").open("w", encoding="utf8") as f:
-        for i, (name, img, labels, points, bg, runs, opaque) in enumerate(layouts()):
+        frames = resources()
+        for i, (name, img, labels, points, bg, runs, opaque) in enumerate(layouts(frames)):
             w, h = len(img[0]), len(img)
             if not points or not all(p[3] in bg for p in points):
                 raise ValueError(f"Unexpected pixel data in {name}")
             (tests / f"{name}.raw").write_bytes(bytes(c or 0 for r in img for c in r))
+            held = held_buttons(frames("held"), img, points, labels, tests) if name == "flight_0" else {}
             print(f"constexpr UiPixel ink{i}[] = {{", file=f)
             for x, y, before, after in points:
-                print(f"{{{x},{y},{before},{after}}},", file=f)
+                extra = ",%d,%d" % held[x, y] if (x, y) in held else ""
+                print(f"{{{x},{y},{before},{after}{extra}}},", file=f)
             print(f"}};\nconstexpr UiLabel labels{i}[] = {{", file=f)
             for (x, y, size, rgb, width), text in labels:
                 print(f'{{{x},{y},{size},0x{rgb:06x},{width},L{json.dumps(text,ensure_ascii=False)}}},', file=f)

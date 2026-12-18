@@ -12,6 +12,15 @@ ORIGINALS = OUT / "original-subtitles"
 EXE_HASH = "1fffd1840356ea09b4e475c6648eda98e9485e1e421336dc927a25db274cd91f"
 
 
+def font_path(face):
+    return Path("zh-TW/fonts") / Path(face["font"]).name
+
+
+def font_notices(face):
+    for name in face["notices"]:
+        yield ROOT / "licenses/fonts" / name, font_path(face).parent / name
+
+
 def check_game(game):
     if hashlib.sha256((game / "WC3W.EXE").read_bytes()).hexdigest() != EXE_HASH:
         raise ValueError("Unsupported WC3W.EXE")

@@ -50,6 +50,53 @@ static void controls() {
         require(frame[114*pitch+93]==16 && frame[114*pitch+410]==255, "control overwritten");
     }
 }
+static void flightButtons(const wc::FontLayer& font) {
+    auto read = [](std::string name) {
+        std::ifstream input(folder+name+".raw",std::ios::binary);
+        std::vector<BYTE> frame(pitch*480);
+        for (int y=0;y<480;++y)
+            require(bool(input.read((char*)&frame[y*pitch],640)), "Alt+O fixture");
+        return frame;
+    };
+    const auto normal = read("flight_0");
+    const auto released = finder.find(normal.data(),pitch);
+    const auto* stamp = std::find_if(std::begin(stamps),std::end(stamps),
+        [](const auto& s) { return std::strcmp(s.name,"flight_0")==0; });
+    require(stamp!=std::end(stamps) && stamp->labelCount==44,"Alt+O screen");
+    const auto index = stamp-stamps;
+    require(released[index].found && released[index].held==-1,"Alt+O released");
+    auto clean = normal;
+    erase(*stamp,clean.data(),pitch);
+    const auto regular = render(*stamp,font,640,480);
+    for (int n=0;n<4;++n) {
+        const auto pressed = read("flight-held-"+std::to_string(n));
+        auto frame = pressed;
+        auto matches = finder.find(frame.data(),pitch);
+        const int held = stamp->labelCount-4+n;
+        require(matches[index].found && matches[index].held==held,"Alt+O press");
+        const auto& label = stamp->labels[held];
+        const auto highlighted = render(*stamp,font,640,480,held);
+        require(highlighted!=regular,"missing button feedback");
+        for (size_t p=0;p<regular.size();++p) if (regular[p]!=highlighted[p]) {
+            int x = int(p/4%640), y = int(p/4/640);
+            require(x>=label.x && x<label.x+label.width && std::abs(y-label.y)<12,"wrong highlight");
+        }
+        erase(*stamp,frame.data(),pitch);
+        require(frame==clean,"pressed English visible or rim changed");
+        restoreRows(matches,frame.data(),pitch,0,10);
+        require(frame==pressed,"partial upload lost pressed ink");
+        int pointer = label.y*pitch + label.x + label.width/2;
+        for (int y=-4;y<=4;++y) std::fill_n(&frame[pointer+y*pitch-4],9,254);
+        matches = finder.find(frame.data(),pitch);
+        require(matches[index].found && matches[index].held==held,"Alt+O held with cursor");
+        erase(*stamp,frame.data(),pitch);
+        require(frame[pointer]==254,"Alt+O cursor erased");
+        std::copy_n(&normal[358*pitch],17*pitch,&frame[358*pitch]);
+        restoreRows(matches,frame.data(),pitch,358,17);
+        require(frame==normal,"Alt+O release");
+    }
+    std::puts("Alt+O: all 4 buttons, highlight, cursor, partial upload and release OK");
+}
 static void check(const UiStamp& stamp, const wc::FontLayer& font) {
     const std::string path = folder + stamp.name;
     std::vector<BYTE> source(stamp.w*stamp.h), frame(pitch*480, 0);
@@ -111,7 +158,7 @@ static void check(const UiStamp& stamp, const wc::FontLayer& font) {
     std::ofstream bg(path+".clean", std::ios::binary);
     for (int j = 0; j < stamp.h; ++j)
         bg.write((const char*)origin+j*pitch,stamp.w);
-    for (int height : {480, 1007, 1080, 2160}) {
+    for (int height : {480, 1007, 1080, 1694, 2160}) {
         const UINT w = UINT(std::round(stamp.w*height/480.0));
         const UINT h = UINT(std::round(stamp.h*height/480.0));
         auto pixels = render(stamp, font, w, h);
@@ -136,13 +183,14 @@ int main() {
             catch (...) { std::fprintf(stderr, "UI %s: ", stamp.name); throw; }
         }
         controls();
+        flightButtons(font);
         std::vector<BYTE> blank(pitch*480, 0);
         for (int color : {0, 5, 32, 60, 255}) {
             std::fill(blank.begin(), blank.end(), BYTE(color));
             for (const auto& match : finder.find(blank.data(), pitch))
                 require(!match.found, "matched a blank frame");
         }
-        std::printf("Terminal UI: %zu shapes, 4 resolutions, cursor and blank frames OK\n", std::size(stamps));
+        std::printf("Terminal UI: %zu shapes, 5 resolutions, cursor and blank frames OK\n", std::size(stamps));
     } catch (const std::exception& e) {
         std::fprintf(stderr, "%s\n", e.what());
         return 1;

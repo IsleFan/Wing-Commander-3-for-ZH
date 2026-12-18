@@ -3,6 +3,7 @@
 #include <dwrite_3.h>
 #include <wrl/client.h>
 #include <cmath>
+#include <filesystem>
 #include <string>
 #include <stdexcept>
 
@@ -25,7 +26,17 @@ public:
         ComPtr<IDWriteFontFile> font;
         ComPtr<IDWriteFontSetBuilder1> builder;
         ComPtr<IDWriteFontSet> fonts;
-        checked(factory->CreateFontFileReference(file, nullptr, &font));
+        // Launchers can set a different working directory. Resolve private fonts
+        // beside the executable, while still accepting absolute paths for font_probe.
+        std::filesystem::path path(file);
+        if (path.is_relative()) {
+            std::wstring exe(32768, L'\0');
+            DWORD length = GetModuleFileNameW(nullptr, exe.data(), static_cast<DWORD>(exe.size()));
+            if (!length || length >= exe.size()) throw std::runtime_error("Cannot locate executable");
+            exe.resize(length);
+            path = std::filesystem::path(exe).parent_path() / path;
+        }
+        checked(factory->CreateFontFileReference(path.c_str(), nullptr, &font));
         checked(factory->CreateFontSetBuilder(&builder));
         checked(builder->AddFontFile(font.Get()));
         checked(builder->CreateFontSet(&fonts));

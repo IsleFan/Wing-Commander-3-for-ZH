@@ -8,6 +8,17 @@ struct Indicator {
     const wchar_t* zh;
     const BYTE* sample;
 
+    // Output pixels relative to the viewport. Reserve the whole sprite,
+    // including its lamp. Prefer the space above it, away from the reticle.
+    int radioTop(int left, int top, int width, int height, float sx, float sy) const {
+        if (left+width <= x*sx || left >= (x+w)*sx) return top;
+        const int above = int(std::floor((y-6)*sy)) - height;
+        const int below = int(std::ceil((y+h+6)*sy));
+        if (top <= above || top >= below) return top;
+        if (above >= 0) return above;
+        return below+height <= 480*sy ? below : top;
+    }
+
     bool matches(const BYTE* image, int pitch) const {
         if (!image || pitch<640) return false;
         const auto* start = image + y*pitch + x;

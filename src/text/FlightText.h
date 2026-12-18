@@ -1,9 +1,59 @@
 #pragma once
 #include "Loadout.h"
+#include <cstring>
 #include <map>
 
 namespace wc::flight {
 enum class Group { Hud, Nav, Radio, Name, Weapon };
+constexpr unsigned radioColor = 0xFFFFFF;
+constexpr unsigned speedHintColor = 0xFFDC88;
+
+// Use the final movement flags, not the ship's speed. A ship can still be
+// coasting at afterburn speed with the burner already off.
+inline const wchar_t* speedHint(BYTE flags, bool burnerToggle, bool slideToggle,
+                                bool tab, bool caps, bool mouse) {
+    if (flags & 0x40) {
+        if (slideToggle) return L"自動側滑  [/] 解除";
+        if (caps) return L"側滑中  放開 Caps Lock";
+        return L"側滑中  放開側滑鍵";
+    }
+    if (flags & 0x10) {
+        if (burnerToggle) return L"持續後燃  [~] 解除";
+        if (tab) return L"後燃中  放開 Tab";
+        if (mouse) return L"後燃中  放開右鍵";
+        return L"後燃中  放開後燃鍵";
+    }
+    return nullptr;
+}
+
+// WC3 first copies the HUD under the caption, then draws a paletted panel
+// over it. Save only those scanlines until the matching text call succeeds.
+struct RadioUnderlay {
+    BYTE* source = nullptr;
+    LONG pitch = 0, first = 0, last = 0;
+    BYTE rows[48][640];
+
+    void capture(BYTE* image, LONG stride, RECT clip) {
+        source = nullptr;
+        if (!image || stride < 640 || clip.top < 0 || clip.bottom >= 480 ||
+            clip.top > clip.bottom || clip.bottom - clip.top >= 48) return;
+        first = clip.top;
+        last = clip.bottom;
+        pitch = stride;
+        for (LONG y = first; y <= last; ++y)
+            std::memcpy(rows[y-first], image+y*pitch, 640);
+        source = image;
+    }
+    bool matches(BYTE* image, LONG stride, LONG y) const {
+        return source && source == image && pitch == stride && y >= first && y <= last;
+    }
+    void restore() {
+        if (!source) return;
+        for (LONG y = first; y <= last; ++y)
+            std::memcpy(source+y*pitch, rows[y-first], 640);
+        source = nullptr;
+    }
+};
 struct Entry { Group group; const char* en; const wchar_t* zh; };
 #include "FlightTable.h"
 
@@ -48,6 +98,47 @@ struct Line {
     std::wstring label, digits, suffix;
     bool empty() const { return label.empty(); }
     std::wstring full() const { return label+digits+suffix; }
+};
+
+// WC3 can keep advancing its own subtitle queue after the video has gone
+// away. Remember only a clip that actually supplied a timed caption. An
+// empty line normally requests fallback; a discarded tail must not do so.
+struct RadioResult {
+    Line line;
+    bool discard = false;
+};
+
+class RadioCaptions {
+    std::string lastClip;
+public:
+    RadioResult resolve(std::string_view raw, std::string_view path, long long ms) {
+        const bool playing = !path.empty();
+        if (!playing && lastClip.empty()) return {};
+        path.remove_prefix(path.find_last_of("/\\") + 1);
+        const auto clip = playing ? normalize(path.substr(0,path.find_last_of('.'))) : lastClip;
+        if (playing && clip != lastClip) lastClip.clear();
+        if (playing && ms < 0) return {};
+        auto key = normalize(raw);
+        const bool victory = key.compare(0,8,"victory:") == 0;
+        if (victory) key = normalize(std::string_view(key).substr(8));
+        const RadioCue* current = nullptr;
+        bool matched = false;
+        for (const auto& cue : radioCues) {
+            if (clip != cue.clip) continue;
+            if (cue.ms == 0) {
+                if (matched) break;
+                current = nullptr;
+            }
+            if (key == cue.en) matched = true;
+            if (cue.ms <= ms) current = &cue;
+        }
+        if (!matched) return {};
+        if (!playing) return {{},true};
+        if (!current) return {};
+        lastClip = clip;
+        if (victory && clip != "sc_79") return {{name("Victory") + L"：" + current->zh}};
+        return {{current->zh}};
+    }
 };
 
 inline Line translate(Group group, std::string_view raw) {
@@ -164,9 +255,16 @@ struct Style {
         for (wchar_t c : text) units += c >= 128 ? 1.f : c == ' ' ? .36f : .75f;
         return std::ceil(size()*units);
     }
-    std::vector<BYTE> render(FontLayer& font, const std::wstring& text, UINT width,
-                             UINT height, bool centered) const {
+    std::vector<BYTE> render(const FontLayer& font, const std::wstring& text, UINT width,
+                             UINT height, bool centered, unsigned opacity = 0) const {
         return textBitmap(width, height, [&](ID2D1RenderTarget* target) {
+            if (group == Group::Radio && opacity > 0) {
+                ComPtr<ID2D1SolidColorBrush> panel;
+                checked(target->CreateSolidColorBrush(
+                    D2D1::ColorF(0x071321, (std::min)(100u, opacity) / 100.f), &panel));
+                const float inset = 2.f * scale;
+                target->FillRectangle(D2D1::RectF(0, inset, float(width), height-inset), panel.Get());
+            }
             const auto align = centered ? DWRITE_TEXT_ALIGNMENT_CENTER : DWRITE_TEXT_ALIGNMENT_LEADING;
             font.draw(target, text, D2D1::RectF(centered ? 0.f : std::ceil(stroke()),0,
                       float(width),float(height)), size(),stroke(),color,align);
@@ -180,6 +278,25 @@ struct Piece {
     UINT width, height;
     bool centered;
 };
+
+// Prefer the same row. Some cockpits put SET next to KPS, others stack
+// them. Test the completed HUD before using space around the speed readout.
+template<class Occupied>
+inline bool placeSpeedHint(const Style& style, Piece& hint, RECT speed,
+                           int width, int height, Occupied occupied) {
+    const int gap = int(std::ceil(style.size()*.5f));
+    const int w = int(std::ceil(style.span(hint.text) + style.size()));
+    const int h = int(std::ceil(style.size()*2));
+    const int step = h+1;
+    for (POINT p : {POINT{speed.right+gap,speed.top}, POINT{speed.left-gap-w,speed.top},
+                    POINT{speed.left,speed.top+step}, POINT{speed.left,speed.top-step}}) {
+        if (p.x<0 || p.y<0 || p.x+w>width || p.y+h>height) continue;
+        if (occupied(RECT{p.x,p.y,p.x+w,p.y+h})) continue;
+        hint.x=p.x; hint.y=p.y; hint.width=w; hint.height=h; hint.centered=false;
+        return true;
+    }
+    return false;
+}
 
 // Work in output pixels. Keep menu indices in the same row as their command
 // and leave the original percentage column (90 native pixels to the right) free.

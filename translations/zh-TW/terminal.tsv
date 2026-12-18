@@ -25,7 +25,7 @@
 126	Low	低
 126	High	高
 126	Miscellaneous	其他設定
-126	Transitions	轉場效果
+126	Transitions	艦內轉場動畫
 126	Stars	窗外星空
 126	Descriptions	互動提示
 126	Language	語言
@@ -65,8 +65,8 @@ flight	SVGA	SVGA
 flight	Game play	遊戲設定
 flight	Collisions off	關閉碰撞
 flight	Invulnerable	無敵模式
-flight	Frame rate switch	切換幀率
-flight	Alt. flt. mode	替代飛行模式
+flight	Frame rate switch	自動調整解析度
+flight	Alt. flt. mode	切換轉向模式
 flight	Cameras	鏡頭
 flight	Victim	受擊視角
 flight	Missile	飛彈視角

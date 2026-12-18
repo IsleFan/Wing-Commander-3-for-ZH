@@ -1,13 +1,15 @@
 #pragma once
-#include "Loadout.h"
+#include "FlightText.h"
 
 namespace wc::briefing {
 enum class Role { Title, Body, EmptyBrief, EmptyList, Board, Pilot, Notice, Player,
-                  Slot, Save, Spec, Launch };
+                  Slot, Save, Spec, Launch, Exit };
 struct Entry { Role role; const char* en; const wchar_t* zh; };
 #include "BriefingTable.h"
 
 inline std::wstring translate(Role role, std::string_view raw) {
+    if (role == Role::Exit)
+        return flight::translate(flight::Group::Radio, raw).label;
     if (role == Role::Player) {
         // Do not reinterpret a custom callsign as a wingman or a heading.
         if (raw != "NOT LOGGED IN") return {};
@@ -43,12 +45,17 @@ struct Layout {
     UINT width, height;
     float scale;
     bool tiny;
-    Layout(Role role, float s) : scale(s), tiny(s <= 1.25f && role != Role::Notice) {
-        width = UINT(std::ceil((role == Role::Notice ? 640.f : role == Role::Slot ? 70.f :
+    static bool centered(Role role) { return role == Role::Notice || role == Role::Exit; }
+    Layout(Role role, float s) : scale(s), tiny(s <= 1.25f && !centered(role)) {
+        width = UINT(std::ceil((centered(role) ? 640.f : role == Role::Slot ? 70.f :
                                role == Role::Save ? 360.f : 256.f)*s));
-        height = UINT(std::ceil((role == Role::Notice ? 32.f : 22.f)*s));
+        height = UINT(std::ceil((centered(role) ? 32.f : 22.f)*s));
     }
     std::vector<BYTE> render(const Text& text, const FontLayer& font) const {
+        if (text.field == Role::Exit) {
+            const flight::Style radio{flight::Group::Radio, scale, flight::radioColor};
+            return radio.render(font, text.zh, width, height, true);
+        }
         const bool center = text.field == Role::Notice;
         const float size = center ? 14.f*scale : tiny ? 10.f : 10.f*scale;
         const float stroke = tiny ? 0.f : .5f*scale;

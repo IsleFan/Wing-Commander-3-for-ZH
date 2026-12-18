@@ -35,6 +35,14 @@ int main() {
                 translate(Role::Save,"3000 bytes").empty(), "space required");
         require(translate(Role::Spec,"ARMOR LEFT/RIGHT: 150mm")==L"左右裝甲：150 毫米", "spec");
         require(translate(Role::Launch,"Landing Gear Retracted")==L"起落架已收起", "launch");
+        const Text exitPrompt{Role::Exit, translate(Role::Exit," EXIT GAME [Y/N]? "),false};
+        require(exitPrompt.zh == L"離開遊戲？ [Y/N]" &&
+                exitPrompt.zh == wc::flight::translate(wc::flight::Group::Radio,
+                                                       "Exit to Windows? [Y/N]").label,
+                "ship and flight exit prompts");
+        require(translate(Role::Exit,"    Sortir [O/N]?    ").empty() &&
+                translate(Role::Exit,"    Zur\x81" "ck [J/N]?   ").empty(),
+                "preserve other languages' exit keys");
         require(translate(Role::Pilot,"Cobra (DECEASED)")==L"「眼鏡蛇」（陣亡）", "pilot");
         require(translate(Role::Player,"Cobra").empty(), "custom callsign");
         require(translate(Role::Player,"NOT LOGGED IN")==L"尚未登入", "logged out");
@@ -42,6 +50,12 @@ int main() {
                 translate(Role::EmptyBrief,"AVAILABLE")==L"任務簡報", "context");
         wc::FontLayer regular(shipFont,shipFamily), pixel(wc::loadout::smallFont,wc::loadout::smallFamily);
         for (int h : {480,600,758,1007,1440,1694,2160}) {
+            const Layout prompt(Role::Exit,h/480.f);
+            const wc::flight::Style radio{wc::flight::Group::Radio,h/480.f,wc::flight::radioColor};
+            require(!prompt.tiny && Layout::centered(Role::Exit) &&
+                    prompt.render(exitPrompt,regular) ==
+                    radio.render(regular,exitPrompt.zh,prompt.width,prompt.height,true),
+                    "centered flight style for ship exit");
             unsigned titles = 0, body = 0;
             for (const auto& row : entries) {
                 std::string en(row.en);

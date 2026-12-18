@@ -1,5 +1,6 @@
 // Offline Win32 test of the exact dictionary, layout, and DirectWrite renderer.
 #include "text/FlightText.h"
+#include "text/RadioClock.h"
 #include "text/Instruments.h"
 #include <fstream>
 #include <cstdio>
@@ -7,6 +8,7 @@
 #pragma comment(lib, "ole32")
 #pragma comment(lib, "dwrite")
 #pragma comment(lib, "d2d1")
+#pragma comment(lib, "user32")
 
 using namespace wc::flight;
 static void require(bool ok, const char* detail) {
@@ -15,6 +17,56 @@ static void require(bool ok, const char* detail) {
 
 static void examples() {
     using G = Group;
+    require(!speedHint(0,true,true,true,true,true), "no active movement mode");
+    require(std::wstring(speedHint(0x10,true,false,false,false,false)) == L"持續後燃  [~] 解除",
+            "latched burner");
+    require(std::wstring(speedHint(0x40,true,true,false,false,false)) == L"自動側滑  [/] 解除",
+            "slide takes precedence over stored burner toggle");
+    require(std::wstring(speedHint(0x10,false,false,true,false,false)) == L"後燃中  放開 Tab",
+            "held burner");
+    require(std::wstring(speedHint(0x10,false,false,false,false,true)) == L"後燃中  放開右鍵",
+            "mouse burner");
+    require(std::wstring(speedHint(0x40,false,false,false,true,false)) == L"側滑中  放開 Caps Lock",
+            "held slide");
+    RadioClock clock;
+    require(clock.position(2100,1000)==2100 && clock.position(2100,1170)==2270 &&
+            clock.position(2260,1180)==2270 && clock.position(2260,4000)==2760 &&
+            clock.position(0,4100)==0 && clock.position(-1,4200)==-1, "radio clock and seek");
+    const char* first = "Victory: Rollins:-- It ain't there. Whaddya mean, it ain't there?";
+    const char* movie = "inflight\\SC_79.mp4";
+    RadioCaptions captions;
+    auto timedRadio = [&](std::string_view text, std::string_view path, long long ms) {
+        auto result = captions.resolve(text,path,ms);
+        require(!result.discard, "active radio discarded");
+        return result.line;
+    };
+    require(!captions.resolve(first,"",-1).discard, "without HD video use native timing");
+    require(timedRadio(first,movie,2269).full() == L"羅林斯：不見了？什麼叫不見了？", "radio first");
+    require(timedRadio(first,movie,2270).full().find(L"艾森：") == 0, "radio speaker change");
+    require(timedRadio(first,movie,7900).full().find(L"羅林斯：") == 0, "radio interruption");
+    require(timedRadio(first,movie,24000).full() == L"艾森：在那之前，替我們擋住敵人。", "radio end");
+    const char* late = "Victory: Eisen: ...that nav's found us a door that isn't closed.";
+    const char* last = "VICTORY: MEANWHILE, KEEP THE ENEMY OFF OUR BACK.";
+    for (auto text : {late,late,last,last}) {
+        auto tail = captions.resolve(text,"",-1);
+        require(tail.discard && tail.line.empty(), "do not redraw delayed Eisen subtitles");
+    }
+    for (auto text : {"Exit to Windows? [Y/N]", "Cobra: Yes, Sir", "Victory: You're clear to land, sir."})
+        require(!captions.resolve(text,"",-1).discard, "other HUD messages after movie");
+    require(timedRadio(first,movie,0).full() == L"羅林斯：不見了？什麼叫不見了？", "replay same call");
+    require(timedRadio(first,movie,-1).empty() && timedRadio(first,"sc_79c.mp4",5000).empty() &&
+            timedRadio("Exit to Windows? [Y/N]",movie,12000).empty() &&
+            timedRadio("Cobra: Yes, Sir",movie,10000).empty(), "unrelated radio fallback");
+    require(timedRadio("Victory: That spook you like it does me, sir?", "sc_79c.mp4",12000).full()
+            == L"勝利號：幹得好，長官。准許降落。", "landing clearance");
+    require(captions.resolve("VICTORY: Nice job sir. You're clear to land.","",-1).discard,
+            "landing clearance after film");
+    require(!captions.resolve(last,"",-1).discard, "old call retired");
+    for (const auto& cue : radioCues) {
+        const auto path = std::string(cue.clip) + ".mp4";
+        require(timedRadio(cue.en,path,cue.ms).full() == cue.zh, "radio cue boundary");
+        require(captions.resolve(cue.en,"",-1).discard, "late native cue");
+    }
     struct Example { G group; const char* text; const wchar_t* expected; };
     for (const auto& e : {
         Example{G::Radio,"Cobra: Yes, Sir",L"「眼鏡蛇」：是，長官。"},
@@ -44,6 +96,11 @@ static void examples() {
         Example{G::Radio,"Landing Clearance Required",L"須先取得降落許可"},
         Example{G::Hud,"  3 Break and attack",L"3 散開攻擊"},
         Example{G::Hud,"1 Hobbes",L"1 「霍布斯」"},
+        Example{G::Hud,"2 MITCHELL",L"2 「米契爾」"},
+        Example{G::Hud,"Target:Mitchell",L"目標 「米契爾」"},
+        Example{G::Radio,"Mitchell: Yes, Sir",L"「米契爾」：是，長官。"},
+        Example{G::Hud," 3 Bacon Boy",L"3 「培根小子」"},
+        Example{G::Hud,"2 Ace7",L""},
         Example{G::Hud,"2 Victory",L"2 勝利號"},
         Example{G::Hud,"   No Receivers",L"無通訊對象"},
         Example{G::Hud,"KPS:009",L"航速009"},
@@ -68,11 +125,63 @@ static void examples() {
         require(translate(e.group,e.text).full()==e.expected,e.text);
 }
 
+static void testRadio(wc::FontLayer& font) {
+    constexpr int pitch = 672;
+    std::vector<BYTE> frame(pitch * 480);
+    for (size_t i = 0; i < frame.size(); ++i) frame[i] = BYTE(i * 47);
+    auto original = frame;
+    RadioUnderlay panel;
+    panel.capture(frame.data(),pitch,{115,75,525,103});
+    require(panel.matches(frame.data(),pitch,86) && !panel.matches(frame.data(),640,86)
+            && !panel.matches(frame.data(),pitch,104), "panel binding");
+    for (int y=75; y<=103; ++y) std::fill_n(&frame[y*pitch+115],411,0);
+    panel.restore();
+    require(original == frame && !panel.source, "underlying HUD restored");
+    panel.capture(frame.data(),pitch,{0,445,639,490});
+    require(!panel.source, "invalid coverage");
+    for (float scale : {1.f, 1007/480.f, 1694/480.f}) {
+        Style style{Group::Radio,scale,radioColor};
+        auto part = layout(style,translate(Group::Radio,"Cobra: Yes, Sir"),0,90*scale,
+                           640*scale,480*scale).at(0);
+        for (unsigned opacity : {0u,55u,100u}) {
+            auto data = style.render(font,part.text,part.width,part.height,true,opacity);
+            int bg = data[4*(part.width*(part.height/2)+1)+3];
+            require(std::abs(bg-int(std::round(255*opacity/100.f)))<=1, "radio opacity");
+            unsigned white = 0;
+            for (size_t i=0;i<data.size();i+=4)
+                if (data[i+3]==255 && data[i]>235 && data[i+1]>235 && data[i+2]>235) ++white;
+            require(white>0, "opaque lettering");
+        }
+    }
+    std::puts("Radio: 0/55/100% opacity, white text, padded HUD restore OK");
+}
+
 static void test(wc::FontLayer& normal, wc::FontLayer& pixel, int height, bool all) {
     const float scale = height/480.f;
     auto render = [&](const Style& style, const Piece& part) {
         return style.render(style.tiny()?pixel:normal,part.text,part.width,part.height,part.centered);
     };
+    const Style speedStyle{Group::Hud,scale,speedHintColor};
+    for (const auto& pos : {POINT{220,115}, POINT{120,280}, POINT{205,290}}) {
+        auto speed = layout(speedStyle,translate(Group::Hud,"KPS:1397"),pos.x*scale,pos.y*scale,
+                            640*scale,480*scale);
+        RECT bounds{speed.front().x,speed.front().y,speed.back().x+LONG(speed.back().width),
+                    speed.back().y+LONG(speed.back().height)};
+        RECT set = bounds;
+        if (pos.x==120) OffsetRect(&set,0,LONG(-10*scale));
+        else OffsetRect(&set,LONG(150*scale),0);
+        auto occupied = [&](RECT box) {
+            RECT overlap;
+            return IntersectRect(&overlap,&box,&set) || IntersectRect(&overlap,&box,&bounds);
+        };
+        for (auto text : {speedHint(16,true,false,false,false,false),speedHint(64,false,true,false,false,false),
+                          speedHint(64,false,false,false,true,false),speedHint(16,false,false,false,false,true)}) {
+            Piece hint{text};
+            require(placeSpeedHint(speedStyle,hint,bounds,int(640*scale),height,occupied),"speed hint placement");
+            auto pixels = render(speedStyle,hint);
+            require(std::any_of(pixels.begin(),pixels.end(),[](BYTE p){return p!=0;}),"speed hint render");
+        }
+    }
     if (all) for (const auto& e : entries) {
         if (std::strchr(e.en,'%')) continue;
         auto group = e.group==Group::Name || e.group==Group::Weapon ? Group::Hud : e.group;
@@ -174,6 +283,23 @@ static void testInstruments(wc::FontLayer& regular, wc::FontLayer& pixel) {
             Style style{Group::Hud,scale,p.color};
             auto parts = p.layout(style,scale,scale);
             require(parts.size()==(p.w<p.h?2u:1u),"orientation");
+            if (p.x==300 && p.y==81) {
+                const Style radio{Group::Radio,scale,radioColor};
+                const auto prompt = layout(radio,translate(Group::Radio,"EXIT GAME [Y/N]?"),
+                                           0,90*scale,640*scale,float(h)).at(0);
+                const auto place = [&](int x, int y) {
+                    return p.radioTop(x,y,int(prompt.width),int(prompt.height),scale,scale);
+                };
+                const int top = place(prompt.x,prompt.y);
+                require(top>=0 && top+int(prompt.height)<=parts.front().y,"exit overlaps AUTO");
+                require(place(prompt.x,top)==top && place(0,prompt.y)==prompt.y &&
+                        place(prompt.x,0)==0,"unnecessary radio motion");
+            }
+            if (p.x==298 && p.y==18) {
+                int height = int(std::ceil(28*scale));
+                int top = p.radioTop(0,0,int(640*scale),height,scale,scale);
+                require(top>=(p.y+p.h)*scale && top+height<=h,"radio at top edge");
+            }
             for (const auto& part : parts) {
                 auto data = style.render(style.tiny()?pixel:regular,part.text,
                                          part.width,part.height,part.centered);
@@ -207,6 +333,7 @@ int main() {
         wc::checked(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED));
         examples();
         wc::FontLayer normal(shipFont,shipFamily), pixel(wc::loadout::smallFont,wc::loadout::smallFamily);
+        testRadio(normal);
         testInstruments(normal,pixel);
         for (int h : {480,600,640,758,1007,1080,1440,1694,2160})
             test(normal,pixel,h,h==480 || h==1007 || h==2160);

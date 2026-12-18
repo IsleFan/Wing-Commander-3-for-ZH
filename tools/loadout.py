@@ -5,7 +5,7 @@ from pathlib import Path
 
 from fontTools.ttLib import TTFont
 from phase1 import load_modules, verify
-from stage_ship import ROOT, GAME
+from stage_ship import ROOT, GAME, font_path
 
 
 def source():
@@ -57,6 +57,6 @@ def loadout_header():
             raise ValueError(f"Check translation for {en}")
         entries.append(f'    {{Field::{field}, {json.dumps(en)}, L{json.dumps(zh, ensure_ascii=False)}}},')
     print(f"Loadout: {len(rows)} localized entries, both fonts checked")
-    return (f'constexpr wchar_t smallFont[] = L{json.dumps(small["font"])};\n'
+    return (f'constexpr wchar_t smallFont[] = L{json.dumps(str(font_path(small)))};\n'
             f'constexpr wchar_t smallFamily[] = L{json.dumps(small["family"])};\n'
             'constexpr Translation table[] = {\n' + '\n'.join(entries) + '\n};\n')

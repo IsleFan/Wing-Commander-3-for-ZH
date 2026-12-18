@@ -1,0 +1,40 @@
+name: Mac Beta helper (Apple silicon)
+on:
+  push:
+    branches: [beta/mac-arm64-1]
+    paths: ['src/mac/**', '.github/workflows/mac-beta.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: src/mac
+      - name: Build and test the arm64 helper with synthetic files
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          app=WC3-ZH.app
+          mkdir -p "$app/Contents/MacOS"
+          plutil -lint src/mac/Info.plist
+          cp src/mac/Info.plist "$app/Contents/"
+          xcrun swiftc -swift-version 5 -target arm64-apple-macosx13.0 src/mac/Install.swift src/mac/Test.swift -o check
+          ./check
+          xcrun swiftc -swift-version 5 -target arm64-apple-macosx13.0 -O src/mac/Install.swift src/mac/main.swift -o "$app/Contents/MacOS/WC3-ZH"
+          test "$(lipo -archs "$app/Contents/MacOS/WC3-ZH")" = arm64
+          codesign --force --sign - "$app"
+          codesign --verify --strict --verbose=2 "$app"
+          zip -qr MacHelper.zip "$app"
+          unzip -q MacHelper.zip -d verify
+          codesign --verify --strict "verify/$app"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: MacHelper-arm64
+          path: MacHelper.zip
+          if-no-files-found: error
+          retention-days: 7

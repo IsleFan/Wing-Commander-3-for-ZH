@@ -30,4 +30,5 @@ popd
 python tools\controller_ui.py || exit /b 1
 python tools\check_movies.py --sync || exit /b 1
 copy /y build\p3\src\wc3en.dll "build\p3\Kilrathi_Saga\wc3en.dll" >nul || exit /b 1
+python tools\build_launcher.py || exit /b 1
 popd
