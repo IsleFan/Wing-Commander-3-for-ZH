@@ -108,35 +108,62 @@ struct RadioResult {
     bool discard = false;
 };
 
+inline bool hasRadioSpeaker(std::wstring_view text) {
+    return text.find(L"：") != text.npos;
+}
+
 class RadioCaptions {
     std::string lastClip;
+    const RadioCue* continuation = nullptr;
+
+    static std::string clipName(std::string_view path) {
+        path.remove_prefix(path.find_last_of("/\\") + 1);
+        return normalize(path.substr(0,path.find_last_of('.')));
+    }
 public:
+    // The native queue can finish before the second speaker starts. Only
+    // continue a bounded track identified by both the movie and native text.
+    bool following() const { return continuation != nullptr; }
+    Line follow(std::string_view path, long long ms) {
+        if (!continuation) return {};
+        if (path.empty() || clipName(path) != lastClip) {
+            continuation = nullptr;
+            return {};
+        }
+        return resolve(continuation->en,path,ms).line;
+    }
+
     RadioResult resolve(std::string_view raw, std::string_view path, long long ms) {
+        continuation = nullptr;
         const bool playing = !path.empty();
         if (!playing && lastClip.empty()) return {};
-        path.remove_prefix(path.find_last_of("/\\") + 1);
-        const auto clip = playing ? normalize(path.substr(0,path.find_last_of('.'))) : lastClip;
+        const auto clip = playing ? clipName(path) : lastClip;
         if (playing && clip != lastClip) lastClip.clear();
-        if (playing && ms < 0) return {};
         auto key = normalize(raw);
         const bool victory = key.compare(0,8,"victory:") == 0;
         if (victory) key = normalize(std::string_view(key).substr(8));
         const RadioCue* current = nullptr;
-        bool matched = false;
+        const RadioCue* matched = nullptr;
         for (const auto& cue : radioCues) {
             if (clip != cue.clip) continue;
-            if (cue.ms == 0) {
+            if (cue.first) {
                 if (matched) break;
                 current = nullptr;
             }
-            if (key == cue.en) matched = true;
+            if (key == cue.en) matched = &cue;
             if (cue.ms <= ms) current = &cue;
         }
         if (!matched) return {};
         if (!playing) return {{},true};
+        if (matched->until) {
+            lastClip = clip;
+            continuation = matched;
+            // Include VLC startup (-1), the lead-in, handoff and trailing silence.
+            if (!current || ms >= current->until) return {{},true};
+        }
         if (!current) return {};
         lastClip = clip;
-        if (victory && clip != "sc_79") return {{name("Victory") + L"：" + current->zh}};
+        if (victory && !hasRadioSpeaker(current->zh)) return {{name("Victory") + L"：" + current->zh}};
         return {{current->zh}};
     }
 };
@@ -155,9 +182,7 @@ inline Line translate(Group group, std::string_view raw) {
         auto bodyKey = normalize(body);
         if (auto message = find(group, bodyKey)) {
             // A scripted exchange may already identify the actual speaker.
-            if (bodyKey.find("victory: ") == 0 || bodyKey.find("thrakath: ") == 0 ||
-                bodyKey.find("rollins:") == 0 || bodyKey.find("eisen: ") == 0 ||
-                bodyKey.find("thrakath - ") == 0) return {message};
+            if (hasRadioSpeaker(message)) return {message};
             return {name(raw.substr(0,colon)) + L"：" + message};
         }
         return {};

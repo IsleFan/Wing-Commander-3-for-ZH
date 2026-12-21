@@ -39,6 +39,8 @@ unsigned generation = 0;
 float lastScale = 0;
 RadioUnderlay underlay;
 RadioCaptions radioCaptions;
+bool nativeRadioThisFrame = false;
+float radioCenterY = 0;
 const wchar_t* speedStatus = nullptr;
 RECT speedBounds{};
 unsigned radioOpacity = 55;
@@ -66,13 +68,19 @@ DrawSurface* raster(const Style& style, const Piece& piece) {
     return entry.first->second.texture.get();
 }
 
+bool queueLine(Group group, const Line& line, DWORD x, float centerY, BYTE* palette,
+               bool selected, bool speed);
+
 bool queueText(Group group, DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font,
                char* text, BYTE* palette, bool selected) {
     if (!pbuffer_space_2D || !surface_space2D || !buffer || !buffer->db ||
         buffer->db->buff != pbuffer_space_2D || !font || !text ||
         x >= GUI_WIDTH || y >= GUI_HEIGHT || frame.size() >= 150) return false;
+    // The game's font height is the third DWORD of the stock font descriptor.
+    const float centerY = y + reinterpret_cast<const DWORD*>(font)[2]*.5f;
     Line line;
     if (group == Group::Radio) {
+        radioCenterY = centerY;
         long long ms = -1;
         const char* path = CurrentRadioMovie(ms);
         auto caption = radioCaptions.resolve(text,path ? path : "",ms);
@@ -82,6 +90,12 @@ bool queueText(Group group, DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD fo
         line = std::move(caption.line);
     }
     if (line.empty()) line = translate(group,text);
+    return queueLine(group,line,x,centerY,palette,selected,
+                     group == Group::Hud && _strnicmp(text,"KPS:",4)==0);
+}
+
+bool queueLine(Group group, const Line& line, DWORD x, float centerY, BYTE* palette,
+               bool selected, bool speed) {
     if (line.empty()) return false;
     float gx,gy,sx,sy;
     surface_space2D->GetPosition(&gx,&gy);
@@ -100,14 +114,12 @@ bool queueText(Group group, DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD fo
         palette == p_wc3_pal_offsets_06 ? 0xFFDC88 :
         palette == p_wc3_pal_offsets_02 ? 0x8BEFFF : 0xE0FAFF;
     const Style style{group,scale,color};
-    // The game's font height is the third DWORD of the stock font descriptor.
-    const DWORD height = reinterpret_cast<const DWORD*>(font)[2];
-    const auto pieces = layout(style,line,x*sx,(y+height*.5f)*sy,GUI_WIDTH*sx,GUI_HEIGHT*sy);
+    const auto pieces = layout(style,line,x*sx,centerY*sy,GUI_WIDTH*sx,GUI_HEIGHT*sy);
     if (pieces.empty()) return false;
     for (const auto& part : pieces)
         frame.push_back({raster(style,part),std::round(gx+part.x),std::round(gy+part.y),
                          group==Group::Radio});
-    if (group == Group::Hud && !line.digits.empty() && _strnicmp(text,"KPS:",4)==0) {
+    if (speed && !line.digits.empty()) {
         const auto& first = pieces.front();
         const auto& last = pieces.back();
         speedBounds = {first.x,first.y,last.x+LONG(last.width),first.y+LONG(first.height)};
@@ -163,6 +175,7 @@ void copyRadioArea(DRAW_BUFFER_MAIN* from, LONG x, LONG y, DRAW_BUFFER_MAIN* to,
 }
 
 void drawRadio(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font, char* text, BYTE* palette) {
+    nativeRadioThisFrame = true;
     // Failed/unknown translations keep both native text and native background.
     if (draw(Group::Radio,buffer,x,y,font,text,palette) &&
         underlay.matches(pbuffer_space_2D,buffer_space_2D_pitch,LONG(y)))
@@ -173,6 +186,7 @@ void drawRadio(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font, char* tex
 // The HD comms clips are usually silent. WC3 plays the speech separately
 // and can leave it running after the cockpit stops polling the radio.
 void endLandingRadio() {
+    radioCaptions = {};
     auto& pending = *reinterpret_cast<void**>(0x4A334C);
     auto& voice = *p_wc3_inflight_audio_ref;
     auto& movie = *pp_movie_class_inflight_01;
@@ -243,6 +257,7 @@ void InstallFlightText() {
 }
 
 void BeginFlightText() {
+    nativeRadioThisFrame = false;
     speedBounds = {};
     underlay.source = nullptr;
     frame.clear();
@@ -264,6 +279,19 @@ void DrawInstruments(BYTE* pixels, LONG pitch) {
     surface_space2D->GetScaledPixelDimensions(&sx,&sy);
     const float scale = (std::min)(sx,sy);
     if (scale < 1.f) return;
+    if (!nativeRadioThisFrame && radioCaptions.following()) {
+        try {
+            long long ms = -1;
+            const char* path = CurrentRadioMovie(ms);
+            auto line = radioCaptions.follow(path ? path : "",ms);
+            const auto view = p_wc3_camera_01->view_type;
+            if (!line.empty() && *p_wc3_subtitles_enabled && frame.size() < 150 &&
+                (view == SPACE_VIEW_TYPE::Cockpit || view == SPACE_VIEW_TYPE::CockHud))
+                queueLine(Group::Radio,line,0,radioCenterY,nullptr,false,false);
+        } catch (...) {
+            Debug_Info_Error("Radio continuation unavailable");
+        }
+    }
     for (const auto& item : wc::instruments::patterns) {
         if (!item.matches(pixels,pitch)) continue;
         // Only the current cockpit's visible indicators affect the caption.

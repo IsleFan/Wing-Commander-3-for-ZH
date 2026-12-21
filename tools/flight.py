@@ -14,35 +14,45 @@ from stage_ship import ROOT, GAME
 DIR = ROOT / "translations/zh-TW"
 KINDS = {"prof", "asks", "misn", "obj32", "text40", "cock34", "dmg16", "plaque"}
 
-# Start times (ms) from the English SOND tracks in CD2MISS. The first
-# caption is available as soon as WC3 opens the native radio panel.
+# Start times (ms) from the English SOND tracks, grouped by disc.
 # Some mission profiles use slightly different scripts for the same movie.
 RADIO_TIMINGS = {
-    "sc_74":  ([(7, 0)], (0, 4620)),
-    "sc_74a": ([(7, 1), (8, 1)], (0, 4300)),
-    "sc_78":  ([(8, 0)], (0, 6350, 8750, 14200, 17200)),
-    "sc_79":  ([(9, 2)], (0, 2270, 5490, 7760, 10600, 14500, 17100, 21200)),
-    "sc_79c": ([(9, 0)], (0, 3410, 6880, 8450, 11500)),
-    "sc_79d": ([(9, 1)], (0, 2850, 4760)),
-    "sc_86a": ([(10, 1), (11, 1)], (0, 4200)),
+    "sc_74":  (2, [(7, 0)], (0, 4620)),
+    "sc_74a": (2, [(7, 1), (8, 1)], (0, 4300)),
+    "sc_78":  (2, [(8, 0)], (0, 6350, 8750, 14200, 17200)),
+    "sc_79":  (2, [(9, 2)], (0, 2270, 5490, 7760, 10600, 14500, 17100, 21200)),
+    "sc_79c": (2, [(9, 0)], (0, 3410, 6880, 8450, 11500)),
+    "sc_79d": (2, [(9, 1)], (0, 2850, 4760)),
+    "sc_86a": (2, [(10, 1), (11, 1)], (0, 4200)),
+    # Rollins laughs before addressing Blair, then hands off to Taggart.
+    "sc_141": (3, [(11, 0)], (5150, 6890, 9540, 17470, 20540, 22400, 25600)),
+}
+
+# Explicit end times allow silent gaps and playback beyond the native queue.
+RADIO_ENDS = {
+    "sc_141": (6580, 9280, 13480, 20050, 22400, 24950, 26950),
 }
 
 
 def radio_table(records, entries):
-    table = ["struct RadioCue { const char* clip; int ms; const char* en; const wchar_t* zh; };",
+    table = ["struct RadioCue { const char* clip; int ms; const char* en; const wchar_t* zh; int until; bool first; };",
              "constexpr RadioCue radioCues[] = {"]
-    for clip, (profiles, times) in RADIO_TIMINGS.items():
-        if times[0] != 0 or sorted(set(times)) != list(times):
+    for clip, (disc, profiles, times) in RADIO_TIMINGS.items():
+        ends = RADIO_ENDS.get(clip, (0,) * len(times))
+        if times[0] < 0 or sorted(set(times)) != list(times):
             raise ValueError(f"Invalid radio cue times for {clip}")
+        if clip in RADIO_ENDS and (any(b <= a for a, b in zip(times, ends, strict=True))
+                                  or any(b > a for b, a in zip(ends, times[1:]))):
+            raise ValueError(f"Invalid radio cue ends for {clip}")
         for profile, index in profiles:
-            kind, text = records[f"CD2MISS/{profile}/0/1/5/{index}"]
+            kind, text = records[f"CD{disc}MISS/{profile}/0/1/5/{index}"]
             if kind != "prof":
                 raise ValueError(f"Unexpected radio profile for {clip}")
-            for ms, line in zip(times, text.split("\n"), strict=True):
+            for ms, end, line in zip(times, ends, text.split("\n"), strict=True):
                 key = " ".join(line.lower().split())
                 caption = entries["Radio", key]
                 table.append(f'    {{"{clip}", {ms}, {json.dumps(key)}, '
-                             f'L{json.dumps(caption, ensure_ascii=False)}}},')
+                             f'L{json.dumps(caption, ensure_ascii=False)}, {end}, {json.dumps(ms == times[0])}}},')
     return "\n".join(table) + "\n};\n"
 
 

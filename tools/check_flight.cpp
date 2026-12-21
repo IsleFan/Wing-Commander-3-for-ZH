@@ -62,6 +62,26 @@ static void examples() {
     require(captions.resolve("VICTORY: Nice job sir. You're clear to land.","",-1).discard,
             "landing clearance after film");
     require(!captions.resolve(last,"",-1).discard, "old call retired");
+    const char* rescue = "inflight/SC_141.mp4";
+    const char* early = "VICTORY: You'll here from me again.";
+    require(captions.follow(rescue,17500).empty(), "movie alone cannot enable subtitles");
+    for (int ms : {-1,0,5149,6580,9280,13480,17000,17469,20050,24950,26950,28400})
+        require(captions.resolve(early,rescue,ms).discard, "rescue radio gap");
+    require(timedRadio(early,rescue,5150).full()==L"羅林斯：長官，我們接到他了！",
+            "early native text waits for Rollins");
+    require(captions.follow(rescue,7000).full().find(L"禁閉室")!=std::wstring::npos &&
+            captions.follow(rescue,14000).empty() &&
+            captions.follow(rescue,17470).full()==L"泰格特：幹得好，小子！你讓我們都引以為傲。" &&
+            captions.follow(rescue,25600).full()==L"泰格特：我會再聯絡你的。" &&
+            captions.follow(rescue,26950).empty(), "Taggart after native queue ends");
+    require(captions.follow("",-1).empty() && !captions.following() &&
+            captions.resolve(early,"",-1).discard, "rescue ended");
+    require(captions.resolve(early,rescue,0).discard &&
+            captions.follow(movie,7000).empty() && !captions.following(), "changed radio movie");
+    require(captions.resolve(early,rescue,0).discard &&
+            timedRadio("Exit to Windows? [Y/N]",rescue,18000).empty() &&
+            !captions.following(), "prompt interrupts rescue subtitles");
+    require(translate(G::Radio,early).full()==L"泰格特：我會再聯絡你的。", "native radio speaker");
     for (const auto& cue : radioCues) {
         const auto path = std::string(cue.clip) + ".mp4";
         require(timedRadio(cue.en,path,cue.ms).full() == cue.zh, "radio cue boundary");

@@ -1,8 +1,8 @@
 # 《銀河飛將 III》正體中文化交接
 
-2026-12-19 · `main` · P11 Windows 開發預覽版
+2026-12-21 · `main` · P11 Windows 開發預覽版
 
-**下次先試飛兩件事。** 確認航速旁的提示能協助解除後燃或側滑，再確認自動降落時羅林斯的語音會停止。夥伴仍在測試 Beta 1，本輪沒有換包或發布新版。
+**Windows 主線試飛已進入最後幾關。** 玩家已確認救回塞維林後的返航通訊字幕同步。待最後任務與結局影片、字幕正常播完，再記錄本次路線通關。其他劇情分支、不同結局與 Apple 晶片 Mac 的測試分開追蹤。夥伴仍在測試 Beta 1，本輪沒有換包或發布新版。
 
 ## 接手後怎麼開始
 
@@ -32,7 +32,7 @@
 | 字幕與字型 | [P10 校稿](reports/phase-10.md) 相對 P9 `bdf5942` 修訂 89 段、133 則，總計 370 段、2,510 則。兩套字型從副本的 `zh-TW\fonts` 載入，來源與雜湊列於 [typography.json](config/typography.json)。 |
 | 啟動器 | [Windows 原始碼](src/launcher) 與 [試裝紀錄](reports/beta-launcher.md)。飛行設定寫入副本 `wc3w_en_ingame.ini`，通話背景預設 55% 不透明度。Mitchell 只套用本次啟動。 |
 | 座艙與選單 | [P11 測試紀錄](reports/phase-11.md) 涵蓋 Alt+O 按住按鈕、離開提示避讓、米契爾呼號與艦內轉場。航速提示和自動降落通訊處理在 [FlightText.cpp](src/text/FlightText.cpp)，提示文案和排版在 [FlightText.h](src/text/FlightText.h)。 |
-| 影片與通訊 | 玩家已確認艦橋影片、通訊換字及片尾字幕殘留修正。七段通訊的時間點在 [flight.py](tools/flight.py)，播放器交接在 [prepare_ship.py](tools/prepare_ship.py)。通訊語音可由 WC3 單獨播放，停止 VLC 並不足以消音。 |
+| 影片與通訊 | 玩家已確認艦橋影片、通訊換字及片尾字幕殘留修正。含 `sc_141` 在內的八段通訊校時在 [flight.py](tools/flight.py)，播放器交接在 [prepare_ship.py](tools/prepare_ship.py)。通訊語音可由 WC3 單獨播放，停止 VLC 並不足以消音。 |
 
 ## 重建與驗證
 
