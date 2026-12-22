@@ -1,12 +1,13 @@
 """Prepare the isolated WC3W ship test with upscaled movies and private saves."""
 from pathlib import Path
 import hashlib
+import os
 import shutil
 import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "build/p3"
+OUT = ROOT / ("build/p12" if os.environ.get("WC3_P12_ISOLATED") == "1" else "build/p3")
 GAME = OUT / "Kilrathi_Saga"
 ORIGINALS = OUT / "original-subtitles"
 EXE_HASH = "1fffd1840356ea09b4e475c6648eda98e9485e1e421336dc927a25db274cd91f"

@@ -1,7 +1,7 @@
-name: Mac Beta helper (Apple silicon)
+name: WC3-ZH Mac helper (Apple silicon)
 on:
   push:
-    branches: [beta/mac-arm64-1]
+    branches: [beta/mac-arm64-1, build/mac-arm64-1.0.0]
     paths: ['src/mac/**', '.github/workflows/mac-beta.yml']
   workflow_dispatch:
 permissions:
@@ -20,9 +20,10 @@ jobs:
           set -euo pipefail
           test "$(uname -m)" = arm64
           app=WC3-ZH.app
-          mkdir -p "$app/Contents/MacOS"
+          mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
           plutil -lint src/mac/Info.plist
           cp src/mac/Info.plist "$app/Contents/"
+          cp src/mac/WC3-ZH.icns "$app/Contents/Resources/"
           xcrun swiftc -swift-version 5 -target arm64-apple-macosx13.0 src/mac/Install.swift src/mac/Test.swift -o check
           ./check
           xcrun swiftc -swift-version 5 -target arm64-apple-macosx13.0 -O src/mac/Install.swift src/mac/main.swift -o "$app/Contents/MacOS/WC3-ZH"

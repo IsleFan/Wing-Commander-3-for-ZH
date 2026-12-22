@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffef93"/><stop offset="1" stop-color="#ff9417"/>
+    </linearGradient>
+    <g id="side">
+      <path d="M0 11 12 12 10 15 2 14ZM3 16 10 17 8 19 5 18Z" fill="url(#gold)"/>
+      <path d="M5 22 6 19 10 15 11 9 13 14 16 18 12 22 10 20Z" fill="#041633" stroke="#041633" stroke-linejoin="round"/>
+      <path d="M5 21 6 19 10 15 11 9 12 16 14 17 13 21 10 19Z" fill="#eafaff"/>
+      <path d="M11 10 14 18 12 21 11 19Z" fill="#5b89b0"/>
+      <path d="M7 18 9 16 8 20 6 21Z" fill="#fa5238"/>
+      <path d="M9 6H10V9H9Z M8 7H11V8H8Z" fill="#b7ffff"/>
+    </g>
+  </defs>
+  <circle cx="16" cy="16" r="15.75" fill="#06162f"/>
+  <circle cx="16" cy="16" r="14.5" fill="#062550" stroke="url(#gold)" stroke-width="1.5"/>
+  <use xlink:href="#side"/>
+  <use xlink:href="#side" transform="translate(32) scale(-1 1)"/>
+  <path d="M16 2 19 15 17 21 15 21 13 15Z" fill="#fff" stroke="#06162f" stroke-linejoin="round"/>
+  <path d="M16 3 19 15 16 19Z" fill="#9fc8ef"/>
+  <path d="M16 8 18 13 16 16 14 13Z" fill="#051d41"/>
+  <path d="M16 10 17 13 16 14 15 13Z" fill="#00ffff"/>
+  <path d="M11 23H13V28H11ZM15 23H17V28H15ZM19 23H21V28H19Z" fill="url(#gold)"/>
+</svg>

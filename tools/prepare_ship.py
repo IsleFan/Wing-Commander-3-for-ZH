@@ -159,6 +159,26 @@ const char* CurrentRadioMovie(long long& ms) {
 """)
 
 
+def patch_mouse():
+    shutil.copyfile(ROOT / "src/input/RelativeMouse.cpp", SRC / "RelativeMouse.cpp")
+    mouse = SRC / "Mod_Mouse.cpp"
+    display = SRC / "Mod_Display.cpp"
+    rotation = SRC / "Mod_ObjectRotation.cpp"
+    for path in (mouse, display, rotation):
+        replace(path, '#include "pch.h"', '#include "pch.h"\n#include "input/RelativeMouse.h"')
+    signature = "static LONG Fix_Space_Mouse_Movement(LONG* p_x, LONG* p_y) {"
+    replace(mouse, signature, signature + "\n    if (wc::mouse::steer(p_x, p_y)) return 0;")
+    replace(display, "if (last_profile_type != current_pro_type) {",
+            "if (last_profile_type != current_pro_type) {\n        wc::mouse::reset();")
+    replace(display, "case WM_ACTIVATEAPP:",
+            "case WM_ACTIVATEAPP:\n        wc::mouse::reset();")
+    # Keep tiny rotations between frames without changing the player's INI
+    # or applying the enhanced matrix to other ships.
+    replace(rotation, "if (player_matrix_enabled && (void*)(obj_struct[2]) == *pp_wc3_player_obj_struct)",
+            "if ((void*)(obj_struct[2]) == *pp_wc3_player_obj_struct &&\n"
+            "        (player_matrix_enabled || (*p_wc3_controller_mouse && wc::mouse::relative())))")
+
+
 def prepare():
     check_game(GAME)
     for name, revision in [("wc3enh", "7be6298a0c1a4a13fc3be51feeafc8961333b85f"),
@@ -175,6 +195,7 @@ def prepare():
     shutil.copyfile(REF / "wc3enh/LICENSE", GAME / "License_Files/wc3enh-MIT.txt")
     shutil.copyfile(ROOT / "src/text/ShipText.cpp", SRC / "ShipText.cpp")
     shutil.copyfile(ROOT / "src/text/FlightText.cpp", SRC / "FlightText.cpp")
+    patch_mouse()
     (SRC / "FlightTable.h").write_text(flight_header(), encoding="utf8")
     (SRC / "BriefingTable.h").write_text(briefing_header(), encoding="utf8")
     (SRC / "InstrumentTable.h").write_text(instrument_header(), encoding="utf8")
@@ -199,6 +220,16 @@ def prepare():
             "extern void InstallShipText();\n    InstallShipText();\n"
             "    extern void InstallFlightText();\n    InstallFlightText();")
     mod = SRC / "Mod_Display.cpp"
+    replace(mod, "static BOOL Window_Setup(HWND hwnd) {", """#include "input/GameIme.h"
+static bool disableGameIme = false;
+static BOOL Window_Setup(HWND hwnd) {
+    disableGameIme = ConfigReadInt_InGame(L"WC3_ZH", L"DISABLE_IME", 1) == 1;
+    wc::applyGameIme(hwnd, disableGameIme);""")
+    replace(mod, "case WM_SETFOCUS:", """case WM_INPUTLANGCHANGE:
+        wc::applyGameIme(hwnd, disableGameIme);
+        break;
+    case WM_SETFOCUS:
+        wc::applyGameIme(hwnd, disableGameIme);""")
     replace(mod, "static void Lock_Space_Surfaces() {", "static void Lock_Space_Surfaces() {\n"
             "    extern void BeginFlightText();\n    BeginFlightText();")
     replace(mod, "        surface_space2D->Unlock();",
@@ -235,6 +266,29 @@ static BYTE* LockSurface() {""")
             "        return staging->Lock(lpSurface, p_lPitch);")
     display = SRC / "Display_DX11_Functions.cpp"
     movies = SRC / "Mod_Movies.cpp"
+    replace(movies, '#include "configTools.h"', '#include "configTools.h"\n#include "text/Transit.h"')
+    signature = "static BOOL Play_HD_Movie(char* mve_path, BYTE fade_out) {"
+    replace(movies, signature, signature + """
+    std::string scene;
+    Get_Movie_Name_From_Path(mve_path, &scene);
+    wc::Transit transit(scene, ConfigReadInt_InGame(L"WC3_ZH", L"TRANSIT", 0));
+    if (transit.skip()) return TRUE;
+""")
+    replace(movies, "static BOOL Play_HD_Movie_Sequence(char* mve_path) {",
+            "static BOOL Play_HD_Movie_Sequence(char* mve_path, wc::Transit& transit) {")
+    replace(movies, "if (Play_HD_Movie_Sequence(mve_path)) {",
+            "if (Play_HD_Movie_Sequence(mve_path, transit)) {\n"
+            "            if (transit.clicked) exit_flag = TRUE;")
+    poll = "            if (!pMovie_vlc->IsPlaying(&movie_state)) {"
+    code = movies.read_text(encoding="utf8")
+    start = code.index("static BOOL Play_HD_Movie_Sequence(")
+    if code[start:].count(poll) != 1:
+        raise ValueError("Unexpected HD player loop")
+    movies.write_text(code[:start] + code[start:].replace(poll, """            if (transit.interactive() &&
+                transit.press(GetForegroundWindow() == GetActiveWindow() && GetActiveWindow(),
+                              (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0))
+                exit_flag = TRUE;
+""" + poll), encoding="utf8")
     replace(movies, "LibVlc_Movie* pMovie_vlc = nullptr;", """extern bool DrawMovieOption(char*, int, bool, const BYTE*, LONG);
 extern void ClearMovieOptions();
 LibVlc_Movie* pMovie_vlc = nullptr;""")

@@ -103,7 +103,7 @@ internal sealed class GameSources
         });
     }
 
-    internal static GameSources Scan(string roaming, GameSources previous)
+    internal static GameSources Scan(string roaming, GameSources previous, string remembered = null)
     {
         var result = new GameSources(roaming);
         Action<string> gog = path => result.Add("GOG", path);
@@ -118,6 +118,7 @@ internal sealed class GameSources
         result.RegistryPath(RegistryHive.CurrentUser, RegistryView.Default, @"Software\Valve\Steam", "SteamPath", result.Steam);
         result.RegistryPath(RegistryHive.LocalMachine, RegistryView.Registry32, @"SOFTWARE\Valve\Steam", "InstallPath", result.Steam);
         if (result.Log.Count == beforeSteam) result.Log.Add("Steam  ·  找不到遊戲庫");
+        if (remembered != null) result.TryLocation(remembered, () => result.Add(Manual,remembered));
         if (previous != null)
             foreach (var item in previous.Items.Where(s => s.Store == Manual))
                 result.TryLocation(item.Folder, () => result.Add(Manual,item.Folder));

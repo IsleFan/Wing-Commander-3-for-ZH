@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#fffce7"/><stop offset=".19" stop-color="#ffca5a"/>
+      <stop offset=".55" stop-color="#a74c0d"/><stop offset=".83" stop-color="#ffd468"/><stop offset="1" stop-color="#ff9c29"/>
+    </linearGradient>
+    <linearGradient id="wing" x2=".18" y2="1">
+      <stop stop-color="#fff3a4"/><stop offset=".32" stop-color="#ffcf4c"/>
+      <stop offset=".73" stop-color="#ff931c"/><stop offset="1" stop-color="#c4420a"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2=".24" y2="1">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#e5faff"/>
+      <stop offset=".66" stop-color="#a9cce7"/><stop offset=".87" stop-color="#7194bd"/><stop offset="1" stop-color="#d1f5ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".15" y2="1">
+      <stop stop-color="#efffff"/><stop offset=".31" stop-color="#3bffff"/><stop offset=".76" stop-color="#008ae9"/><stop offset="1" stop-color="#093581"/>
+    </linearGradient>
+    <radialGradient id="space" cx=".5" cy=".27" r=".71">
+      <stop stop-color="#005996"/><stop offset=".58" stop-color="#06204a"/><stop offset="1" stop-color="#070e25"/>
+    </radialGradient>
+    <path id="star" d="M0 -9 1.7 -1.7 8 0 1.7 1.7 0 9 -1.7 1.7 -8 0 -1.7 -1.7Z"/>
+    <g id="port">
+      <g stroke="#09152b" stroke-width="4" stroke-linejoin="round" fill="url(#wing)">
+        <path d="M6 90 96 96 111 123 25 111Z"/>
+        <path d="M27 117 105 128 100 148 45 136Z"/>
+        <path d="M48 143 99 154 96 175 67 163Z"/>
+      </g>
+      <path d="M10 92 94 98 95 102 18 98ZM32 120 83 127 85 130 36 125ZM54 147 76 152 79 156 57 151Z" fill="#fff4b1"/>
+      <path d="M19 103 92 112 96 119 26 109ZM39 129 86 137 88 143 46 134ZM61 155 90 165 91 171 68 161Z" fill="#b94b0f"/>
+      <use xlink:href="#star" fill="#fff" x="87" y="53"/>
+      <use xlink:href="#star" fill="#7afaff" transform="translate(64 76) scale(.54)"/>
+      <path d="M109 106 95 113 91 90 85 118 56 151 53 168 95 156 102 174 115 174 119 154Z" fill="#061329" stroke="#061329" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M114 101 56 153 53 168 108 151Z" fill="url(#alloy)"/>
+      <path d="M114 101 56 153 54 161 108 131Z" fill="#effeff"/>
+      <path d="M66 143 74 136 71 162 62 165Z" fill="#ed4028"/>
+      <path d="M54 163 105 145 104 152 53 168Z" fill="#516997"/>
+      <path d="M90 84 100 120 107 156 97 167 84 148Z" fill="#112546"/>
+      <path d="M90 84 95 122 93 151 84 148Z" fill="#efffff"/>
+      <path d="M90 84 100 120 97 143 93 151 95 122Z" fill="#6283ad"/>
+      <path d="M105 111 116 135 113 173 99 173 96 136Z" fill="#081a36"/>
+      <path d="M105 111 112 139 110 164 99 164 99 138Z" fill="url(#alloy)"/>
+      <path d="M105 111 112 139 110 164 105 164Z" fill="#416193"/>
+      <path d="M99 166H111L110 170H100Z" fill="#5afaff"/>
+    </g>
+    <path id="numeral" d="M-10 0H10V4L6 6V32L10 34V38H-10V34L-6 32V6L-10 4Z"/>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#rim)" stroke="#061426" stroke-width="5"/>
+  <circle cx="128" cy="128" r="115" fill="url(#space)" stroke="#5c331d" stroke-width="2"/>
+  <circle cx="128" cy="128" r="108" fill="none" stroke="#63defd" stroke-opacity=".55" stroke-width="1.5"/>
+  <path fill="#6fe0ff" d="M77 188 95 198V202L73 190ZM179 188 161 198V202L183 190Z"/>
+  <use xlink:href="#port"/>
+  <use xlink:href="#port" transform="translate(256) scale(-1 1)"/>
+  <path d="M128 22 143 83 155 125 144 151 138 178H118L112 151 101 125 113 83Z" fill="url(#alloy)" stroke="#061631" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M128 22 128 163 110 124 116 83Z" fill="#fff"/>
+  <path d="M128 22 141 83 150 124 128 163Z" fill="#82aaca"/>
+  <path d="M128 22 134 82 128 74 122 82Z" fill="#fff"/>
+  <path d="M116 110Q116 86 128 69Q140 86 140 110L128 131Z" fill="#091933"/>
+  <path d="M120 105Q120 90 128 78Q136 90 136 105L128 115Z" fill="url(#glass)"/>
+  <path d="M110 131 128 154 146 131 139 156 128 168 117 156Z" fill="#24446b"/>
+  <path d="M118 166H138V174H118Z" fill="#041127"/>
+  <path d="M120 169H136L134 174H122Z" fill="#64fcff"/>
+  <g fill="url(#rim)" transform="translate(128 185)">
+    <use xlink:href="#numeral" x="-24"/>
+    <use xlink:href="#numeral"/>
+    <use xlink:href="#numeral" x="24"/>
+  </g>
+</svg>

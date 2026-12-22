@@ -7,7 +7,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
-internal static class Installation
+internal static partial class Installation
 {
     internal const string Folder = "Kilrathi_Saga";
     internal const string Exe = "WC3W.EXE";
@@ -24,6 +24,11 @@ internal static class Installation
             while ((line = reader.ReadLine()) != null)
             {
                 var row = line.Split('\t');
+                if (row[0] == "source")
+                {
+                    SourceFiles.Add(new SourceFile { Input=row[1], Hash=row[2], Size=Int64.Parse(row[3]), Output=row[4] });
+                    continue;
+                }
                 (row[0] == "game" ? Original : Patch).Add(row[1], row[2]);
             }
         }
@@ -45,9 +50,8 @@ internal static class Installation
 
     internal static void CheckInstalled(string game)
     {
-        Verify(game, Exe, Original[Exe]);
+        CheckCopy(game);
         Verify(game, "wc3en.dll", Patch["wc3en.dll"]);
-        if (ReadMode(game) != 0) throw new InvalidDataException("請使用獨立中文副本，存檔位置設定已變更。");
         foreach (var item in Patch)
             if (item.Key.StartsWith("zh-TW/")) Verify(game, item.Key, item.Value);
     }
@@ -66,7 +70,11 @@ internal static class Installation
         file.Refresh();
         if (!file.Exists || !Regex.IsMatch(file.Name, @"^000000[0-9]{2}\.WSG$", RegexOptions.IgnoreCase)
             || file.Length > 1048576) return 0;
-        byte[] data = File.ReadAllBytes(file.FullName);
+        return SaveDisc(File.ReadAllBytes(file.FullName));
+    }
+
+    static int SaveDisc(byte[] data)
+    {
         if (data.Length < 28 || Encoding.ASCII.GetString(data, 0, 4) != "FORM" ||
             Length(data, 0) != data.Length - 8 || Encoding.ASCII.GetString(data, 8, 8) != "SAVEINFO" ||
             Length(data, 12) != 8 || BitConverter.ToInt32(data, 20) != 6) return 0;
@@ -115,14 +123,15 @@ internal static class Installation
         return ManualSaves(ImportFiles(game, SettingsFolder(game, roaming))).ToArray();
     }
 
-    internal static string Arguments(FileInfo save, bool mitchell = false)
+    internal static string Arguments(FileInfo save, bool mitchell = false, bool sourceMovies = false)
     {
         string prefix = mitchell ? "-mitchell " : "";
-        if (save == null) return prefix + Movies;
+        string movies = sourceMovies ? @"/movies_path=" + SourceFolder + @"\" : Movies;
+        if (save == null) return prefix + movies;
         int disc = SaveDisc(save);
         if (disc == 0)
             throw new InvalidDataException("紀錄已變動，請重新開啟啟動器。");
-        return prefix + "-c" + disc + " -w" + Int32.Parse(Path.GetFileNameWithoutExtension(save.Name)) + " " + Movies;
+        return prefix + "-c" + disc + " -w" + Int32.Parse(Path.GetFileNameWithoutExtension(save.Name)) + " " + movies;
     }
 
     // A one-byte encoding lets us change the ASCII settings without re-encoding comments.
@@ -162,13 +171,13 @@ internal static class Installation
         File.SetAttributes(destination, FileAttributes.Normal);
     }
 
-    static string SettingsFolder(string game, string roaming)
+    static string SettingsFolder(string game, string roaming, bool forWrite = false)
     {
         int mode = ReadMode(game);
         string programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
         bool redirected = mode == 2 || (mode == 1 &&
             game.StartsWith(programFiles + "\\", StringComparison.OrdinalIgnoreCase));
-        return redirected && Directory.Exists(roaming) ? roaming : game;
+        return redirected && (forWrite || Directory.Exists(roaming)) ? roaming : game;
     }
 
     static void Preferences(string game, string profile, string destination, bool importSaves)
@@ -195,8 +204,8 @@ internal static class Installation
             Copy(file.FullName, Path.Combine(destination, file.Name));
     }
 
-    internal static void Install(string game, string patch, string destination, string roaming,
-                                 bool importSaves, Action<int> progress)
+    internal static InstallSize Install(string game, string patch, string destination, string roaming,
+                                 bool importSaves, Action<int> progress, bool lightweight = false)
     {
         if (Directory.Exists(destination) || File.Exists(destination))
             throw new IOException("目標已存在，請保留舊副本並選用新的資料夾。");
@@ -207,18 +216,25 @@ internal static class Installation
         Verify(game, "wc3en.dll", Original["wc3en.dll"]);
         string profile = SettingsFolder(game, roaming);
         foreach (var item in Patch) Verify(patch, item.Key, item.Value);
+        InstallSize size;
         string work = destination + ".tmp-" + Guid.NewGuid().ToString("N");
         Directory.CreateDirectory(work);
         try
         {
             int done = 0;
+            var links = new List<string>();
             foreach (var item in Original)
             {
                 var name = item.Key;
                 if (name == MainIni || name == PlayerIni || Patch.ContainsKey(name)) continue;
                 string source = name == "SFOSAVED.DAT" && File.Exists(Path.Combine(profile, name)) ? profile : game;
-                Copy(Path.Combine(source, name), Path.Combine(work, name));
-                Verify(work, name, item.Value);
+                if (lightweight && SharedAsset(name))
+                    LinkAsset(Path.Combine(source, name), work, name, item.Value, links);
+                else
+                {
+                    Copy(Path.Combine(source, name), Path.Combine(work, name));
+                    Verify(work, name, item.Value);
+                }
                 if (++done % 20 == 0) progress(done * 100 / Original.Count);
             }
             foreach (var item in Patch)
@@ -226,8 +242,10 @@ internal static class Installation
                 Copy(Path.Combine(patch, item.Key), Path.Combine(work, item.Key));
                 Verify(work, item.Key, item.Value);
             }
+            SaveIndex(work, links);
             Preferences(game, profile, work, importSaves);
             CheckInstalled(work);
+            size = new InstallSize(work,links);
             Directory.Move(work, destination);
         }
         catch
@@ -237,5 +255,6 @@ internal static class Installation
             throw;
         }
         progress(100);
+        return size;
     }
 }

@@ -2,6 +2,7 @@
 #include "text/FlightText.h"
 #include "text/RadioClock.h"
 #include "text/Instruments.h"
+#include "input/GameIme.h"
 #include <fstream>
 #include <cstdio>
 #pragma comment(lib, "windowscodecs")
@@ -15,7 +16,32 @@ static void require(bool ok, const char* detail) {
     if (!ok) throw std::runtime_error(detail);
 }
 
+static void checkIme() {
+    HWND game = CreateWindowW(L"STATIC", L"game", WS_POPUP, 0,0,1,1, nullptr,nullptr,nullptr,nullptr);
+    HWND other = CreateWindowW(L"STATIC", L"other", WS_POPUP, 0,0,1,1, nullptr,nullptr,nullptr,nullptr);
+    require(game && other, "IME test windows");
+    HIMC shared = ImmCreateContext();
+    if (shared) {
+        HIMC first = ImmAssociateContext(game, shared);
+        HIMC second = ImmAssociateContext(other, shared);
+        wc::applyGameIme(game, false);
+        require(ImmGetContext(game) == shared, "IME opt-out");
+        ImmReleaseContext(game, shared);
+        wc::applyGameIme(game, true);
+        wc::applyGameIme(game, true);
+        require(!ImmGetContext(game) && ImmGetContext(other) == shared, "IME window isolation");
+        ImmReleaseContext(other, shared);
+        ImmAssociateContext(game, first);
+        ImmAssociateContext(other, second);
+        ImmDestroyContext(shared);
+        puts("OK: game IME opt-out, focus and window isolation");
+    } else puts("SKIP: IME unavailable");
+    DestroyWindow(other);
+    DestroyWindow(game);
+}
+
 static void examples() {
+    checkIme();
     using G = Group;
     require(!speedHint(0,true,true,true,true,true), "no active movement mode");
     require(std::wstring(speedHint(0x10,true,false,false,false,false)) == L"持續後燃  [~] 解除",
@@ -126,7 +152,14 @@ static void examples() {
         Example{G::Hud,"KPS:009",L"航速009"},
         Example{G::Hud,"SET:1200",L"設定1200"},
         Example{G::Hud,"Range:095",L"距離 095"},
-        Example{G::Hud,"Target:Maniac",L"目標 「瘋子」"},
+        Example{G::Hud,"Target:Maniac",L"目標 「狂人」"},
+        Example{G::Hud,"Target:Thrakath",L"目標 蘇拉凱"},
+        Example{G::Hud,"Target:Thrakhath",L"目標 蘇拉凱"},
+        Example{G::Hud,"Target:Deathstroke",L"目標 「絕殺」"},
+        Example{G::Hud,"Target:Dralthi",L"目標 爪星式"},
+        Example{G::Hud,"Target:Excalibur",L"目標 王者之劍式"},
+        Example{G::Nav,"Objective : Protect the Behemoth",L"目標：保護貝希摩斯號"},
+        Example{G::Weapon,"Torpedo",L"反物質魚雷"},
         Example{G::Hud,"Nav:Bravo",L"航點 Bravo"},
         Example{G::Hud,"D24",L"誘24"},
         Example{G::Nav,"Objective : Return to the Victory",L"目標：返回勝利號"},
@@ -348,8 +381,42 @@ static void testInstruments(wc::FontLayer& regular, wc::FontLayer& pixel) {
     std::printf("Instruments: %zu signatures, 5 heights, lamp and occlusion OK\n",std::size(patterns));
 }
 
+#include "text/Transit.h"
+#include "input/RelativeMouse.h"
+static void testRelativeMouse() {
+    wc::mouse::RelativeMouse m;
+    auto sample = [&](int x,int y,unsigned time,unsigned ticks=4,int gain=100,bool invert=false) {
+        return m.sample(1440+x,847+y,1440,847,time,ticks,gain,invert);
+    };
+    auto idle = [](wc::mouse::Turn v) {return v.x == 0 && v.y == 0;};
+    require(idle(sample(500,300,0)), "discard initial position");
+    auto one = sample(1,-1,16);
+    require(one.x == 12 && one.y == -12, "one pixel yaw and pitch");
+    require(idle(sample(0,0,32)), "stop immediately");
+    auto back = sample(-1,1,48,4,100,true);
+    require(back.x == -12 && back.y == -12, "reverse and invert");
+    auto fast = sample(1200,-500,64);
+    require(fast.x == 256 && fast.y == -256 && idle(sample(0,0,80)), "cap and no drift");
+    require(sample(5,0,96,10).x * 10 == sample(5,0,112,4).x * 4, "frame time scaling");
+    require(sample(1,0,128,4,25).x == 3 && sample(1,0,144,4,200).x == 24, "gain");
+    require(idle(sample(5,5,160,0)) && idle(sample(100,100,400)), "zero step and stall");
+    m.reset();
+    require(idle(sample(100,100,416)), "menu, focus or throttle return");
+    require(idle(m.sample(12,12,800,600,432,4,100,false)), "client centre changed");
+    std::puts("Relative mouse: 1 px, stop, reversal, gain, frame time and reset OK");
+}
 int main() {
     try {
+        testRelativeMouse();
+        for (auto name : {"lift","sc_204","sc_205"}) {
+            wc::Transit t(name,1);
+            require(!t.press(true,true) && !t.press(true,false) && !t.press(false,true) &&
+                    !t.press(true,true) && !t.press(true,false) && t.press(true,true),
+                    "room transition requires a fresh click");
+            require(wc::Transit(name,2).skip() && !wc::Transit(name,0).interactive(), "transit modes");
+        }
+        for (auto name : {"jump","sc_203","sc_205a","opening","sc_79","sc_141","sc_206",""})
+            require(!wc::Transit(name,2).skip() && !wc::Transit(name,1).interactive(), "preserve story");
         wc::checked(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED));
         examples();
         wc::FontLayer normal(shipFont,shipFamily), pixel(wc::loadout::smallFont,wc::loadout::smallFamily);

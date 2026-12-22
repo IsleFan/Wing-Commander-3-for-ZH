@@ -8,9 +8,10 @@ struct Problem: LocalizedError {
 }
 
 let fm = FileManager.default
-let folder = "WC3-ZH-Beta-1"
-// Bind this helper to the reviewed Windows Beta 1 inventory, including the patch.
-let manifestHash = "702baffec1aa9aa1bab8d837aed9cbf21746928fa8fc6928c377c41a916b6990"
+let folder = "WC3-ZH-1.0.0"
+// Re-pin after rebuilding the Windows inventory, before the arm64 build.
+let manifestHash = "c509600f8f035d648218d3f879779c1c290052b0be90caa231d24d2f1ccf5695"
+let sourceFolder = "Master_FMVs_Source"
 
 func digest(_ url: URL) throws -> String {
     let file = try FileHandle(forReadingFrom: url)
@@ -33,13 +34,21 @@ func verify(_ url: URL, _ hash: String) throws {
 struct Inventory {
     var game = [String: String]()
     var patch = [String: String]()
+    private var films: [(input: String, hash: String, size: Int, output: String)] = []
 
     init(_ manifest: URL, expected: String = manifestHash) throws {
         try verify(manifest, expected)
         for line in try String(contentsOf: manifest, encoding: .utf8).split(separator: "\n") {
             let cols = line.split(separator: "\t").map(String.init)
-            guard cols.count == 3, ["game","patch"].contains(cols[0]),
-                  !cols[1].hasPrefix("/"), !cols[1].split(separator: "/").contains("..") else {
+            func safe(_ name: String) -> Bool {
+                !name.hasPrefix("/") && !name.split(separator: "/").contains("..")
+            }
+            if cols.count == 5, cols[0] == "source", safe(cols[1]), safe(cols[4]),
+               let size = Int(cols[3]), size >= 0 {
+                films.append((cols[1],cols[2],size,cols[4]))
+                continue
+            }
+            guard cols.count == 3, ["game","patch"].contains(cols[0]), safe(cols[1]) else {
                 throw Problem("清單格式有誤，請重新解壓縮。")
             }
             if cols[0] == "patch" { patch[cols[1]] = cols[2] }
@@ -52,6 +61,51 @@ struct Inventory {
     func check(_ destination: URL) throws {
         try verify(destination.appendingPathComponent("WC3W.EXE"), game["WC3W.EXE"]!)
         for (name, hash) in patch { try verify(destination.appendingPathComponent(name), hash) }
+    }
+
+    func checkFilms(_ game: URL) throws {
+        let dir = game.appendingPathComponent(sourceFolder)
+        guard !films.isEmpty, fm.fileExists(atPath: dir.appendingPathComponent(".wc3-zh-source-v1").path)
+        else { throw Problem("找不到已驗證的原始母帶副本，請重新匯入或切回升頻版。") }
+        for file in films {
+            let url = dir.appendingPathComponent(file.output)
+            let info = try url.resourceValues(forKeys: [.fileSizeKey,.isRegularFileKey,.isSymbolicLinkKey])
+            guard info.isRegularFile == true, info.isSymbolicLink != true,
+                  !file.output.hasSuffix(".mp4") || info.fileSize == file.size else {
+                throw Problem("原始母帶副本不完整，請先切回升頻版。\n\(url.path)")
+            }
+        }
+    }
+
+    func installFilms(_ source: URL, into game: URL, progress: (Double) -> Void) throws {
+        let dest = game.appendingPathComponent(sourceFolder)
+        guard !films.isEmpty, !fm.fileExists(atPath: dest.path) else {
+            throw Problem("清單不完整或已有原始母帶資料夾，未覆寫檔案。")
+        }
+        try check(game)
+        let stage = game.appendingPathComponent(".source-\(UUID().uuidString)")
+        try fm.createDirectory(at: stage,withIntermediateDirectories: false)
+        do {
+            let input = source.appendingPathComponent(sourceFolder)
+            let total = films.reduce(0) { $0 + $1.size }
+            var done = 0
+            for (i,file) in films.enumerated() {
+                let key = "Master_FMVs_Upscaled/" + file.output
+                let from = patch[key] == nil ? input.appendingPathComponent(file.input) : game.appendingPathComponent(key)
+                let to = stage.appendingPathComponent(file.output)
+                try fm.createDirectory(at: to.deletingLastPathComponent(),withIntermediateDirectories: true)
+                try fm.copyItem(at: from,to: to)
+                try verify(to,patch[key] ?? file.hash)
+                done += file.size
+                if i % 10 == 0 { progress(Double(done)/Double(max(1,total))) }
+            }
+            try Data("1".utf8).write(to: stage.appendingPathComponent(".wc3-zh-source-v1"))
+            try fm.moveItem(at: stage,to: dest)
+            progress(1)
+        } catch {
+            try? fm.removeItem(at: stage)
+            throw error
+        }
     }
 
     func install(_ source: URL, patchRoot: URL, drive: URL, progress: (Double) -> Void) throws -> URL {
@@ -126,8 +180,76 @@ func bottleDrive(_ source: URL) throws -> URL {
     throw Problem("請從 CrossOver 的「Open C: Drive」找到原版 Kilrathi_Saga 資料夾。")
 }
 
-func launchArguments(bottle: String, slot: Int?) -> [String] {
+// Preserve original bytes in comments, including non-UTF8 Windows encodings.
+struct Profile {
+    var lines: [Data]
+    init(_ data: Data) {
+        lines = data.split(separator: 10, omittingEmptySubsequences: false).map { Data($0) }
+    }
+    var data: Data { Data(lines.joined(separator: [UInt8(10)])) }
+    private func ascii(_ i: Int) -> String {
+        String(decoding: lines[i].prefix { $0 != 59 }, as: UTF8.self)
+            .trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+    }
+    private func locate(_ section: String, _ key: String) -> (key: Int?, section: Int?) {
+        var header: Int?
+        for i in lines.indices {
+            let s = ascii(i)
+            if s.hasPrefix("[") {
+                if header != nil { break }
+                if s == "[\(section)]" { header = i }
+            } else if header != nil && s.contains("=") &&
+                        s.prefix(while: { $0 != "=" }).trimmingCharacters(in: .whitespaces) == key {
+                return (i,header)
+            }
+        }
+        return (nil,header)
+    }
+    func read(_ section: String, _ key: String, _ fallback: Int) -> Int {
+        guard let i = locate(section,key).key else { return fallback }
+        return Int(ascii(i).split(separator: "=").last.map { $0.trimmingCharacters(in: .whitespaces) } ?? "") ?? fallback
+    }
+    mutating func set(_ section: String, _ key: String, _ value: Int) {
+        let loc = locate(section,key)
+        let next = Data("\(key)=\(value)\r".utf8)
+        if let i = loc.key { lines[i] = next }
+        else if let i = loc.section { lines.insert(next, at: i+1) }
+        else { lines += [Data("[\(section)]\r".utf8),next,Data()] }
+    }
+}
+
+// The five Alt+O control buttons are stored as little-endian DWORDs.
+func flightDevice(_ data: Data) -> Int? {
+    guard data.count == 144 else { return nil }
+    let flags = data.prefix(20).indices.filter { data[$0] != 0 }
+    guard flags.count == 1, let i = flags.first, i % 4 == 0, data[i] == 1 else { return nil }
+    return min(i / 4, 2)
+}
+
+func selectDevice(_ data: Data, _ device: Int) throws -> Data {
+    guard let current = flightDevice(data), (0...2).contains(device) else {
+        throw Problem("無法辨識操控裝置設定，請在遊戲中按 Alt＋O 調整。")
+    }
+    if current == device { return data }
+    var result = data
+    result.replaceSubrange(0..<20, with: Data(count: 20))
+    result[device*4] = 1
+    return result
+}
+
+func saveDisc(_ data: Data) throws -> Int {
+    guard data.count >= 28, data.count <= 1048576, data.starts(with: "FORM".utf8),
+          data[8..<16].elementsEqual("SAVEINFO".utf8),
+          data[16..<24].elementsEqual([0,0,0,8,6,0,0,0]),
+          data[25..<28].elementsEqual([0,0,0]), (1...4).contains(Int(data[24]))
+    else { throw Problem("無法辨認存檔的光碟編號。") }
+    return Int(data[24])
+}
+
+func launchArguments(bottle: String, slot: Int?, disc: Int, mitchell: Bool, sourceMovies: Bool = false) -> [String] {
     var args = ["--bottle", bottle, "--cx-app", "C:\\\(folder)\\WC3W.EXE"]
-    if let n = slot { args.append("-w\(n)") }
-    return args + ["/movies_path=Master_FMVs_Upscaled\\"]
+    if mitchell { args.append("-mitchell") }
+    if let n = slot { args += ["-c\(disc)", "-w\(n)"] }
+    let movies = sourceMovies ? sourceFolder : "Master_FMVs_Upscaled"
+    return args + ["/movies_path=\(movies)\\"]
 }

@@ -1,9 +1,9 @@
 欄位	原文	正體中文
-Ship	ARROW	飛箭式
-Ship	HELLCAT V	地獄貓五型
+Ship	ARROW	箭矢式
+Ship	HELLCAT V	地獄貓式
 Ship	THUNDERBOLT VII	雷霆七型
 Ship	LONGBOW	長弓式
-Ship	EXCALIBUR	聖劍式
+Ship	EXCALIBUR	王者之劍式
 Point	HARDPOINT:	掛載點
 Loaded	LOADED:	已掛載
 Decoys	DECOYS:	誘餌
@@ -19,7 +19,7 @@ Item	PORCUPINE	豪豬
 Item	TEMBLOR BOMB	震波彈
 Item	CLOAKING DEVICE	隱形裝置
 Type	TYPE: Missile	類型：飛彈
-Type	TYPE: Torpedo	類型：魚雷
+Type	TYPE: Torpedo	類型：反物質魚雷
 Type	TYPE: Mine	類型：太空雷
 Type	TYPE: CLASSIFIED	類型：機密
 Value	TACVAL: Low	戰術價值：低
