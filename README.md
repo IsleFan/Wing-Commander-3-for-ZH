@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/launcher/WC3-ZH.svg" width="112" alt="銀河飛將 III 正體中文版啟動器圖示">
+  <img width="400" height="225" alt="628368200fb20effa8085b9703d619a11718a355_400x225" src="https://github.com/user-attachments/assets/9d8a18a8-902a-47cb-9bd0-332d27d42738" />
 </p>
 
 # 《銀河飛將 III》正體中文版
