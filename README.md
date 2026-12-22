@@ -2,7 +2,7 @@
   <img width="400" height="225" alt="628368200fb20effa8085b9703d619a11718a355_400x225" src="https://github.com/user-attachments/assets/9d8a18a8-902a-47cb-9bd0-332d27d42738" />
 </p>
 
-# 《銀河飛將 III》正體中文版
+# 《銀河飛將 III》正體中文化
 
 **Wing Commander III: Heart of the Tiger** · 30 週年紀念版 · 玩家製作 · **1.0.0**
 
