@@ -14,7 +14,7 @@
 
 ## 選擇下載檔
 
-1.0.0 發布後，請在 GitHub Releases 的 **Assets** 選擇對應平台的 ZIP。GitHub 自動產生的 `Source code` 壓縮檔只供開發使用。
+請在 [1.0.0 發行頁](https://github.com/pmanyeh/Wing-Commander-3-for-ZH/releases/tag/v1.0.0) 下方的 **Assets** 選擇對應平台的 ZIP。GitHub 自動產生的 `Source code` 壓縮檔只供開發使用。
 
 | 平台 | 1.0.0 套件 | 除原版外，建議預留空間 |
 | --- | --- | --- |
