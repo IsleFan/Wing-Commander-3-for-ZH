@@ -10,7 +10,7 @@ struct Problem: LocalizedError {
 let fm = FileManager.default
 let folder = "WC3-ZH-1.0.0"
 // Re-pin after rebuilding the Windows inventory, before the arm64 build.
-let manifestHash = "c509600f8f035d648218d3f879779c1c290052b0be90caa231d24d2f1ccf5695"
+let manifestHash = "e541c773e1b6c23b1c293b160a96ec5351219e8a796c0c38236ba3210397ab79"
 let sourceFolder = "Master_FMVs_Source"
 
 func digest(_ url: URL) throws -> String {
