@@ -199,12 +199,20 @@ nx() {
 }
 nx WC3W.EXE   c5cea06e240f1c229c1c4b46471e7d28c57e38b2e27f6bdd8a34cd2501a3cd8a
 nx XANLIB.DLL e79b6b05c884708f05d7fe1ebda2c9e6556a92c94f1392e77bf2adeb6bdf77ed
+# 修正卡死：開啟「音樂增強」時，進過場影片的瞬間切出全螢幕，遊戲會永遠等音樂停止。改用原本的音樂播放方式。
+ini_set "$ENDIR.new/wc3w_en.ini" ENABLE_MUSIC_ENHANCEMENTS 0
 
 # 10. 中文版：複製一份英文版再套用中文化
 say "套用中文化…"
 copy "$ENDIR.new" "$ZHDIR.new" || fail "建立中文版失敗"
 ditto "$PATCH" "$ZHDIR.new" || fail "套用中文化失敗"
 verify patch "$ZHDIR.new" || fail "中文化檔案核對失敗"
+# 修正啟動失敗：Wine 沒有回報 32 位元程式的 NUMA 群組數量，wc3en.dll 會讀到殘留值而越界，
+# 有些環境一啟動就結束。把兩處讀取改成 0（DLL 會當成 1 個群組，Mac 都是 1 個）。
+LC_ALL=C perl -0777 -pi -e '
+    $n += s/\x0f\xb7\x43\x1e(?=\x33\xf6\x66\x85\xc0)/\x31\xc0\x90\x90/g;
+    $n += s/\x0f\xb7\x46\x1e(?=\x33\xdb\x89\x5d\xec\x66\x85\xc0)/\x31\xc0\x90\x90/g;
+    END { exit($n == 2 ? 0 : 1) }' "$ZHDIR.new/wc3en.dll" || fail "修正 wc3en.dll 失敗"
 if [ -d "$ZHDIR" ]; then      # 重新安裝：帶回存檔與設定
     say "保留既有存檔與設定…"
     for f in "$ZHDIR"/*.WSG "$ZHDIR"/*.ini "$ZHDIR/SFOSAVED.DAT"; do
@@ -213,6 +221,7 @@ if [ -d "$ZHDIR" ]; then      # 重新安裝：帶回存檔與設定
     [ ! -d "$ZHDIR/controllers" ] || ditto "$ZHDIR/controllers" "$ZHDIR.new/controllers" || fail "保留設定失敗，舊版本沒有更動"
 fi
 ini_set "$ZHDIR.new/wc3w_en.ini" UAC_AWARE 0          # 存檔放在中文版資料夾，和英文版分開
+ini_set "$ZHDIR.new/wc3w_en.ini" ENABLE_MUSIC_ENHANCEMENTS 0   # 重新安裝會帶回舊設定，所以再設一次（原因見步驟 9）
 for f in wc3w_en.ini wc3w_en_ingame.ini; do
     ini_set "$ZHDIR.new/$f" ENABLE_SUBTITLES 1        # 中文字幕使用英文字幕軌
     ini_set "$ZHDIR.new/$f" LANGUAGE_REF 0

@@ -112,7 +112,8 @@ kbd { font-family: inherit; border: 1px solid var(--line); border-bottom-width: 
   <tr><td>「遊戲檔案不完整、已被修改」</td><td>遊戲裝過其他修改，或複製時缺檔。請用未修改的原版。</td></tr>
   <tr><td>影片字幕變成方框</td><td>重新執行 <code>1_安裝.command</code>，它會重新登記字型。</td></tr>
   <tr><td>影片一頓一頓</td><td>通常是遊戲檔案被換回原版。重新執行 <code>1_安裝.command</code> 會再次修正。</td></tr>
-  <tr><td>遊戲沒有出現</td><td>關閉終端機視窗再試一次。仍然不行時，查看資料夾裡的 <code>遊戲紀錄.log</code>。</td></tr>
+  <tr><td>切出全螢幕後卡住不動</td><td>舊版安裝包的問題，已修正。下載新的安裝包，把裡面的 <code>1_安裝.command</code> 換到原本的資料夾再執行，存檔會保留。</td></tr>
+  <tr><td>遊戲沒有出現</td><td>關閉終端機視窗再試一次。2026 年 12 月 25 日較早下載的安裝包，中文版在部分電腦上會一啟動就結束，處理方式同上一列。仍然不行時，查看資料夾裡的 <code>遊戲紀錄.log</code>。</td></tr>
 </table>
 
 <h2>六、手動安裝步驟</h2>
@@ -164,7 +165,7 @@ for f in "$GAME/Kilrathi_Saga"/*; do
 done
 chmod -R u+w "$EN"</pre>
 
-<h3>步驟 5　修正影片卡頓</h3>
+<h3>步驟 5　修正影片卡頓與卡死</h3>
 <p><code>WC3W.EXE</code> 和 <code>XANLIB.DLL</code> 是舊程式，沒有標示支援 Windows 的記憶體保護功能（DEP）。Wine 因此改用另一種記憶體設定，在 Apple 晶片上會讓影片只剩約 5 fps。替兩個檔案各改 1 個位元組，補上標示後就恢復正常。兩行都要顯示 <code>OK</code>。</p>
 <pre class="step">for f in WC3W.EXE XANLIB.DLL; do
   printf '\001' | dd of="$EN/$f" bs=1 seek=223 conv=notrunc
@@ -173,6 +174,8 @@ done
 c5cea06e240f1c229c1c4b46471e7d28c57e38b2e27f6bdd8a34cd2501a3cd8a  WC3W.EXE
 e79b6b05c884708f05d7fe1ebda2c9e6556a92c94f1392e77bf2adeb6bdf77ed  XANLIB.DLL
 END</pre>
+<p>再關閉加強版的「音樂增強」。開啟時，進過場影片的瞬間切出全螢幕，遊戲會一直等音樂停止而卡死。關閉後改用遊戲原本的音樂播放方式，但不能使用替換曲目。</p>
+<pre class="step">LC_ALL=C sed -i '' 's/^ENABLE_MUSIC_ENHANCEMENTS=[0-9]*/ENABLE_MUSIC_ENHANCEMENTS=0/' "$EN/wc3w_en.ini"</pre>
 
 <h3>步驟 6　套用中文化</h3>
 <p>複製一份英文版，把中文化的 <code>Patch</code> 內容覆蓋上去，再改三項設定：開啟字幕、使用英文字幕軌（中文字幕放在這裡）、把存檔放在中文版自己的資料夾。</p>
@@ -180,6 +183,13 @@ END</pre>
 ditto runtime/WC3-ZH/Patch "$ZH"
 LC_ALL=C sed -i '' 's/^UAC_AWARE=[0-9]*/UAC_AWARE=0/' "$ZH/wc3w_en.ini"
 LC_ALL=C sed -i '' -e 's/^ENABLE_SUBTITLES=[0-9]*/ENABLE_SUBTITLES=1/' -e 's/^LANGUAGE_REF=[0-9]*/LANGUAGE_REF=0/' "$ZH/wc3w_en.ini" "$ZH/wc3w_en_ingame.ini"</pre>
+<p>最後修正中文版可能一啟動就結束的問題。Wine 向 32 位元程式回報 CPU 配置時漏填一個欄位，中文版的 <code>wc3en.dll</code> 會因此讀到不該讀的記憶體。這裡改 8 個位元組避開它，要顯示 <code>OK</code>。</p>
+<pre class="step">for o in 363512 357086; do
+  printf '\061\300\220\220' | dd of="$ZH/wc3en.dll" bs=1 seek=$o conv=notrunc
+done
+(cd "$ZH" &amp;&amp; shasum -a 256 -c) &lt;&lt;'END'
+b12810dc7793b514ce54409ec04e1d90704a5859b3626fa1541c9279b3e64c5b  wc3en.dll
+END</pre>
 
 <h3>步驟 7　安裝字幕字型</h3>
 <p>Wine 顯示中文字幕時固定找「Noto Sans CJK SC」這個字型，找不到就顯示方框。這裡安裝中文化附的粉圓體，再指定用它代替。<code>reg:</code> 後面顯示亂碼是正常的，那是「操作成功完成」。</p>
@@ -197,7 +207,8 @@ wineserver -w</pre>
     全新安裝、重新安裝並保留存檔檔案<br>
     中文艦內選單、任務簡報字幕、飛行儀表、導航圖、通訊<br>
     影片 30 fps、太空飛行 60 fps<br>
-    正常離開遊戲
+    正常離開遊戲<br>
+    在艦內、過場與飛行中切出全螢幕再切回
   </td><td>
     其他機型與 macOS 15、26<br>
     用 GOG 安裝檔安裝、Steam 版<br>
@@ -208,7 +219,7 @@ wineserver -w</pre>
 
 <h2>八、來源與授權</h2>
 <ul>
-  <li>正體中文化：<a href="https://github.com/pmanyeh/Wing-Commander-3-for-ZH">pmanyeh/Wing-Commander-3-for-ZH</a>，安裝時從原作者的發行頁下載，未修改。翻譯問題請回報給原作者。</li>
+  <li>正體中文化：<a href="https://github.com/pmanyeh/Wing-Commander-3-for-ZH">pmanyeh/Wing-Commander-3-for-ZH</a>，安裝時從原作者的發行頁下載。譯文未修改，只在你電腦上的副本調整 <code>wc3en.dll</code> 的 8 個位元組，讓它能在 Wine 上穩定啟動。翻譯問題請回報給原作者。</li>
   <li>Wine 引擎：<a href="https://github.com/Sikarugir-App/Engines">Sikarugir</a>（LGPL）。顯示元件：<a href="https://github.com/3Shain/dxmt">DXMT</a>（LGPL）。</li>
   <li>完整清單見 <code>runtime/licenses/README.txt</code>。</li>
 </ul>
