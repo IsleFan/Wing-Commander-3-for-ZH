@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>銀河飛將 III 中文版 Mac 安裝說明</title>
+<style>
+:root {
+  --bg: #faf8f4; --fg: #1f1d1a; --muted: #6b655c; --card: #ffffff;
+  --line: #e4ded3; --accent: #8a5a12; --code-bg: #f1ece3; --warn-bg: #fff4e0; --warn-line: #e0b35c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171512; --fg: #ece7de; --muted: #a49c8f; --card: #201d19;
+    --line: #36312a; --accent: #e0b35c; --code-bg: #2a2621; --warn-bg: #2d2416; --warn-line: #8a6a2c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.75 -apple-system, "PingFang TC", "Heiti TC", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.7rem; margin: 0 0 4px; color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 28px; }
+h2 { font-size: 1.2rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+ol, ul { padding-left: 1.4em; }
+li { margin: 4px 0; }
+code, pre { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background: var(--code-bg); border-radius: 6px; }
+code { padding: 1px 6px; }
+pre { padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px 18px; margin: 14px 0; }
+.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 10px 18px; margin: 14px 0; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .95em; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code-bg); }
+kbd { font-family: inherit; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--card); }
+.muted { color: var(--muted); font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+<h1>銀河飛將 III　正體中文版</h1>
+<p class="sub">Mac 安裝包 @VERSION@ · 適用 Wing Commander III 30th Anniversary Edition（GOG／Steam 的 Windows 版）</p>
+
+<p>這個安裝包讓只支援 Windows 的 30 週年版在 Apple 晶片的 Mac 上執行，並套用正體中文化。不需要 Windows、CrossOver 或其他付費軟體。</p>
+
+<div class="warn">
+  <strong>本安裝包不含遊戲。</strong>請自備正版的 30 週年紀念版。1994 年的 DOS 版與舊版 Kilrathi Saga 不適用。
+</div>
+
+<h2>一、開始前要準備</h2>
+<table>
+  <tr><th>項目</th><th>需求</th></tr>
+  <tr><td>Mac</td><td>Apple 晶片（M1 以後）</td></tr>
+  <tr><td>系統</td><td>macOS 15 Sequoia 以上</td></tr>
+  <tr><td>磁碟空間</td><td>10 GB；使用 GOG 安裝檔時需要 25 GB（解開時暫用）</td></tr>
+  <tr><td>網路</td><td>安裝時會自動下載約 210 MB</td></tr>
+  <tr><td>遊戲（二選一）</td><td>
+    <b>遊戲資料夾</b>：從 Windows 電腦複製過來、裡面有 <code>Kilrathi_Saga</code> 的整個遊戲資料夾<br>
+    <b>GOG 離線安裝檔</b>：Windows 版的 <code>setup_….exe</code>，所有 <code>.bin</code> 檔要放在同一個資料夾
+  </td></tr>
+</table>
+
+<h2>二、一鍵安裝</h2>
+<ol>
+  <li><b>放好安裝包。</b>把解壓縮後的 <code>WC3-ZH-@VERSION@-macOS</code> 資料夾移到想長期存放的位置，例如個人資料夾裡的 <code>Games</code>。遊戲會直接裝在這個資料夾裡。請避開會同步到 iCloud 的「桌面」和「文件」。</li>
+  <li><b>執行安裝程式。</b>打開「應用程式 → 工具程式 → 終端機」，輸入 <code>bash</code> 加一個空格，再把 <code>1_安裝.command</code> 從 Finder 拖進視窗，按 <kbd>Return</kbd>。</li>
+  <li><b>選擇遊戲。</b>在跳出的視窗選「遊戲資料夾」或「GOG 安裝檔」，指定位置。如果 macOS 詢問是否允許終端機取用「下載項目」等資料夾，請按「允許」。</li>
+  <li><b>等待完成。</b>看到「安裝完成」後，雙擊 <code>2_啟動 中文版.command</code> 就能玩。</li>
+</ol>
+<p class="muted">為什麼第一次要用終端機？安裝包沒有經過 Apple 公證，直接雙擊會被 macOS 擋下。安裝程式會解除這個資料夾的限制，之後都能直接雙擊。不想用終端機的話，可以先雙擊 <code>1_安裝.command</code>，再到「系統設定 → 隱私權與安全性」最下方按「仍要打開」。</p>
+
+<h2>三、開始玩</h2>
+<table>
+  <tr><th>檔案</th><th>用途</th></tr>
+  <tr><td><code>2_啟動 中文版.command</code></td><td>正體中文版</td></tr>
+  <tr><td><code>3_啟動 英文版.command</code></td><td>英文原版，存檔與中文版分開</td></tr>
+</table>
+<div class="card">
+<h3>先記住這幾件事</h3>
+<ul>
+  <li><b>Alt 鍵在 Mac 上是 <kbd>Command</kbd>。</b>手冊裡的 Alt 組合都改按 Command，Option 沒有作用。</li>
+  <li><b>離開遊戲</b>：在艦內場景按 <kbd>Command</kbd>＋<kbd>X</kbd>，再按 <kbd>Y</kbd>。影片播放時按了沒有反應，先用 <kbd>Esc</kbd> 跳過影片。</li>
+  <li><b>字幕語言請保持 English。</b>中文字幕是裝在英文字幕的位置，改成其他語言就看不到中文。</li>
+  <li>遊戲執行時，不要關閉一起出現的終端機視窗。</li>
+</ul>
+</div>
+<table>
+  <tr><th>按鍵</th><th>功能</th></tr>
+  <tr><td><kbd>Tab</kbd>／<kbd>Return</kbd></td><td>艦內：切換可選項目／確定</td></tr>
+  <tr><td>方向鍵</td><td>飛行：俯仰與偏航</td></tr>
+  <tr><td><kbd>=</kbd>／<kbd>-</kbd></td><td>飛行：加速／減速</td></tr>
+  <tr><td>按住 <kbd>Tab</kbd></td><td>飛行：後燃器</td></tr>
+  <tr><td><kbd>空白鍵</kbd>／<kbd>Return</kbd></td><td>飛行：機砲／飛彈</td></tr>
+  <tr><td><kbd>T</kbd>／<kbd>N</kbd>／<kbd>A</kbd></td><td>飛行：切換目標／導航地圖／自動導航</td></tr>
+</table>
+<p>完整按鍵、手把與搖桿操作見原作者的 <a href="runtime/WC3-ZH/02_操作速查卡.pdf">操作速查卡</a>（安裝後才有）。該文件和同資料夾的說明是為 CrossOver 使用者寫的，安裝步驟請以本頁為準。</p>
+
+<h2>四、存檔、重新安裝與移除</h2>
+<ul>
+  <li><b>中文版存檔</b>：<code>prefix/drive_c/WC3-ZH-@VERSION@</code> 裡的 <code>*.WSG</code>。備份時把所有 <code>.WSG</code> 檔一起複製，包含索引 <code>WSG_NDX.WSG</code>。</li>
+  <li><b>英文版存檔</b>：<code>prefix/drive_c/users/你的帳號/AppData/Roaming/wc3w_en</code>。</li>
+  <li><b>重新安裝</b>：再執行一次 <code>1_安裝.command</code>，存檔和設定會保留。中途失敗時，原本的安裝不受影響。</li>
+  <li><b>移除</b>：備份存檔後，刪除整個安裝包資料夾即可。沒有檔案安裝到其他地方（Rosetta 2 除外）。</li>
+</ul>
+
+<h2>五、遇到問題</h2>
+<table>
+  <tr><th>狀況</th><th>處理方式</th></tr>
+  <tr><td>「無法打開」或「Apple 無法驗證」</td><td>照第二節的步驟 2，用終端機執行安裝程式。</td></tr>
+  <tr><td>下載失敗</td><td>確認網路後重新執行。也可以用瀏覽器下載畫面上的網址，放進「下載項目」再執行一次，安裝程式會自動找到。</td></tr>
+  <tr><td>「遊戲檔案不完整、已被修改」</td><td>遊戲裝過其他修改，或複製時缺檔。請用未修改的原版。</td></tr>
+  <tr><td>影片字幕變成方框</td><td>重新執行 <code>1_安裝.command</code>，它會重新登記字型。</td></tr>
+  <tr><td>影片一頓一頓</td><td>通常是遊戲檔案被換回原版。重新執行 <code>1_安裝.command</code> 會再次修正。</td></tr>
+  <tr><td>遊戲沒有出現</td><td>關閉終端機視窗再試一次。仍然不行時，查看資料夾裡的 <code>遊戲紀錄.log</code>。</td></tr>
+</table>
+
+<h2>六、手動安裝步驟</h2>
+<p>安裝程式做的就是下面這些事。想了解原理或自己動手的人，可以在終端機依序貼上各段指令，結果與一鍵安裝相同，之後一樣用 <code>2_啟動 中文版.command</code> 開啟。整個過程請用同一個終端機視窗。</p>
+
+<h3>步驟 1　設定位置</h3>
+<p>前兩行請改成你自己的安裝包位置與遊戲資料夾。尚未安裝 Rosetta 2 的話，先執行 <code>softwareupdate --install-rosetta</code>。</p>
+<pre class="step">PKG="$HOME/Games/WC3-ZH-@VERSION@-macOS"
+GAME="$HOME/Downloads/Wing Commander III 30th Anniversary Edition"
+cd "$PKG" &amp;&amp; xattr -dr com.apple.quarantine .
+SK="$PKG/runtime/wine/sk10"
+C="$PKG/prefix/drive_c"
+EN="$C/GOG Games/Wing Commander III/Kilrathi_Saga"
+ZH="$C/WC3-ZH-@VERSION@"
+export WINEPREFIX="$PKG/prefix" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
+export DYLD_FALLBACK_LIBRARY_PATH="$SK/libs:/usr/lib"
+export PATH="$SK/wswine.bundle/bin:$PATH"</pre>
+
+<h3>步驟 2　下載並核對三個檔案</h3>
+<p>三行都要顯示 <code>OK</code> 才能繼續。</p>
+<pre class="step">mkdir -p runtime/downloads runtime/WC3-ZH
+cd runtime/downloads
+curl -LO https://github.com/Sikarugir-App/Engines/releases/download/v1.0/WS12WineSikarugir10.0_8.tar.xz
+curl -LO https://github.com/3Shain/dxmt/releases/download/v0.81/dxmt-v0.81.tar.gz
+curl -LO https://github.com/pmanyeh/Wing-Commander-3-for-ZH/releases/download/v@VERSION@/WC3-ZH-@VERSION@-Mac-AppleSilicon-CrossOver.zip
+shasum -a 256 -c &lt;&lt;'END'
+2a6bcf2a3bf13cddf825599b6bc1e3659cbf71e1282c6d77141a92f6ac8d4c68  WS12WineSikarugir10.0_8.tar.xz
+476e59eccd974c3dc74510ea8a9d8d923684414ff1a67c3c76d919cc05eccbe3  dxmt-v0.81.tar.gz
+@CHT_SHA@  WC3-ZH-@VERSION@-Mac-AppleSilicon-CrossOver.zip
+END</pre>
+
+<h3>步驟 3　安裝 Wine 引擎，換上 DXMT</h3>
+<p>Wine 負責執行 Windows 程式。它內建的 Direct3D 11 會讓這款遊戲畫面全黑，所以換成 DXMT，把繪圖指令轉給 Mac 的 Metal。</p>
+<pre class="step">tar -xJf WS12WineSikarugir10.0_8.tar.xz -C "$SK"
+tar -xzf dxmt-v0.81.tar.gz
+for a in i386-windows x86_64-windows; do
+  cp v0.81/$a/{d3d11,dxgi,d3d10core,winemetal}.dll "$SK/wswine.bundle/lib/wine/$a/"
+done
+cp v0.81/x86_64-unix/winemetal.so "$SK/wswine.bundle/lib/wine/x86_64-unix/"
+ditto -x -k WC3-ZH-@VERSION@-Mac-AppleSilicon-CrossOver.zip "$PKG/runtime/WC3-ZH"
+cd "$PKG"</pre>
+
+<h3>步驟 4　建立 Windows 環境，複製遊戲</h3>
+<p>原始母帶影片 <code>Master_FMVs_Source</code>（5.4 GB）沒有中文字幕，這裡不複製。</p>
+<pre class="step">wine wineboot -i; wineserver -w
+mkdir -p "$EN"
+for f in "$GAME/Kilrathi_Saga"/*; do
+  [ "$(basename "$f")" = Master_FMVs_Source ] || cp -cRp "$f" "$EN/"
+done
+chmod -R u+w "$EN"</pre>
+
+<h3>步驟 5　修正影片卡頓</h3>
+<p><code>WC3W.EXE</code> 和 <code>XANLIB.DLL</code> 是舊程式，沒有標示支援 Windows 的記憶體保護功能（DEP）。Wine 因此改用另一種記憶體設定，在 Apple 晶片上會讓影片只剩約 5 fps。替兩個檔案各改 1 個位元組，補上標示後就恢復正常。兩行都要顯示 <code>OK</code>。</p>
+<pre class="step">for f in WC3W.EXE XANLIB.DLL; do
+  printf '\001' | dd of="$EN/$f" bs=1 seek=223 conv=notrunc
+done
+(cd "$EN" &amp;&amp; shasum -a 256 -c) &lt;&lt;'END'
+c5cea06e240f1c229c1c4b46471e7d28c57e38b2e27f6bdd8a34cd2501a3cd8a  WC3W.EXE
+e79b6b05c884708f05d7fe1ebda2c9e6556a92c94f1392e77bf2adeb6bdf77ed  XANLIB.DLL
+END</pre>
+
+<h3>步驟 6　套用中文化</h3>
+<p>複製一份英文版，把中文化的 <code>Patch</code> 內容覆蓋上去，再改三項設定：開啟字幕、使用英文字幕軌（中文字幕放在這裡）、把存檔放在中文版自己的資料夾。</p>
+<pre class="step">cp -cRp "$EN" "$ZH"
+ditto runtime/WC3-ZH/Patch "$ZH"
+LC_ALL=C sed -i '' 's/^UAC_AWARE=[0-9]*/UAC_AWARE=0/' "$ZH/wc3w_en.ini"
+LC_ALL=C sed -i '' -e 's/^ENABLE_SUBTITLES=[0-9]*/ENABLE_SUBTITLES=1/' -e 's/^LANGUAGE_REF=[0-9]*/LANGUAGE_REF=0/' "$ZH/wc3w_en.ini" "$ZH/wc3w_en_ingame.ini"</pre>
+
+<h3>步驟 7　安裝字幕字型</h3>
+<p>Wine 顯示中文字幕時固定找「Noto Sans CJK SC」這個字型，找不到就顯示方框。這裡安裝中文化附的粉圓體，再指定用它代替。<code>reg:</code> 後面顯示亂碼是正常的，那是「操作成功完成」。</p>
+<pre class="step">F=jf-openhuninn-2.1
+cp "$ZH/zh-TW/fonts/$F.ttf" "$C/windows/Fonts/"
+wine reg add 'HKLM\Software\Microsoft\Windows NT\CurrentVersion\Fonts' /v "$F (TrueType)" /d "$F.ttf" /f
+wine reg add 'HKCU\Software\Wine\Fonts\Replacements' /v 'Noto Sans CJK SC' /d "$F" /f
+wineserver -w</pre>
+
+<h2>七、測試範圍</h2>
+<p>2026 年 12 月 25 日，在 M5 Max 的 MacBook Pro、macOS 27.3 上，以 GOG 版的遊戲資料夾測試。</p>
+<table>
+  <tr><th>已確認</th><th>尚未確認</th></tr>
+  <tr><td>
+    全新安裝、重新安裝並保留存檔檔案<br>
+    中文艦內選單、任務簡報字幕、飛行儀表、導航圖、通訊<br>
+    影片 30 fps、太空飛行 60 fps<br>
+    正常離開遊戲
+  </td><td>
+    其他機型與 macOS 15、26<br>
+    用 GOG 安裝檔安裝、Steam 版<br>
+    遊戲內存檔與讀檔、聲音、滑鼠點擊、手把<br>
+    大型戰鬥、長時間遊玩、後段劇情
+  </td></tr>
+</table>
+
+<h2>八、來源與授權</h2>
+<ul>
+  <li>正體中文化：<a href="https://github.com/pmanyeh/Wing-Commander-3-for-ZH">pmanyeh/Wing-Commander-3-for-ZH</a>，安裝時從原作者的發行頁下載，未修改。翻譯問題請回報給原作者。</li>
+  <li>這個 Mac 安裝包由 <a href="https://github.com/IsleFan/Wing-Commander-3-for-ZH/tree/macos-package/macos">IsleFan</a> 製作，與原作者無關，安裝問題請不要回報給原作者。</li>
+  <li>Wine 引擎：<a href="https://github.com/Sikarugir-App/Engines">Sikarugir</a>（LGPL）。顯示元件：<a href="https://github.com/3Shain/dxmt">DXMT</a>（LGPL）。</li>
+  <li>完整清單見 <code>runtime/licenses/README.txt</code>。</li>
+</ul>
+<p class="muted">本安裝包為玩家自製，與 Electronic Arts、GOG、Valve、Apple、CodeWeavers 無關。遊戲名稱與商標歸原權利人所有。</p>
+</main>
+</body>
+</html>
